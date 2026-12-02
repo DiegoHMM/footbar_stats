@@ -256,6 +256,7 @@ const CARD_WINDOW = 5;
 const FOOT_LABEL = { r: "Destro", right: "Destro", l: "Canhoto", left: "Canhoto", b: "Ambidestro", both: "Ambidestro" };
 // Footbar does not document the strength codes: map the likely ones, show others as they come.
 const STRENGTH_LABEL = { tec: "Técnico", phy: "Físico", fis: "Físico", tac: "Tático", men: "Mental",
+  sta: "Resistência", res: "Resistência", end: "Resistência",
   att: "Ofensivo", off: "Ofensivo", def: "Defensivo", spe: "Velocidade", vel: "Velocidade" };
 const strengthLabel = code => (code ? STRENGTH_LABEL[String(code).toLowerCase().slice(0, 3)] || String(code) : null);
 const FLAG_BR = `<svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/>
@@ -306,14 +307,107 @@ function renderCard(rows) {
       <div class="fut-side"><div class="fut-ovr">${ovr}</div><div class="fut-pos">${POS_LABEL[pos] || pos}</div>
         <div class="fut-flag">${PLAYER_PROFILE.flag ? `<img src="${PLAYER_PROFILE.flag}" alt="Bandeira">` : FLAG_BR}</div></div>
     </div>
-    <div class="fut-avatar${PLAYER_PHOTO ? " has-photo" : ""}" aria-hidden="true">${initials}${PLAYER_PHOTO
-      ? `<img src="${PLAYER_PHOTO}" alt="" onerror="this.parentNode.classList.remove('has-photo'); this.remove()">` : ""}</div>
+    ${PLAYER_PHOTO
+      ? `<div class="fut-photo" aria-hidden="true"><img alt=""></div>`
+      : `<div class="fut-avatar" aria-hidden="true">${initials}</div>`}
     <div class="fut-name">${name}</div>
     ${traits.length ? `<div class="fut-traits">${traits.map(t => `<span>${t}</span>`).join("")}</div>` : ""}
     <div class="fut-sub">Últimas ${recent.length} sess${recent.length === 1 ? "ão" : "ões"} · ${nf(minutes, 0)} min</div>
     <div class="fut-attrs">${attrs.map(a => `<div class="fut-attr${a.rating == null ? " na" : ""}" title="${a.title}">
       <b>${a.rating ?? "—"}</b><span>${a.code}</span></div>`).join("")}</div>
   </div>`;
+  if (PLAYER_PHOTO) {
+    const img = $("fut-card").querySelector(".fut-photo img");
+    cutoutPhoto(PLAYER_PHOTO).then(res => {
+      img.src = res.src;
+      img.parentNode.classList.add(res.cut ? "cut" : "faded");
+    }).catch(() => {  // photo missing or broken: back to the initials
+      img.parentNode.outerHTML = `<div class="fut-avatar" aria-hidden="true">${initials}</div>`;
+    });
+  }
+}
+
+// Card photo with the background removed, like a trading card. Footbar profile pictures
+// usually have a plain light background: grow a region from the light, greyish border
+// pixels (skin and hair are coloured or dark, so they stay), make it transparent and
+// feather the edge. If too little background is found, use the photo with faded edges.
+const CUTOUTS = new Map();
+
+function cutoutPhoto(url) {
+  if (!CUTOUTS.has(url)) CUTOUTS.set(url, makeCutout(url));
+  return CUTOUTS.get(url);
+}
+
+async function makeCutout(url) {
+  const img = new Image();
+  img.src = url;
+  await img.decode();
+  const w = img.naturalWidth, h = img.naturalHeight;
+  const canvas = document.createElement("canvas");
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0);
+  const data = ctx.getImageData(0, 0, w, h);
+  const px = data.data;
+  const light = i => {
+    const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    return mx >= 165 && mx - mn <= 30;  // bright and nearly grey
+  };
+  const close = (i, j) => Math.abs(px[i * 4] - px[j * 4]) + Math.abs(px[i * 4 + 1] - px[j * 4 + 1]) +
+    Math.abs(px[i * 4 + 2] - px[j * 4 + 2]) <= 36;
+
+  const bg = new Uint8Array(w * h);
+  const queue = [];
+  const seed = i => { if (!bg[i] && light(i)) { bg[i] = 1; queue.push(i); } };
+  // seed from the top and the sides only: the bottom edge is usually the body (neck, shirt)
+  for (let x = 0; x < w; x++) seed(x);
+  for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+  while (queue.length) {
+    const i = queue.pop(), x = i % w, y = (i - x) / w;
+    for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1]) {
+      if (j >= 0 && !bg[j] && light(j) && close(i, j)) { bg[j] = 1; queue.push(j); }
+    }
+  }
+  const share = bg.reduce((a, v) => a + v, 0) / (w * h);
+  if (share < 0.08) return { src: url, cut: false };
+
+  // remove the light halo left around hair and ears: twice, turn light-ish foreground
+  // pixels that touch the background into background too
+  const halo = i => {
+    const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    return mx >= 120 && mx - mn <= 55;
+  };
+  for (let pass = 0; pass < 2; pass++) {
+    const grow = [];
+    for (let i = 0; i < w * h; i++) {
+      if (bg[i] || !halo(i)) continue;
+      const x = i % w;
+      if ((x > 0 && bg[i - 1]) || (x < w - 1 && bg[i + 1]) || (i >= w && bg[i - w]) || (i < w * (h - 1) && bg[i + w])) grow.push(i);
+    }
+    for (const i of grow) bg[i] = 1;
+  }
+
+  // feather: alpha = share of foreground in a (2r+1)^2 box, sharpened a little
+  const r = Math.max(1, Math.round(Math.min(w, h) / 120));
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let fg = 0, n = 0;
+      for (let dy = -r; dy <= r; dy++) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= h) continue;
+        for (let dx = -r; dx <= r; dx++) {
+          const xx = x + dx;
+          if (xx < 0 || xx >= w) continue;
+          fg += bg[yy * w + xx] ? 0 : 1; n++;
+        }
+      }
+      px[(y * w + x) * 4 + 3] = Math.round(255 * Math.min(1, (fg / n) * 1.25));
+    }
+  }
+  ctx.putImageData(data, 0, 0);
+  return { src: canvas.toDataURL("image/png"), cut: true };
 }
 
 // (6) Banner when the latest session (within the filters) beat every earlier one.
