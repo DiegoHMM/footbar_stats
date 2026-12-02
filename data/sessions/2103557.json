@@ -1,0 +1,238 @@
+{
+  "acceleration_count": 51,
+  "activity": 0.4267179451902444,
+  "assists_delivered": 0,
+  "avg_shot_speed": 17.587370065542366,
+  "avg_speed": 1.3658744515919616,
+  "balls_played": 69,
+  "balls_played_5min": [
+    {
+      "balls_played": 4,
+      "index": "2026-12-01T23:44:54.019000Z"
+    },
+    {
+      "balls_played": 10,
+      "index": "2026-12-01T23:49:54.019000Z"
+    },
+    {
+      "balls_played": 2,
+      "index": "2026-12-01T23:54:54.019000Z"
+    },
+    {
+      "balls_played": 3,
+      "index": "2026-12-01T23:59:54.019000Z"
+    },
+    {
+      "balls_played": 10,
+      "index": "2026-12-02T00:04:54.019000Z"
+    },
+    {
+      "balls_played": 6,
+      "index": "2026-12-02T00:09:54.019000Z"
+    },
+    {
+      "balls_played": 10,
+      "index": "2026-12-02T00:14:54.019000Z"
+    },
+    {
+      "balls_played": 6,
+      "index": "2026-12-02T00:19:54.019000Z"
+    },
+    {
+      "balls_played": 9,
+      "index": "2026-12-02T00:24:54.019000Z"
+    },
+    {
+      "balls_played": 9,
+      "index": "2026-12-02T00:29:54.019000Z"
+    },
+    {
+      "balls_played": 0,
+      "index": "2026-12-02T00:34:54.019000Z"
+    }
+  ],
+  "deceleration_count": 86,
+  "deprecated_stats": false,
+  "distance": 4506.019815801881,
+  "distance_5min": [
+    {
+      "high": 0.0,
+      "index": "2026-12-01T23:44:54.019000Z",
+      "low": 329.325,
+      "normal": 50.312
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-01T23:49:54.019000Z",
+      "low": 451.186,
+      "normal": 36.46
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-01T23:54:54.019000Z",
+      "low": 429.15,
+      "normal": 71.225
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-01T23:59:54.019000Z",
+      "low": 427.125,
+      "normal": 34.328
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-02T00:04:54.019000Z",
+      "low": 250.384,
+      "normal": 2.496
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-02T00:09:54.019000Z",
+      "low": 322.047,
+      "normal": 21.12
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-02T00:14:54.019000Z",
+      "low": 426.526,
+      "normal": 83.451
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-02T00:19:54.019000Z",
+      "low": 397.828,
+      "normal": 74.163
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-02T00:24:54.019000Z",
+      "low": 369.596,
+      "normal": 61.691
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-02T00:29:54.019000Z",
+      "low": 395.142,
+      "normal": 102.824
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-02T00:34:54.019000Z",
+      "low": 141.054,
+      "normal": 28.587
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-02T00:39:54.019000Z",
+      "low": 0.0,
+      "normal": 0.0
+    }
+  ],
+  "distance_5min_summary": {
+    "high": 0.0,
+    "low": 0.8742444551954941,
+    "normal": 0.12575554480450596
+  },
+  "duration": 3299,
+  "footbar_load": 181.76740686405898,
+  "goals_scored": 0,
+  "high_speed_distance": 99.06141787195205,
+  "hsr_plus": 99.06141787195205,
+  "id": 2103557,
+  "low_speed_distance": 2707.914832553268,
+  "match_type": "tr",
+  "match_type_count": null,
+  "max_pace": 0.6342300000000001,
+  "med_speed_distance": 467.59500660133364,
+  "opponent_score": 0,
+  "own_score": 0,
+  "pace": 0.732328559325867,
+  "pace_per_km": [
+    {
+      "duration": 691.776,
+      "km": 1
+    },
+    {
+      "duration": 664.971,
+      "km": 2
+    },
+    {
+      "duration": 801.522,
+      "km": 3
+    },
+    {
+      "duration": 634.23,
+      "km": 4
+    },
+    {
+      "duration": 509.515,
+      "km": 5
+    }
+  ],
+  "pass_count": 56,
+  "playing_time": 3037.7090000000003,
+  "position": "st",
+  "rpe": 5,
+  "shot_count": 13,
+  "shot_speed": 21.135038375854492,
+  "sprint_count": 0,
+  "sprint_distance": 0.0,
+  "sprint_duration": 0.0,
+  "sprint_speed": 5.724137306213379,
+  "sprints_count_5min": [
+    {
+      "index": "2026-12-01T23:44:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-01T23:49:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-01T23:54:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-01T23:59:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-02T00:04:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-02T00:09:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-02T00:14:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-02T00:19:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-02T00:24:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-02T00:29:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-02T00:34:54.019000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-02T00:39:54.019000Z",
+      "sprints_count": 0
+    }
+  ],
+  "start_date": "2026-12-01T23:44:54.019000Z",
+  "stop_date": "2026-12-02T00:39:58.963000Z",
+  "time_running": 1407.7425011826163,
+  "time_with_ball": 57.884,
+  "title": "Peladinha terça 5x5",
+  "walk_speed_distance": 1231.4485587753281
+}

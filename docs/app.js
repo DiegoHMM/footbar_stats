@@ -21,8 +21,12 @@ const METRICS = [
 ];
 const RADAR_KEYS = ["distance", "sprint_speed", "sprint_count", "acceleration_count", "pass_count", "shot_count", "shot_speed", "time_with_ball"];
 
-const MATCH_TYPES = { "11": "Campo (11)", ss: "Society", training: "Treino", running: "Corrida" };
-const POSITIONS = { gk: "Goleiro", def: "Defesa", mid: "Meio-campo", att: "Ataque", fw: "Ataque" };
+const MATCH_TYPES = { "11": "Campo (11)", ss: "Society", tr: "Treino", training: "Treino", ru: "Corrida", running: "Corrida" };
+const POSITIONS = {
+  gk: "Goleiro", def: "Defesa", cb: "Zagueiro", lb: "Lateral", rb: "Lateral", fb: "Lateral",
+  mid: "Meio-campo", cm: "Meio-campo", dm: "Volante", am: "Meia", lw: "Ponta", rw: "Ponta", wg: "Ponta",
+  att: "Ataque", fw: "Ataque", st: "Atacante",
+};
 
 const ICONS = {
   calendar: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',

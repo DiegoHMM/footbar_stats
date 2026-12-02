@@ -93,6 +93,14 @@ def list_sessions(token: str) -> list[dict]:
     return results
 
 
+def unwrap(payload: dict) -> dict | None:
+    """/v2/session/detail/ answers with a paginated wrapper {count, results: [session]}."""
+    if "results" in payload:
+        results = payload.get("results") or []
+        return results[0] if results else None
+    return payload
+
+
 def sanitize(detail: dict) -> dict:
     return {k: v for k, v in detail.items() if k not in PRIVATE_FIELDS}
 
@@ -124,7 +132,7 @@ def main() -> None:
     fetched = 0
     for sid in to_fetch:
         try:
-            detail = get("/v2/session/detail/", token, {"id": sid})
+            detail = unwrap(get("/v2/session/detail/", token, {"id": sid}))
         except ApiError as e:
             if e.status == 429:
                 print("::warning::Limite de requisições atingido; o restante fica para a próxima execução.")
@@ -146,8 +154,21 @@ def main() -> None:
     build_site_data()
 
 
+def write_session(path: pathlib.Path, detail: dict) -> None:
+    path.write_text(json.dumps(sanitize(detail), indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+                    encoding="utf-8")
+
+
 def build_site_data() -> None:
-    sessions = [json.loads(p.read_text(encoding="utf-8")) for p in SESSIONS_DIR.glob("*.json")]
+    sessions = []
+    for p in SESSIONS_DIR.glob("*.json"):
+        # Re-normalize every stored file, so a fix to unwrap/PRIVATE_FIELDS also cleans old data.
+        session = unwrap(json.loads(p.read_text(encoding="utf-8")))
+        if session is None:
+            p.unlink()
+            continue
+        write_session(p, session)
+        sessions.append(sanitize(session))
     sessions.sort(key=lambda s: s.get("start_date") or "")
     SITE_DATA.parent.mkdir(parents=True, exist_ok=True)
     SITE_DATA.write_text(json.dumps({
