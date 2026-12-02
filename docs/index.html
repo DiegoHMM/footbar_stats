@@ -47,6 +47,7 @@
   </div>
 
   <div id="content">
+    <div id="record-banner" class="record-banner" hidden></div>
     <section class="tiles" id="tiles" aria-label="Totais"></section>
 
     <div class="grid-2">
@@ -69,15 +70,43 @@
         <ul class="legend">
           <li><span class="dot g1"></span>Por sessão</li>
           <li><span class="dot g2"></span>Média móvel (5 sessões)</li>
+          <li><span class="dash"></span>Média geral</li>
+          <li>🏆 Recorde</li>
         </ul>
         <div class="chart-box"><canvas id="evo" aria-label="Gráfico de evolução da métrica por sessão"></canvas></div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Zonas de velocidade</h2>
+        <ul class="legend" id="zones-legend"></ul>
+        <div class="chart-box"><canvas id="zones" aria-label="Distância por zona de velocidade em cada sessão"></canvas></div>
+        <p class="hint">Distância de cada sessão separada pela velocidade em que foi percorrida (últimas 15 sessões).</p>
+      </section>
+
+      <section class="card">
+        <h2>Partida em blocos de 5 minutos</h2>
+        <div class="chart-head">
+          <label>Sessão <select id="b-session"></select></label>
+          <label>Métrica
+            <select id="b-metric">
+              <option value="distance">Distância</option>
+              <option value="balls">Bolas jogadas</option>
+              <option value="sprints">Sprints</option>
+            </select>
+          </label>
+        </div>
+        <ul class="legend" id="blocks-legend"></ul>
+        <div class="chart-box"><canvas id="blocks" aria-label="Métrica a cada 5 minutos da sessão"></canvas></div>
+        <p class="hint" id="blocks-hint"></p>
       </section>
     </div>
 
     <section class="card">
       <h2>Médias e recordes</h2>
       <div class="table-scroll">
-        <table class="data">
+        <table class="data cards">
           <thead><tr><th>Métrica</th><th class="num">Média</th><th class="num">Últimas 5</th><th class="num">Recorde</th><th>Data do recorde</th></tr></thead>
           <tbody id="avg-body"></tbody>
         </table>
@@ -111,6 +140,7 @@
         <label id="c-samepos-field" class="check" hidden><input type="checkbox" id="c-samepos" checked> Só jogadores da minha posição</label>
       </div>
       <p class="muted" id="c-ref"></p>
+      <div class="cmp-summary" id="c-summary"></div>
       <div class="compare-grid">
         <div class="compare" id="c-bars"></div>
         <div class="cmp-radar">
@@ -130,7 +160,7 @@
     <section class="card">
       <h2>Sessões</h2>
       <div class="table-scroll">
-        <table class="data">
+        <table class="data cards">
           <thead><tr><th>Data</th><th>Tipo</th><th>Posição</th><th class="num">Tempo de jogo</th><th class="num">Distância</th><th class="num">Passes</th><th class="num">Chutes</th><th class="num">Chute máx.</th><th class="num">Sprint máx.</th></tr></thead>
           <tbody id="sessions-body"></tbody>
         </table>

@@ -143,10 +143,7 @@ table.data .num { text-align: right; }
 table.data tr:last-child td { border-bottom: 0; }
 table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
 .record { font-weight: 800; color: var(--text); }
-.record::before {
-  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--grad-2); margin-right: 8px; vertical-align: 1px;
-}
+.record::before { content: "🏆"; margin-right: 6px; }
 
 /* Pro comparison: one row per metric, two bars (you vs reference) */
 .compare-filters { margin-bottom: 8px; }
@@ -186,4 +183,57 @@ table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
   .tile .value { font-size: 1.3rem; }
   .radar-box { height: 290px; }
   .chart-box { height: 260px; }
+}
+
+/* ---------- Visual improvements ---------- */
+
+/* New-record banner */
+.record-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  margin-bottom: 18px; padding: 14px 18px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 178, 63, 0.18), rgba(230, 55, 216, 0.18));
+  border: 1px solid rgba(255, 178, 63, 0.45);
+}
+.record-banner strong { font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.record-banner .chip {
+  padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dashed key for the overall-average line */
+.legend .dash { width: 18px; height: 0; border-top: 2px dashed #ffffff; opacity: 0.8; }
+
+/* Tiles: trend + sparkline */
+.tile { position: relative; }
+.tile .trend { font-size: 0.75rem; font-weight: 700; margin-top: 2px; }
+.trend.up { color: #7ef0b0; }
+.trend.down { color: #ff9aa8; }
+.trend.flat { color: var(--muted); }
+.tile .spark { position: absolute; right: 14px; bottom: 12px; width: 84px; height: 28px; opacity: 0.9; }
+
+/* Comparison summary */
+.cmp-summary { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 10px 0 0; }
+.cmp-summary span {
+  padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border);
+}
+.cmp-label .pctl { display: block; font-size: 0.75rem; font-weight: 700; color: var(--g1b); margin-top: 2px; }
+
+/* Tables become cards on phones */
+@media (max-width: 560px) {
+  .tile .spark { display: none; }
+  table.cards thead { display: none; }
+  table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+  table.cards tr {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--grid);
+  }
+  table.cards tr:last-child { border-bottom: 0; }
+  table.cards td { border: 0; padding: 0; white-space: normal; text-align: left !important; }
+  table.cards td:first-child { grid-column: 1 / -1; font-size: 0.95rem; }
+  table.cards td[data-label]::before {
+    content: attr(data-label); display: block;
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+  }
+  table.data tbody tr:hover td { background: none; }
 }
