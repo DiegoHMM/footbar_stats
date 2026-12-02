@@ -1,0 +1,1241 @@
+match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_played
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,PRIMIC Zoran,GK,38,0,1,36,37
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,CEKOL Kristian,W,16,0,6,47,53
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,KUSTURA Duje,DF,14,0,2,27,29
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,VUKMIR Niko,DF,8,0,4,22,26
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,KURAJA Marko,W,10,0,1,20,21
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,JELOVCIC Franco,MF,23,0,9,67,76
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,MARINOVIC Dario,W,17,0,1,47,48
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,PERIC Luka,P,20,0,5,27,32
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,Nov AKTihomir,DF,20,0,2,65,67
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,SEKULIC Antonio,P,19,1,9,16,25
+1,14 September 2024,Group B - Match 1,Croatia,Thailand,JURLINA Josip,W,15,0,3,53,56
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,SENBAT Arut,GK,40,0,2,36,38
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,WIN Gwo NNarongsak,DF,15,0,0,33,33
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,JANPHON Alongkorn,W,4,0,1,9,10
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,ARANSANYALAK Krit,W,5,0,0,18,18
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,PRAPHAPHAN Itticha,DF,24,0,2,44,46
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,SORNWICHIAN Jira Wat,DF,21,0,1,53,54
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,SRIRANGPIROT Worasak,W,13,0,1,20,21
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,THUEANKLANG Suphawut,P,3,0,1,5,6
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,PHALAPHRUEK Sarawut,DF,20,0,0,30,30
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,OSAMANMUSA Muhammad P,P,27,1,9,18,27
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,13JUNGWONGSUK Ronnachai DF,DF,16,1,2,32,34
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,CHAEMCHAROEN Apiwat,W,12,0,0,36,36
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,ROJAS Alan,DF,16,0,2,60,62
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,MAR Ec ODamian,DF,2,0,0,4,4
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,MENDEZ Emerson,W,18,1,6,60,66
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,SUAREZ Lucas,W,2,0,0,3,3
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,SALAS Javier Adolfo,FW,28,1,10,131,141
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,PASCOTTINI Pedro,W,13,1,8,63,71
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,MARTINEZ Hugo,W,14,0,2,34,36
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,BAEZ Arnaldo,P,25,1,4,78,82
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,MARTINEZ Francisco,FW,25,1,5,47,52
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,GONZALEZ Giovanni,GK,40,0,0,44,44
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,AMARILLAA Ido,P,3,0,1,9,10
+2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,ESPINOZA Jorge,W,14,0,8,62,70
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,VINDAS Gilberth,W,18,0,2,31,33
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,GOMEZ Jeremy,W,3,0,2,6,8
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,CHAVARRIA Diego,P,15,0,5,10,15
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,SALAS Jean,FW,15,0,5,27,32
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,FONSECA Victor,FW,14,0,0,18,18
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,CABALCETA Minor,P,19,1,7,26,33
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,LEON Yosel,W,6,0,1,10,11
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,RODRIGUEZ Pablo,FW,11,0,3,16,19
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,CUBILLO Edwin,FW,20,1,2,59,61
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,GOMEZ Daniel,W,20,0,3,25,28
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,VASQUEZ Danny,GK,40,0,2,47,49
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,NAVARRETE Lui S,W,14,0,0,37,37
+2,14 September 2024,Group A - Match 2,Costa Rica,Paraguay,GAMBOA Enmanuel,P,5,0,1,3,4
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,RONCAGLIO,GK,20,0,2,20,22
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,WILLIAN,GK,20,0,1,22,23
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,MARLON,DF,21,3,8,61,69
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,NEGUINHO,DF,16,1,5,51,56
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,MARCEL,W,21,3,11,83,94
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,DYEGO,W,18,0,2,69,71
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,LEANDROLINO,W,22,0,10,81,91
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,PITO,P,24,1,3,41,44
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,ARTHUR,W,16,1,4,64,68
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,RAFASANTOS,P,11,0,10,18,28
+3,14 September 2024,Group B - Match 3,Brazil,Cuba,FELIPEVALERIO,W,11,1,6,50,56
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,RUEDA Kevin,GK,25,0,0,25,25
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,CABRERA Cristian,MF,9,0,1,13,14
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,GONZALEZ Jorge,DF,20,0,4,49,53
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,MOREJON Cristian,DF,20,0,8,40,48
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,LLANES Berni,P,6,0,1,6,7
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,VALIENTE Cristian,MF,17,0,2,15,17
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,TAMAYO Pablo,MF,5,0,0,9,9
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,HERNANDEZ Jonathan,P,23,0,6,19,25
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,MARTINEZ Iduan,MF,20,0,1,49,50
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,COTILLA Dayan,MF,18,0,2,44,46
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,PEREZ Ariel,GK,15,0,0,14,14
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,RAMIREZ Diego,MF,11,0,0,23,23
+3,14 September 2024,Group B - Match 3,Cuba,Brazil,ALVAREZ Barbaro,P,11,0,0,10,10
+4,,Group A - Match 4,Uzbekistan,Netherlands,BOTIROV Fazliddin,DF,12,0,1,25,26
+4,,Group A - Match 4,Uzbekistan,Netherlands,ADILOV Mashrab,DF,19,0,2,68,70
+4,,Group A - Match 4,Uzbekistan,Netherlands,ROPIEV Ikhtiyor,W,23,1,15,81,96
+4,,Group A - Match 4,Uzbekistan,Netherlands,AKHADJONOV Muzaffar,P,3,0,3,5,8
+4,,Group A - Match 4,Uzbekistan,Netherlands,KHAMROE Vl Ikhomjon,DF,20,0,2,49,51
+4,,Group A - Match 4,Uzbekistan,Netherlands,RAKHMATOV Anaskhon,W,11,0,4,25,29
+4,,Group A - Match 4,Uzbekistan,Netherlands,NISHONOV Khusniddin,W,22,1,7,61,68
+4,,Group A - Match 4,Uzbekistan,Netherlands,TULKINOVE Ibek,P,12,1,3,9,12
+4,,Group A - Match 4,Uzbekistan,Netherlands,USMONOV Akbar,P,19,0,13,40,53
+4,,Group A - Match 4,Uzbekistan,Netherlands,AKHMETZYANOV Abror,P,17,0,3,30,33
+4,,Group A - Match 4,Uzbekistan,Netherlands,ELMURODOV Abbos,GK,37,0,8,68,76
+4,,Group A - Match 4,Uzbekistan,Netherlands,KHUDOYBERDIEV Mekhroj,DF,2,0,0,6,6
+4,,Group A - Match 4,Uzbekistan,Netherlands,BERKINOV Samariddin,W,3,0,0,15,15
+4,,Group A - Match 4,Netherlands,Uzbekistan,KU Ij KManuel,GK,40,0,1,48,49
+4,,Group A - Match 4,Netherlands,Uzbekistan,CRETIER Jordy,DF,20,0,1,40,41
+4,,Group A - Match 4,Netherlands,Uzbekistan,CEYAR Tevfik,DF,25,1,4,63,67
+4,,Group A - Match 4,Netherlands,Uzbekistan,BOUKHARI Ayoub,FW,16,0,2,44,46
+4,,Group A - Match 4,Netherlands,Uzbekistan,MOSSAOUI Karim,MF,17,0,3,46,49
+4,,Group A - Match 4,Netherlands,Uzbekistan,MARTINUS Jordany,P,16,0,4,14,18
+4,,Group A - Match 4,Netherlands,Uzbekistan,ATTAHIRI Abdessamad,DF,26,0,3,46,49
+4,,Group A - Match 4,Netherlands,Uzbekistan,BOUZAMBOU Said,P,12,0,5,15,20
+4,,Group A - Match 4,Netherlands,Uzbekistan,OUADDOUHI Smail,P,20,2,7,40,47
+4,,Group A - Match 4,Netherlands,Uzbekistan,BOUYOUZAN Lahcen,MF,3,0,1,1,2
+4,,Group A - Match 4,Netherlands,Uzbekistan,CHIH Mohamed,DF,5,0,2,3,5
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,ANTAMANOV Mikhail,GK,34,0,0,27,27
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,PAULSEN Adam,W,18,0,4,55,59
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,GREY Hamish,W,10,0,5,44,49
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,TWIGG Art,FW,8,0,1,4,5
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,MALIVUK Miroslav,DF,6,0,0,1,1
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,ALI Rahan,FW,19,0,5,22,27
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,MARTIN Ethan,DF,15,0,6,59,65
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,WISNEWSKI Logan,DF,21,0,4,92,96
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,ASHBY-PECKHAM Stephen,DF,7,0,1,28,29
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,MANICKUM Dylan,W,25,0,4,78,82
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,DITFORT Jordan,W,18,1,2,56,58
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,HAWKINS Oban,W,6,0,1,12,13
+5,15 September 2024,Group D - Match 5,New Zealand,Libya,SHARPLIN Casey,W,13,0,0,33,33
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,AHMEDABDEIHAFIDE,DF,24,0,3,43,46
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,ABRAHEEMSUHAYB,DF,30,0,3,94,97
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,MOHAMEDZREEG,FW,14,1,5,22,27
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,SULIMANALDRWLSH,DF,21,0,3,51,54
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,HUSAMBANINA,DF,15,0,2,42,44
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,MOHAMEDKHAMIS,MF,16,1,3,52,55
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,ALIJAZOORA,FW,13,0,6,23,29
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,RASHIDHAKAM,MF,8,0,0,27,27
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,FERASABUKSHEAM,GK,40,1,2,43,45
+5,15 September 2024,Group D - Match 5,Libya,New Zealand,IBRAHIMLEMHAMMEL,MF,19,0,6,37,43
+6,,Group C - Match 6,Afghanistan,Angola,SAFARI Javad,GK,38,0,0,57,57
+6,,Group C - Match 6,Afghanistan,Angola,JAFARI Ali,GK,1,0,0,0,0
+6,,Group C - Match 6,Afghanistan,Angola,NOROWZI Mahdi,DF,26,1,4,59,63
+6,,Group C - Match 6,Afghanistan,Angola,MOHAMMADI Hu SSain,W,13,1,4,14,18
+6,,Group C - Match 6,Afghanistan,Angola,HOSSAINI Hamid,W,26,0,6,44,50
+6,,Group C - Match 6,Afghanistan,Angola,HOSSEINPOOR Reza,DF,10,1,2,12,14
+6,,Group C - Match 6,Afghanistan,Angola,GHOLAMI Mehran,W,12,0,2,19,21
+6,,Group C - Match 6,Afghanistan,Angola,QANBARI Omid,P,15,1,2,26,28
+6,,Group C - Match 6,Afghanistan,Angola,KAZEMI Akbar,P,26,1,8,41,49
+6,,Group C - Match 6,Afghanistan,Angola,MORADI Mohammad,W,14,0,1,14,15
+6,,Group C - Match 6,Afghanistan,Angola,MAHMOODI Farzad,W,13,1,1,27,28
+6,,Group C - Match 6,Afghanistan,Angola,EBRAHIMI Khodadad,DF,4,0,0,4,4
+6,,Group C - Match 6,Afghanistan,Angola,HOSSEINI Sayed,DF,2,0,0,0,0
+6,,Group C - Match 6,Angola,Afghanistan,GOMITO,GK,40,0,1,54,55
+6,,Group C - Match 6,Angola,Afghanistan,ARROZDOCE,DF,12,0,3,28,31
+6,,Group C - Match 6,Angola,Afghanistan,VEDO,DF,10,0,4,21,25
+6,,Group C - Match 6,Angola,Afghanistan,PESADO,P,17,0,7,40,47
+6,,Group C - Match 6,Angola,Afghanistan,BRAULIOFONTOURA,FW,21,0,11,25,36
+6,,Group C - Match 6,Angola,Afghanistan,ANDERSONFORTES,W,17,0,13,52,65
+6,,Group C - Match 6,Angola,Afghanistan,CHICO,DF,26,0,3,67,70
+6,,Group C - Match 6,Angola,Afghanistan,KALUANDA,W,7,0,3,16,19
+6,,Group C - Match 6,Angola,Afghanistan,10 Jo,W,26,0,11,85,96
+6,,Group C - Match 6,Angola,Afghanistan,ADERITO,FW,18,2,9,30,39
+6,,Group C - Match 6,Angola,Afghanistan,PAULO,DF,6,0,0,10,10
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,HERRERO Je SUS,GK,11,0,0,6,6
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,PEREZ Antonio,DF,9,0,4,30,34
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,CATELA,W,16,0,6,56,62
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,BRAGA Tomaz,DF,20,0,2,63,65
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,BOYIS,DF,12,0,4,35,39
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,GOMEZ Raul,P,15,0,5,30,35
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,CORTES Francisco,W,16,0,5,58,63
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,FERNANDEZ Adolfo,W,24,0,11,65,76
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,LOZANO Sergio,W,2,0,1,6,7
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,GORDILLO Je SUS,W,7,1,2,5,7
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,PLANA Didac,GK,29,0,4,25,29
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,MELLADO Miguel,W,27,0,7,101,108
+7,15 September 2024,Group D - Match 7,Spain,Kazakhstan,CAMPOS Raul,P,12,0,3,19,22
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,HIGUITA,GK,40,0,5,53,58
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,KNAUB Arnold,DF,18,0,1,18,19
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,TUREGAZIN Rinat,FW,1,0,0,0,0
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,DARIBAY Akzhol,FW,11,0,1,10,11
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,LEO,DF,28,0,6,49,55
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,AKBALIKOVA Ibert,FW,18,0,3,9,12
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,YESSENAMANOV Chingiz,DF,16,0,1,20,21
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,OR Azo VBirzhan,DF,26,1,2,24,26
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,TURSAGULOV Dauren,FW,6,0,0,5,5
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,RASHIT Zhakhangir,FW,9,0,1,6,7
+7,15 September 2024,Group D - Match 7,Kazakhstan,Spain,DOUGLASJR.,DF,25,0,3,33,36
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,SARMIENTO Nicolas,GK,40,0,2,36,38
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,CLAUDINO Angel,W,13,0,1,42,43
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,BOLOALEMANY Lu Ca S,W,24,1,5,44,49
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,PLAZA Agustin,DF,5,0,0,5,5
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,CO Rs OSebastian,DF,18,0,3,32,35
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,ROSA Matias,P,10,1,2,11,13
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,GAUNA Luciano,W,19,0,4,49,53
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,BORRUTO Cristian,P,13,2,7,16,23
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,VAPORAKI Constantino,W,15,0,0,35,35
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,BRANDI Alan,P,11,1,2,10,12
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,ARRIETA Kevin,W,5,2,4,15,19
+8,15 September 2024,Group C - Match 8,Argentina,Ukraine,TABORDA Pablo,DF,27,0,3,68,71
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,SUKHOV Oleksandr,GK,35,0,4,52,56
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,SHVED Nazar,DF,20,0,3,51,54
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,MELNYK Andrii,FW,10,0,0,30,30
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,ZHUK Yevhenii,DF,3,0,2,3,5
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,MYKYTIUK Mykola,MF,24,0,9,75,84
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,SEMENCHENKO Rostyslav,FW,18,0,11,80,91
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,CHERNIAVSKYI Ihor,DF,17,0,2,27,29
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,ABAKSHYN Danyil,FW,18,0,3,26,29
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,ZVARYCH Mykhailo,DF,9,0,0,26,26
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,FARENIUK Artem,FW,5,0,1,4,5
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,KORSUN Ihor,DF,19,0,3,33,36
+8,15 September 2024,Group C - Match 8,Ukraine,Argentina,SHOTURMA Petro,DF,22,1,8,80,88
+9,,Group E - Match 9,Portugal,Panama,EDUSOUSA,GK,20,0,0,16,16
+9,,Group E - Match 9,Portugal,Panama,ANDRECOELHO,DF,14,2,7,37,44
+9,,Group E - Match 9,Portugal,Panama,TOMASPACO,DF,15,1,6,34,40
+9,,Group E - Match 9,Portugal,Panama,AFONSOJESUS,W,12,2,4,46,50
+9,,Group E - Match 9,Portugal,Panama,FABIOCECILIO,DF,12,0,3,32,35
+9,,Group E - Match 9,Portugal,Panama,ZICKY,FW,14,0,3,26,29
+9,,Group E - Match 9,Portugal,Panama,LUCIOROCHA,W,11,0,4,20,24
+9,,Group E - Match 9,Portugal,Panama,ERICK,P,13,1,8,43,51
+9,,Group E - Match 9,Portugal,Panama,JOAOMATOS,DF,12,0,3,28,31
+9,,Group E - Match 9,Portugal,Panama,BRUNOCOELHO,W,14,1,3,54,57
+9,,Group E - Match 9,Portugal,Panama,PANY,W,17,1,9,54,63
+9,,Group E - Match 9,Portugal,Panama,ANDRECORREIA,GK,20,0,0,13,13
+9,,Group E - Match 9,Portugal,Panama,TIAGOBRITO,W,14,0,3,56,59
+9,,Group E - Match 9,Portugal,Panama,KUTCHY,W,12,1,8,26,34
+9,,Group E - Match 9,Panama,Portugal,PENALOZA Jaime,GK,40,0,0,27,27
+9,,Group E - Match 9,Panama,Portugal,CABALLEROJO Se,DF,16,0,4,28,32
+9,,Group E - Match 9,Panama,Portugal,FORERO Mario,W,2,0,0,5,5
+9,,Group E - Match 9,Panama,Portugal,GARCIA Yail,DF,8,0,0,10,10
+9,,Group E - Match 9,Panama,Portugal,CASTILLO Ricardo,DF,18,0,2,36,38
+9,,Group E - Match 9,Panama,Portugal,ORTIZ Abdiel,W,19,0,2,53,55
+9,,Group E - Match 9,Panama,Portugal,ESCOBAR Jose,DF,12,0,2,28,30
+9,,Group E - Match 9,Panama,Portugal,MILORD Ruman,W,22,0,0,54,54
+9,,Group E - Match 9,Panama,Portugal,CAMPOS Aquiles,P,12,0,0,24,24
+9,,Group E - Match 9,Panama,Portugal,MAQUENSIA Ifonso,W,27,1,6,90,96
+9,,Group E - Match 9,Panama,Portugal,CASTRELLON Abdiel,P,17,0,6,28,34
+9,,Group E - Match 9,Panama,Portugal,ALVAREZ Jose,GK,20,0,0,20,20
+9,,Group E - Match 9,Panama,Portugal,YEARWOODJO Se,W,7,0,0,6,6
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,MOHAMMADI Bagher,GK,16,0,2,11,13
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,MOMENI Saeid,GK,24,0,0,29,29
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,YOUSEFKHAH Sajad,MF,8,0,4,8,12
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,RAFIEIPOUR Alireza,DF,16,0,1,23,24
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,DERAKHSHANI Mohammadhossein,DF,13,0,5,35,40
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,SANGI Mohammadreza,DF,14,0,0,54,54
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,HASSANZADEH Ali,MF,10,0,1,42,43
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,OLADGHOBAD Moslem,MF,17,0,2,73,75
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,AHMADABBASI Saeid,P,10,0,5,9,14
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,TAYEBI Hossein,P,19,0,4,42,46
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,KARIMI Mahdi,MF,13,2,4,48,52
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,AGHAPOUR Salar,MF,20,2,4,70,74
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,DA Vou DIAmirhossein,MF,9,1,1,12,13
+10,16 September 2024,Group F - Match 10,Iran,Venezuela,A Zi MIBehrooz,P,11,2,8,20,28
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,VASQUEZ Carlos,GK,23,0,0,28,28
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,CABARCAS Wilmer,P,11,0,1,8,9
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,JIMENEZ Carlos,DF,6,0,3,14,17
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,MORENO Alexander,W,6,0,1,3,4
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,CARRENO Victor,W,22,0,4,53,57
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,VIAMONTE Jesus,W,18,0,7,58,65
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,TORRES Mikel,W,11,0,5,22,27
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,BRICENO Kevin,P,17,0,4,33,37
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,MORILLO Rafael,DF,15,0,1,60,61
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,VIDALA Ifredo,FW,20,0,3,47,50
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,VILLALOBOSJO Se,GK,13,0,0,12,12
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,FRANCIA Milton,DF,22,1,7,35,42
+10,16 September 2024,Group F - Match 10,Venezuela,Iran,FRANCIA Saimond,DF,16,0,6,27,33
+11,,Group E - Match 11,Tajikistan,Morocco,BEKMURODOV Firuz,GK,40,0,6,58,64
+11,,Group E - Match 11,Tajikistan,Morocco,ISMOILOV Nasratsho,DF,26,0,0,12,12
+11,,Group E - Match 11,Tajikistan,Morocco,RIZO Mov Samandar,FW,23,1,5,30,35
+11,,Group E - Match 11,Tajikistan,Morocco,YOROV Idris,FW,23,0,3,42,45
+11,,Group E - Match 11,Tajikistan,Morocco,KH Oj AEVBahodur,FW,10,0,3,11,14
+11,,Group E - Match 11,Tajikistan,Morocco,SHARIPOV Muhamadjon,FW,15,0,1,22,23
+11,,Group E - Match 11,Tajikistan,Morocco,SARDOROV Fayzali,FW,17,1,13,32,45
+11,,Group E - Match 11,Tajikistan,Morocco,ALIMAKHMADOV Nekruz,FW,13,0,1,16,17
+11,,Group E - Match 11,Tajikistan,Morocco,ALIEV Komron,FW,26,0,6,54,60
+11,,Group E - Match 11,Tajikistan,Morocco,KUZIEV Umed,FW,2,0,1,5,6
+11,,Group E - Match 11,Tajikistan,Morocco,SOLIEV Bakhtiyor,DF,8,0,4,10,14
+11,,Group E - Match 11,Tajikistan,Morocco,SALOMOV Dilshod,DF,17,0,3,29,32
+11,,Group E - Match 11,Morocco,Tajikistan,ANBIA Abdelkrim,GK,40,0,0,48,48
+11,,Group E - Match 11,Morocco,Tajikistan,DAHANI Anas,MF,12,0,2,17,19
+11,,Group E - Match 11,Morocco,Tajikistan,ELAYYANE Anas,P,25,0,2,89,91
+11,,Group E - Match 11,Morocco,Tajikistan,KAMAL Mohamed,MF,4,0,0,4,4
+11,,Group E - Match 11,Morocco,Tajikistan,ELIDRISSI Othmane,MF,9,0,2,21,23
+11,,Group E - Match 11,Morocco,Tajikistan,AMAZAL Ismail,DF,17,0,0,51,51
+11,,Group E - Match 11,Morocco,Tajikistan,CHARRAOUI Soufian,FW,15,1,4,14,18
+11,,Group E - Match 11,Morocco,Tajikistan,BOUMEZOU Otmane,P,19,2,4,50,54
+11,,Group E - Match 11,Morocco,Tajikistan,ELMESRAR Soufiane,W,25,0,11,76,87
+11,,Group E - Match 11,Morocco,Tajikistan,BOUZID Khalid,MF,9,0,2,22,24
+11,,Group E - Match 11,Morocco,Tajikistan,RAISSELFENNI Idriss,MF,25,1,7,87,94
+12,,Group F - Match 12,Guatemala,France,REYES Jose,GK,38,0,0,43,43
+12,,Group F - Match 12,Guatemala,France,PANIAGUA Jenner,DF,19,0,2,40,42
+12,,Group F - Match 12,Guatemala,France,TAGRE Nelson,P,2,0,0,6,6
+12,,Group F - Match 12,Guatemala,France,SANTIZO Edgar,DF,24,0,1,64,65
+12,,Group F - Match 12,Guatemala,France,MARIN Jose,W,3,0,0,5,5
+12,,Group F - Match 12,Guatemala,France,ALVARADO Roman,W,15,1,3,13,16
+12,,Group F - Match 12,Guatemala,France,RUIZ Patrick,W,18,1,6,28,34
+12,,Group F - Match 12,Guatemala,France,SANDOVAL Marvin,W,22,1,6,44,50
+12,,Group F - Match 12,Guatemala,France,RUIZ Wanderley,W,21,0,4,57,61
+12,,Group F - Match 12,Guatemala,France,AGUILAR Alan,DF,5,0,1,15,16
+12,,Group F - Match 12,Guatemala,France,DIA Zjhonny,W,11,0,0,14,14
+12,,Group F - Match 12,Guatemala,France,CAMPAIGNAC Fernando,P,19,0,3,21,24
+12,,Group F - Match 12,Guatemala,France,SANTIZO Bryan,W,3,0,0,6,6
+12,,Group F - Match 12,France,Guatemala,LOKOKA Francis,GK,22,0,0,23,23
+12,,Group F - Match 12,France,Guatemala,BELHAJ Sid,DF,11,0,2,31,33
+12,,Group F - Match 12,France,Guatemala,TOURE Mamadou Siragassy W,W,12,0,4,44,48
+12,,Group F - Match 12,France,Guatemala,MENENDEZ Nicolas,P,10,0,8,14,22
+12,,Group F - Match 12,France,Guatemala,TCHAPTCHET Arthur,P,9,2,4,11,15
+12,,Group F - Match 12,France,Guatemala,RAMIREZ Kevin,DF,13,1,5,42,47
+12,,Group F - Match 12,France,Guatemala,BENDALI Steve,W,12,0,2,38,40
+12,,Group F - Match 12,France,Guatemala,SAADAOUI Ayoub,DF,17,0,7,44,51
+12,,Group F - Match 12,France,Guatemala,LUTIN Nelson,W,8,1,3,27,30
+12,,Group F - Match 12,France,Guatemala,MOHAMMED Abdessamad,P,19,1,6,64,70
+12,,Group F - Match 12,France,Guatemala,MOUHOUDINE Souheil,DF,24,1,10,72,82
+12,,Group F - Match 12,France,Guatemala,GARROS Thibaut,GK,18,0,2,25,27
+12,,Group F - Match 12,France,Guatemala,TOURE Mamadou,DF,12,0,0,25,25
+12,,Group F - Match 12,France,Guatemala,GUIRIO Ouassini,W,13,0,7,26,33
+13,,Group A - Match 13,Costa Rica,Netherlands,ROSALES Cesar,GK,40,0,4,51,55
+13,,Group A - Match 13,Costa Rica,Netherlands,VINDAS Gilberth,W,12,0,1,16,17
+13,,Group A - Match 13,Costa Rica,Netherlands,GOMEZ Jeremy,W,2,0,0,1,1
+13,,Group A - Match 13,Costa Rica,Netherlands,CHAVARRIA Diego,P,18,0,5,21,26
+13,,Group A - Match 13,Costa Rica,Netherlands,SALAS Jean,FW,23,0,5,33,38
+13,,Group A - Match 13,Costa Rica,Netherlands,FONSECA Victor,FW,4,0,1,5,6
+13,,Group A - Match 13,Costa Rica,Netherlands,CABALCETA Minor,P,13,0,2,9,11
+13,,Group A - Match 13,Costa Rica,Netherlands,LEON Yosel,W,7,1,1,13,14
+13,,Group A - Match 13,Costa Rica,Netherlands,RODRIGUEZ Pablo,FW,10,0,3,14,17
+13,,Group A - Match 13,Costa Rica,Netherlands,CUBILLO Edwin,FW,30,0,3,68,71
+13,,Group A - Match 13,Costa Rica,Netherlands,GOMEZ Daniel,W,25,0,4,25,29
+13,,Group A - Match 13,Costa Rica,Netherlands,NAVARRETE Lui S,W,9,0,0,18,18
+13,,Group A - Match 13,Costa Rica,Netherlands,GAMBOA Enmanuel,P,7,0,0,3,3
+13,,Group A - Match 13,Netherlands,Costa Rica,KU Ij KManuel,GK,39,0,0,40,40
+13,,Group A - Match 13,Netherlands,Costa Rica,CRETIER Jordy,DF,21,0,2,45,47
+13,,Group A - Match 13,Netherlands,Costa Rica,CEYAR Tevfik,DF,19,0,4,63,67
+13,,Group A - Match 13,Netherlands,Costa Rica,BOUKHARI Ayoub,FW,19,0,5,60,65
+13,,Group A - Match 13,Netherlands,Costa Rica,MOSSAOUI Karim,MF,20,0,3,77,80
+13,,Group A - Match 13,Netherlands,Costa Rica,MARTINUS Jordany,P,11,0,3,16,19
+13,,Group A - Match 13,Netherlands,Costa Rica,ATTAHIRI Abdessamad,DF,22,0,3,59,62
+13,,Group A - Match 13,Netherlands,Costa Rica,BOUZAMBOU Said,P,17,1,5,29,34
+13,,Group A - Match 13,Netherlands,Costa Rica,OUADDOUHI Smail,P,21,1,14,62,76
+13,,Group A - Match 13,Netherlands,Costa Rica,BOUYOUZAN Lahcen,MF,1,0,0,2,2
+13,,Group A - Match 13,Netherlands,Costa Rica,CHIH Mohamed,DF,10,0,2,16,18
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,SENBAT Arut,GK,40,0,1,36,37
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,WIN Gwo NNarongsak,DF,8,0,0,25,25
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,JANPHON Alongkorn,W,4,0,2,20,22
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,ARANSANYALAK Krit,W,2,1,1,9,10
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,PRAPHAPHAN Itticha,DF,20,2,6,65,71
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,SORNWICHIAN Jira Wat,DF,17,0,2,58,60
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,WONGKAEO Kritsada,DF,9,0,4,31,35
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,SRIRANGPIROT Wora Sak,W,17,0,0,34,34
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,THUEANKLANG Suphawut,P,10,2,7,25,32
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,PHALAPHRUEK Sarawut,DF,22,1,4,74,78
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,OSAMANMUSA Muhammad P,P,22,2,6,30,36
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,JUNGWONGSUK Ronnachai DF,DF,16,1,4,44,48
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,CHAEMCHAROEN Apiwat,W,13,1,4,46,50
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,RUEDA Kevin,GK,29,0,0,37,37
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,CABRERA Cristian,MF,16,0,0,25,25
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,GONZALEZ Jorge,DF,20,0,5,69,74
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,MOREJON Cristian,DF,24,2,12,85,97
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,LLANES Berni,P,11,0,2,17,19
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,VALIENTE Cristian,MF,18,1,5,40,45
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,TAMAYO Pablo,MF,2,0,2,3,5
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,HERNANDEZ Jonathan,P,25,0,9,24,33
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,MARTINEZ Iduan,MF,23,1,9,67,76
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,COTILLA Dayan,MF,20,1,7,45,52
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,PEREZ Ariel,GK,8,0,0,4,4
+14,17 September 2024,Group B - Match 14,Cuba,Thailand,ALVAREZ Barbaro,P,4,0,0,3,3
+15,,Group A - Match 15,Uzbekistan,Paraguay,BOTIROV Fazliddin,DF,12,0,1,26,27
+15,,Group A - Match 15,Uzbekistan,Paraguay,ADILOV Mashrab,DF,16,0,0,80,80
+15,,Group A - Match 15,Uzbekistan,Paraguay,ROPIEV Ikhtiyor,W,26,0,7,80,87
+15,,Group A - Match 15,Uzbekistan,Paraguay,AKHA Djo NOVMuzaffar,P,8,0,8,8,16
+15,,Group A - Match 15,Uzbekistan,Paraguay,KHAMROEVI Ikhomjon,DF,21,0,1,60,61
+15,,Group A - Match 15,Uzbekistan,Paraguay,RAKHMATOV Anaskhon,W,2,0,1,2,3
+15,,Group A - Match 15,Uzbekistan,Paraguay,NISHONOV Khusniddin,W,25,1,6,60,66
+15,,Group A - Match 15,Uzbekistan,Paraguay,TULKINOVE Ibek,P,12,0,2,8,10
+15,,Group A - Match 15,Uzbekistan,Paraguay,USMONOV Akbar,P,15,0,8,54,62
+15,,Group A - Match 15,Uzbekistan,Paraguay,AKHMETZYANOV Abror,P,18,0,7,31,38
+15,,Group A - Match 15,Uzbekistan,Paraguay,ELMURODOV Abbos,GK,34,0,3,66,69
+15,,Group A - Match 15,Uzbekistan,Paraguay,BERKINOV Samariddin,W,11,0,4,16,20
+15,,Group A - Match 15,Paraguay,Uzbekistan,ROJAS Alan,DF,17,0,0,34,34
+15,,Group A - Match 15,Paraguay,Uzbekistan,MENDEZ Emerson,W,11,0,4,24,28
+15,,Group A - Match 15,Paraguay,Uzbekistan,SALAS Javier Adolfo,FW,34,1,8,97,105
+15,,Group A - Match 15,Paraguay,Uzbekistan,PASCOTTINI Pedro,W,8,0,2,31,33
+15,,Group A - Match 15,Paraguay,Uzbekistan,MARTINEZ Hugo,W,12,0,5,17,22
+15,,Group A - Match 15,Paraguay,Uzbekistan,BAEZ Arnaldo,P,29,1,6,59,65
+15,,Group A - Match 15,Paraguay,Uzbekistan,MARTINEZ Francisco,FW,25,1,3,20,23
+15,,Group A - Match 15,Paraguay,Uzbekistan,GONZALEZ Giovanni,GK,40,0,9,60,69
+15,,Group A - Match 15,Paraguay,Uzbekistan,AMARILLAA Ido,P,4,0,0,6,6
+15,,Group A - Match 15,Paraguay,Uzbekistan,ESPINOZA Jorge,W,20,1,11,82,93
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,GUITTA,GK,5,0,1,7,8
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,WILLIAN,GK,35,0,1,26,27
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,MARLON,DF,19,0,2,60,62
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,NEGUINHO,DF,18,1,5,52,57
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,MARCEL,W,20,2,7,71,78
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,DYEGO,W,18,1,3,65,68
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,LEANDROLINO,W,17,0,5,62,67
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,PITO,P,25,2,5,53,58
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,FERRAO,P,8,0,3,7,10
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,ARTHUR,W,15,1,3,61,64
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,RAFASANTOS,P,8,1,7,22,29
+16,17 September 2024,Group B - Match 16,Brazil,Croatia,FELIPEVALERIO,W,12,0,2,40,42
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,PRIMIC Zoran,GK,20,0,1,19,20
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,BASKOVIC Filip,GK,20,0,0,23,23
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,CEKOL Kristian,W,19,0,4,45,49
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,KUSTURA Duje,DF,14,0,0,34,34
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,VUKMIR Niko,DF,10,0,2,25,27
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,KURAJA Marko,W,5,0,0,7,7
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,JELOVCIC Franco,MF,22,0,5,44,49
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,MARINOVIC Dario,W,13,1,4,29,33
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,PERIC Luka,P,18,0,3,19,22
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,Nov AKTihomir,DF,22,0,2,60,62
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,SEKULIC Antonio,P,13,0,0,16,16
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,JURLINA Josip,W,15,0,3,38,41
+16,17 September 2024,Group B - Match 16,Croatia,Brazil,MATAJA David,P,9,0,2,10,12
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,GOMITO,GK,40,0,0,41,41
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,ARROZDOCE,DF,5,0,1,12,13
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,VEDO,DF,7,1,2,14,16
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,PESADO,P,5,0,2,12,14
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,BRAULIOFONTOURA,FW,14,0,1,14,15
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,ANDERSONFORTES,W,12,0,5,29,34
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,HELBER,MF,31,1,10,67,77
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,CHICO,DF,26,0,3,60,63
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,KALUANDA,W,3,0,0,12,12
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,10 Jo,W,27,0,7,79,86
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,ADERITO,FW,23,0,3,34,37
+17,18 September 2024,Group C - Match 17,Angola,Ukraine,PAULO,DF,7,0,0,25,25
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,SUKHOV Oleksandr,GK,40,0,1,61,62
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,SHVED Nazar,DF,21,1,4,34,38
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,MELNYK Andrii,FW,11,1,1,26,27
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,ZHUK Yevhenii,DF,7,1,5,5,10
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,MYKYTIUK Mykola,MF,21,0,6,46,52
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,SEMENCHENKO Rostyslav,FW,19,0,7,35,42
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,CHERNIAVSKYI Ihor,DF,14,1,4,14,18
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,ABAKSHYN Danyil,FW,14,0,4,20,24
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,ZVARYCH Mykhailo,DF,21,1,5,41,46
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,FARENIUK Artem,FW,5,0,1,8,9
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,KORSUN Ihor,DF,19,2,12,35,47
+17,18 September 2024,Group C - Match 17,Ukraine,Angola,SHOTURMA Petro,DF,8,0,2,30,32
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,AHMEDABDEIHAFIDE,DF,18,0,2,35,37
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,ABRAHEEMSUHAYB,DF,32,0,1,72,73
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,MOHAMEDZREEG,FW,18,0,5,27,32
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,SULIMANALDRWLSH,DF,16,0,2,26,28
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,HUSAMBANINA,DF,13,0,0,28,28
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,AHMEDALAJNEF,W,6,0,0,4,4
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,MOHAMEDKHAMIS,MF,20,1,2,49,51
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,ALIJAZOORA,FW,14,0,1,19,20
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,RASHIDHAKAM,MF,4,0,0,5,5
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,FERASABUKSHEAM,GK,40,0,1,36,37
+18,18 September 2024,Group D - Match 18,Libya,Kazakhstan,IBRAHIMLEMHAMMEL,MF,19,0,7,35,42
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,HIGUITA,GK,38,0,1,78,79
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,KNAUB Arnold,DF,23,0,6,54,60
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,TUREGAZIN Rinat,FW,2,0,0,4,4
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,DARIBAY Akzhol,FW,17,0,2,46,48
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,ABDUMANAPULY Abdirassi IFW,FW,10,0,3,13,16
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,LEO,DF,23,0,8,79,87
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,AKBALIKOVA Ibert,FW,22,1,6,24,30
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,YESSENAMANOV Chingiz,DF,18,0,5,50,55
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,OR Azo VBirzhan,DF,10,1,5,15,20
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,RASHIT Zhakhangir,FW,11,1,2,24,26
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,DOUGLASJR.,DF,26,0,18,98,116
+19,,Group C - Match 19,Argentina,Afghanistan,SARMIENTO Nicolas,GK,40,0,1,35,36
+19,,Group C - Match 19,Argentina,Afghanistan,CLAUDINO Angel,W,16,0,4,42,46
+19,,Group C - Match 19,Argentina,Afghanistan,BOLOALEMANY Lu Ca S,W,21,0,4,49,53
+19,,Group C - Match 19,Argentina,Afghanistan,CO Rs OSebastian,DF,17,0,3,37,40
+19,,Group C - Match 19,Argentina,Afghanistan,ROSA Matias,P,13,2,6,14,20
+19,,Group C - Match 19,Argentina,Afghanistan,GAUNA Luciano,W,20,0,5,50,55
+19,,Group C - Match 19,Argentina,Afghanistan,BORRUTO Cristian,P,14,0,5,25,30
+19,,Group C - Match 19,Argentina,Afghanistan,VAPORAKI Constantino,W,14,0,0,35,35
+19,,Group C - Match 19,Argentina,Afghanistan,BRANDI Alan,P,12,0,1,11,12
+19,,Group C - Match 19,Argentina,Afghanistan,ARRIETA Kevin,W,8,0,3,19,22
+19,,Group C - Match 19,Argentina,Afghanistan,TABORDA Pablo,DF,25,0,3,64,67
+19,,Group C - Match 19,Afghanistan,Argentina,SAFARI Javad,GK,38,0,4,53,57
+19,,Group C - Match 19,Afghanistan,Argentina,NOROWZI Mahdi,DF,25,0,6,87,93
+19,,Group C - Match 19,Afghanistan,Argentina,MOHAMMADI Hu SSain,W,11,0,10,27,37
+19,,Group C - Match 19,Afghanistan,Argentina,HOSSAINI Hamid,W,25,0,4,67,71
+19,,Group C - Match 19,Afghanistan,Argentina,HOSSEINPOOR Reza,DF,5,0,0,14,14
+19,,Group C - Match 19,Afghanistan,Argentina,GHOLAMI Mehran,W,15,0,3,45,48
+19,,Group C - Match 19,Afghanistan,Argentina,QANBARI Omid,P,17,0,7,45,52
+19,,Group C - Match 19,Afghanistan,Argentina,KAZEMI Akbar,P,25,0,4,44,48
+19,,Group C - Match 19,Afghanistan,Argentina,MORADI Mohammad,W,9,0,0,35,35
+19,,Group C - Match 19,Afghanistan,Argentina,MAHMOODI Farzad,W,20,0,0,33,33
+19,,Group C - Match 19,Afghanistan,Argentina,EBRAHIMI Khodadad,DF,10,0,1,24,25
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,HERRERO Je SUS,GK,13,0,0,11,11
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,PEREZ Antonio,DF,13,0,4,70,74
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,CATELA,W,17,3,16,68,84
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,BRAGA Tomaz,DF,16,0,5,68,73
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,BOYIS,DF,11,0,11,63,74
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,GOMEZ Raul,P,14,1,11,28,39
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,CORTES Francisco,W,17,0,6,74,80
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,FERNANDEZ Adolfo,W,23,0,16,116,132
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,GORDILLO Je SUS,W,16,1,12,28,40
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,PLANA Didac,GK,27,0,0,34,34
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,MELLADO Miguel,W,23,1,17,134,151
+20,18 September 2024,Group D - Match 20,Spain,New Zealand,CAMPOS Raul,P,10,1,10,37,47
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,ANTAMANOV Mikhail,GK,36,0,0,33,33
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,PAULSEN Adam,W,14,0,3,7,10
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,TWIGG Art,FW,7,1,1,5,6
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,MALIVUK Miroslav,DF,7,0,0,4,4
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,ALI Rahan,FW,17,0,0,12,12
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,MARTIN Ethan,DF,15,0,1,23,24
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,WISNEWSKI Logan,DF,22,0,3,36,39
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,ASHBY-PECKHAM Stephen,DF,11,0,0,12,12
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,MANICKUM Dylan,W,26,0,0,27,27
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,DITFORT Jordan,W,22,0,1,14,15
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,STEELE Patrick,GK,4,0,0,4,4
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,HAWKINS Oban,W,4,0,0,5,5
+20,18 September 2024,Group D - Match 20,New Zealand,Spain,SHARPLIN Casey,W,15,0,1,20,21
+21,19 September 2024,Group E - Match 21,Morocco,Panama,ANBIA Abdelkrim,GK,40,0,0,33,33
+21,19 September 2024,Group E - Match 21,Morocco,Panama,DAHANI Anas,MF,12,0,5,18,23
+21,19 September 2024,Group E - Match 21,Morocco,Panama,ELAYYANE Anas,P,27,0,2,102,104
+21,19 September 2024,Group E - Match 21,Morocco,Panama,KAMAL Mohamed,MF,8,0,0,22,22
+21,19 September 2024,Group E - Match 21,Morocco,Panama,AMAZAL Ismail,DF,17,0,3,57,60
+21,19 September 2024,Group E - Match 21,Morocco,Panama,CHARRAOUI Soufian,FW,17,2,4,45,49
+21,19 September 2024,Group E - Match 21,Morocco,Panama,BOUMEZOU Otmane,P,14,0,1,32,33
+21,19 September 2024,Group E - Match 21,Morocco,Panama,ELMESRAR Soufiane,W,25,2,9,86,95
+21,19 September 2024,Group E - Match 21,Morocco,Panama,BOUZID Khalid,MF,12,0,1,45,46
+21,19 September 2024,Group E - Match 21,Morocco,Panama,RAISSELFENNI Idriss,MF,28,2,5,100,105
+21,19 September 2024,Group E - Match 21,Panama,Morocco,CABALLEROJO Se,DF,10,0,1,13,14
+21,19 September 2024,Group E - Match 21,Panama,Morocco,FORERO Mario,W,4,0,0,3,3
+21,19 September 2024,Group E - Match 21,Panama,Morocco,GARCIA Yail,DF,10,0,1,21,22
+21,19 September 2024,Group E - Match 21,Panama,Morocco,CASTILLO Ricardo,DF,10,0,1,20,21
+21,19 September 2024,Group E - Match 21,Panama,Morocco,ORTIZ Abdiel,W,13,1,3,29,32
+21,19 September 2024,Group E - Match 21,Panama,Morocco,ESCOBAR Jose,DF,2,0,1,4,5
+21,19 September 2024,Group E - Match 21,Panama,Morocco,MILORD Ruman,W,25,0,4,45,49
+21,19 September 2024,Group E - Match 21,Panama,Morocco,CAMPOS Aquiles,P,11,1,1,17,18
+21,19 September 2024,Group E - Match 21,Panama,Morocco,MAQUENSIA Ifonso,W,35,1,7,111,118
+21,19 September 2024,Group E - Match 21,Panama,Morocco,CASTRELLON Abdiel,P,19,0,6,28,34
+21,19 September 2024,Group E - Match 21,Panama,Morocco,ALVAREZ Jose,GK,40,0,0,45,45
+21,19 September 2024,Group E - Match 21,Panama,Morocco,VASQUEZ Luis,W,9,0,2,13,15
+21,19 September 2024,Group E - Match 21,Panama,Morocco,YEARWOODJO Se,W,12,0,5,25,30
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,MOHAMMADI Bagher,GK,20,0,3,17,20
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,MOMENI Saeid,GK,20,0,2,21,23
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,YOUSEFKHAH Sajad,MF,8,0,7,24,31
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,RAFIEIPOUR Alireza,DF,13,0,5,40,45
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,DERAKHSHANI Mohammadhossein,DF,15,0,2,46,48
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,SANGI Mohammadreza,DF,14,0,1,47,48
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,HASSANZADEH Ali,MF,10,0,2,34,36
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,OLADGHOBAD Moslem,MF,10,0,2,45,47
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,AHMADABBASI Saeid,P,13,3,12,14,26
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,TAYEBI Hossein,P,12,2,8,30,38
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,KARIMI Mahdi,MF,20,1,15,55,70
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,AGHAPOUR Salar,MF,20,2,8,58,66
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,DA Vou DIAmirhossein,MF,9,0,1,22,23
+22,19 September 2024,Group F - Match 22,Iran,Guatemala,A Zi MIBehrooz,P,16,1,8,29,37
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,REYES Jose,GK,38,0,0,38,38
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,PANIAGUA Jenner,DF,13,0,1,26,27
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,TAGRE Nelson,P,5,0,1,9,10
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,SANTIZO Edgar,DF,24,1,4,59,63
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,MARIN Jose,W,8,0,0,9,9
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,ALVARADO Roman,W,20,0,6,23,29
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,RUIZ Patrick,W,15,2,6,50,56
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,SANDOVAL Marvin,W,21,1,5,35,40
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,RUIZ Wanderley,W,18,0,4,40,44
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,AGUILAR Alan,DF,12,0,2,18,20
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,DIA Zjhonny,W,6,0,1,4,5
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,CAMPAIGNAC Fernando,P,17,0,1,9,10
+22,19 September 2024,Group F - Match 22,Guatemala,Iran,SANTIZO Bryan,W,3,0,0,6,6
+23,,Group E - Match 23,Portugal,Tajikistan,EDUSOUSA,GK,40,0,1,49,50
+23,,Group E - Match 23,Portugal,Tajikistan,ANDRECOELHO,DF,13,0,8,54,62
+23,,Group E - Match 23,Portugal,Tajikistan,TOMASPACO,DF,13,0,2,41,43
+23,,Group E - Match 23,Portugal,Tajikistan,AFONSOJESUS,W,10,0,4,32,36
+23,,Group E - Match 23,Portugal,Tajikistan,FABIOCECILIO,DF,11,0,4,30,34
+23,,Group E - Match 23,Portugal,Tajikistan,ZICKY,FW,12,1,2,24,26
+23,,Group E - Match 23,Portugal,Tajikistan,LUCIOROCHA,W,15,0,5,41,46
+23,,Group E - Match 23,Portugal,Tajikistan,ERICK,P,17,1,3,48,51
+23,,Group E - Match 23,Portugal,Tajikistan,JOAOMATOS,DF,15,0,0,33,33
+23,,Group E - Match 23,Portugal,Tajikistan,BRUNOCOELHO,W,14,0,3,55,58
+23,,Group E - Match 23,Portugal,Tajikistan,PANY,W,14,1,5,36,41
+23,,Group E - Match 23,Portugal,Tajikistan,TIAGOBRITO,W,15,0,6,68,74
+23,,Group E - Match 23,Portugal,Tajikistan,KUTCHY,W,11,0,4,29,33
+23,,Group E - Match 23,Tajikistan,Portugal,BEKMURODOV Firuz,GK,40,0,7,89,96
+23,,Group E - Match 23,Tajikistan,Portugal,UMAROV Abduqaiyum,DF,2,0,0,3,3
+23,,Group E - Match 23,Tajikistan,Portugal,ISMOILOV Nasratsho,DF,14,0,2,35,37
+23,,Group E - Match 23,Tajikistan,Portugal,RIZO Mov Samandar,FW,20,0,6,35,41
+23,,Group E - Match 23,Tajikistan,Portugal,KH Oj AEVBahodur,FW,16,0,3,29,32
+23,,Group E - Match 23,Tajikistan,Portugal,SHARIPOV Muhamadjon,FW,19,0,0,17,17
+23,,Group E - Match 23,Tajikistan,Portugal,SARDOROV Fayzali,FW,13,0,6,31,37
+23,,Group E - Match 23,Tajikistan,Portugal,ALIMAKHMADOV Nekruz,FW,13,0,1,9,10
+23,,Group E - Match 23,Tajikistan,Portugal,ALIEV Komron,FW,21,1,7,49,56
+23,,Group E - Match 23,Tajikistan,Portugal,KUZIEV Umed,FW,10,0,1,22,23
+23,,Group E - Match 23,Tajikistan,Portugal,SOLIEV Bakhtiyor,DF,9,1,1,10,11
+23,,Group E - Match 23,Tajikistan,Portugal,SALOMOV Dilshod,DF,23,0,2,42,44
+24,19 September 2024,Group F - Match 24,France,Venezuela,LOKOKA Francis,GK,40,0,0,47,47
+24,19 September 2024,Group F - Match 24,France,Venezuela,BELHAJ Sid,DF,12,1,3,35,38
+24,19 September 2024,Group F - Match 24,France,Venezuela,Tou REMamadou Siragassy W,W,15,0,2,50,52
+24,19 September 2024,Group F - Match 24,France,Venezuela,MENENDEZ Nicolas,P,9,1,3,14,17
+24,19 September 2024,Group F - Match 24,France,Venezuela,TCHAPTCHET Arthur,P,6,0,1,7,8
+24,19 September 2024,Group F - Match 24,France,Venezuela,RAMIREZ Kevin,DF,9,2,6,24,30
+24,19 September 2024,Group F - Match 24,France,Venezuela,BENDALI Steve,W,3,0,0,9,9
+24,19 September 2024,Group F - Match 24,France,Venezuela,SAADAOUI Ayoub,DF,20,1,2,46,48
+24,19 September 2024,Group F - Match 24,France,Venezuela,LUTIN Nelson,W,8,1,1,26,27
+24,19 September 2024,Group F - Match 24,France,Venezuela,MOHAMMED Abdessamad,P,22,0,4,58,62
+24,19 September 2024,Group F - Match 24,France,Venezuela,MOUHOUDINE Souheil,DF,26,0,4,74,78
+24,19 September 2024,Group F - Match 24,France,Venezuela,TOURE Mamadou,DF,13,1,2,31,33
+24,19 September 2024,Group F - Match 24,France,Venezuela,GUIRIO Ouassini,W,17,0,2,29,31
+24,19 September 2024,Group F - Match 24,Venezuela,France,VASQUEZ Carlos,GK,13,0,1,9,10
+24,19 September 2024,Group F - Match 24,Venezuela,France,SANZ Carlos,DF,37,0,6,107,113
+24,19 September 2024,Group F - Match 24,Venezuela,France,CABARCAS Wilmer,P,6,0,1,5,6
+24,19 September 2024,Group F - Match 24,Venezuela,France,JIMENEZ Carlos,DF,1,0,0,4,4
+24,19 September 2024,Group F - Match 24,Venezuela,France,MORENO Alexander,W,3,0,0,7,7
+24,19 September 2024,Group F - Match 24,Venezuela,France,CARRENO Victor,W,12,0,1,31,32
+24,19 September 2024,Group F - Match 24,Venezuela,France,VIAMONTE Jesus,W,23,1,7,48,55
+24,19 September 2024,Group F - Match 24,Venezuela,France,TORRES Mikel,W,9,0,4,15,19
+24,19 September 2024,Group F - Match 24,Venezuela,France,BRICENO Kevin,P,20,2,8,34,42
+24,19 September 2024,Group F - Match 24,Venezuela,France,MORILLO Rafael,DF,6,0,1,20,21
+24,19 September 2024,Group F - Match 24,Venezuela,France,VIDALA Ifredo,FW,10,0,5,33,38
+24,19 September 2024,Group F - Match 24,Venezuela,France,VILLALOBOSJO Se,GK,25,0,0,32,32
+24,19 September 2024,Group F - Match 24,Venezuela,France,FRANCIA Milton,DF,23,0,6,48,54
+24,19 September 2024,Group F - Match 24,Venezuela,France,FRANCIA Saimond,DF,12,0,1,20,21
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,RUEDA Kevin,GK,28,0,0,27,27
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,HERNANDEZ Dyllan,MF,4,0,0,3,3
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,CABRERA Cristian,MF,12,0,1,23,24
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,MOREJON Cristian,DF,18,0,5,43,48
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,LLANES Berni,P,15,0,2,14,16
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,VALIENTE Cristian,MF,19,0,1,39,40
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,TAMAYO Pablo,MF,19,0,7,42,49
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,HERNANDEZ Jonathan,P,23,0,3,24,27
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,MARTINEZ Iduan,MF,21,0,2,49,51
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,COTILLA Dayan,MF,20,0,4,51,55
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,PEREZ Ariel,GK,12,0,0,16,16
+25,20 September 2024,Group B - Match 25,Cuba,Croatia,ALVAREZ Barbaro,P,9,0,1,20,21
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,PRIMIC Zoran,GK,39,0,1,46,47
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,CEKOL Kristian,W,20,2,10,81,91
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,KUSTURA Duje,DF,10,0,5,26,31
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,VUKMIR Niko,DF,6,1,4,25,29
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,JELOVCIC Franco,MF,18,0,7,87,94
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,MARINOVIC Dario,W,14,1,2,56,58
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,PERIC Luka,P,18,2,11,35,46
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,Nov AKTihomir,DF,21,0,5,72,77
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,SEKULIC Antonio,P,16,0,14,30,44
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,JURLINA Josip,W,11,0,4,46,50
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,MATAJA David,P,6,1,3,12,15
+25,20 September 2024,Group B - Match 25,Croatia,Cuba,POSTRUZIN Kristijan,W,21,0,4,68,72
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,SENBAT Arut,GK,7,0,0,9,9
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,WINGWON Narongsak,DF,7,0,0,8,8
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,JANPHON Alongkorn,W,10,0,1,38,39
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,ARANSANYALAK Krit,W,15,0,2,100,102
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,PRAPHAPHAN Itticha,DF,15,0,3,17,20
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,SORNWICHIAN Jirawat,DF,20,0,0,65,65
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,WONGKAEO Kritsada,DF,13,0,2,34,36
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,SRIRANGPIROT Worasak,W,17,0,2,21,23
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,THUEANKLANG Suphawut,P,13,0,3,48,51
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,PHALAPHRUEK Sara Wut,DF,10,0,4,12,16
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,OSAMANMUSA Muhammad P,P,21,1,7,55,62
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,HANKAMPA Katawut,GK,24,0,2,24,26
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,JUNGWONGSUK Ronnachai,DF,14,0,1,20,21
+26,20 September 2024,Group B - Match 26,Thailand,Brazil,CHAEMCHAROEN Apiwat,W,14,0,0,50,50
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,WILLIAN,GK,40,0,1,39,40
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,MARLON,DF,18,1,7,34,41
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,NEGUINHO,DF,14,0,3,52,55
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,MARCEL,W,19,3,10,57,67
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,DYEGO,W,20,0,1,78,79
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,LEANDROLINO,W,12,0,6,49,55
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,PITO,P,24,2,10,44,54
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,FERRAO,P,10,1,5,12,17
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,ARTHUR,W,16,0,4,39,43
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,RAFASANTOS,P,9,0,4,16,20
+26,20 September 2024,Group B - Match 26,Brazil,Thailand,FELIPEVALERIO,W,18,1,2,42,44
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,ROSALES Cesar,GK,40,0,2,51,53
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,VINDAS Gilberth,W,11,0,1,13,14
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,GOMEZ Jeremy,W,1,0,1,2,3
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,CHAVARRIA Diego,P,12,1,3,10,13
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,SALAS Jean,FW,27,1,6,37,43
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,FONSECA Victor,FW,10,0,0,6,6
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,CABALCETA Minor,P,21,1,10,23,33
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,LEON Yosel,W,4,1,1,7,8
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,RODRIGUEZ Pablo,FW,8,0,5,7,12
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,CUBILLO Edwin,FW,32,1,4,67,71
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,GOMEZ Daniel,W,28,0,7,39,46
+27,20 September 2024,Group A - Match 27,Costa Rica,Uzbekistan,NAVARRETE Lui S,W,6,0,0,8,8
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,BOTIROV Fazliddin,DF,13,0,2,20,22
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,ADILOV Mashrab,DF,15,1,2,67,69
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,ROPIEV Ikhtiyor,W,19,0,6,46,52
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,AKHA Djo NOVMuzaffar,P,7,0,1,18,19
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,KHAMROEVI Ikhomjon,DF,23,1,5,61,66
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,RAKHMATOV Anaskhon,W,3,0,0,4,4
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,NISHONOV Khusniddin,W,26,0,7,60,67
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,TULKINOVE Ibek,P,23,0,4,29,33
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,USMONOV Akbar,P,11,0,4,47,51
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,AKHMETZYANOV Abror,P,16,0,2,35,37
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,ELMURODOV Abbos,GK,36,0,3,57,60
+27,20 September 2024,Group A - Match 27,Uzbekistan,Costa Rica,BERKINOV Samariddin,W,8,1,4,19,23
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,KU Ij KManuel,GK,40,0,2,36,38
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,CRETIER Jordy,DF,16,2,2,18,20
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,CEYAR Tevfik,DF,26,0,2,48,50
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,BOUKHARI Ayoub,FW,19,0,2,26,28
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,MOSSAOUI Karim,MF,18,0,1,23,24
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,MARTINUS Jordany,P,16,1,1,9,10
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,ATTAHIRI Abdessamad,DF,24,0,1,46,47
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,BOUZAMBOU Said,P,8,0,0,7,7
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,OUADDOUH Ismail,P,21,0,3,37,40
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,BOUYOUZAN Lahcen,MF,1,0,0,2,2
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,BELHAJ Ishak,MF,3,0,0,5,5
+28,20 September 2024,Group A - Match 28,Netherlands,Paraguay,CHIH Mohamed,DF,8,2,3,5,8
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,INSFRAN Igor,GK,20,0,0,11,11
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,ROJAS Alan,DF,9,0,3,51,54
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,MENDEZ Emerson,W,23,0,8,67,75
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,RAMIREZ Marcio,GK,19,0,4,44,48
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,SUAREZ Lucas,W,14,1,2,29,31
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,SALAS Javier Adolfo,FW,26,0,7,92,99
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,PASCOTTINI Pedro,W,17,1,11,71,82
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,MARTINEZ Hugo,W,11,0,3,23,26
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,BAEZ Arnaldo,P,23,0,9,98,107
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,MARTINEZ Francisco,FW,16,0,3,46,49
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,AMARILLAA Ido,P,6,0,1,14,15
+28,20 September 2024,Group A - Match 28,Paraguay,Netherlands,ESPINOZA Jorge,W,16,0,5,81,86
+29,,Group D - Match 29,Kazakhstan,New Zealand,HIGUITA,GK,39,0,1,168,169
+29,,Group D - Match 29,Kazakhstan,New Zealand,KNAUB Arnold,DF,26,5,22,68,90
+29,,Group D - Match 29,Kazakhstan,New Zealand,TUREGAZIN Rinat,FW,19,1,5,46,51
+29,,Group D - Match 29,Kazakhstan,New Zealand,DARIBAY Akzhol,FW,16,1,1,58,59
+29,,Group D - Match 29,Kazakhstan,New Zealand,ABDUMANAPULY Abdirassil FW,FW,11,0,4,30,34
+29,,Group D - Match 29,Kazakhstan,New Zealand,LEO,DF,24,2,9,119,128
+29,,Group D - Match 29,Kazakhstan,New Zealand,AKBALIKOVA Ibert,FW,16,0,7,25,32
+29,,Group D - Match 29,Kazakhstan,New Zealand,YESSENAMANOV Chingiz,DF,11,0,5,49,54
+29,,Group D - Match 29,Kazakhstan,New Zealand,RASHIT Zhakhangir,FW,5,0,0,9,9
+29,,Group D - Match 29,Kazakhstan,New Zealand,DOUGLASJR.,DF,29,0,17,136,153
+29,,Group D - Match 29,New Zealand,Kazakhstan,ANTAMANOV Mikhail,GK,30,0,0,21,21
+29,,Group D - Match 29,New Zealand,Kazakhstan,PAULSEN Adam,W,14,0,3,21,24
+29,,Group D - Match 29,New Zealand,Kazakhstan,GREY Hamish,W,13,0,0,16,16
+29,,Group D - Match 29,New Zealand,Kazakhstan,TWIGG Art,FW,9,0,0,9,9
+29,,Group D - Match 29,New Zealand,Kazakhstan,MALIVUK Miroslav,DF,7,0,0,4,4
+29,,Group D - Match 29,New Zealand,Kazakhstan,ALI Rahan,FW,15,0,1,13,14
+29,,Group D - Match 29,New Zealand,Kazakhstan,MARTIN Ethan,DF,10,0,4,16,20
+29,,Group D - Match 29,New Zealand,Kazakhstan,WISNEWSKI Logan,DF,16,0,0,42,42
+29,,Group D - Match 29,New Zealand,Kazakhstan,ASHBY-PECKHAM Stephen,DF,13,0,3,24,27
+29,,Group D - Match 29,New Zealand,Kazakhstan,MANICKUM Dylan,W,26,0,1,42,43
+29,,Group D - Match 29,New Zealand,Kazakhstan,DITFORT Jordan,W,19,0,2,24,26
+29,,Group D - Match 29,New Zealand,Kazakhstan,STEELE Patrick,GK,10,0,0,10,10
+29,,Group D - Match 29,New Zealand,Kazakhstan,HAWKINS Oban,W,3,0,0,6,6
+29,,Group D - Match 29,New Zealand,Kazakhstan,SHARPLIN Casey,W,15,0,2,18,20
+30,21 September 2024,Group D - Match 30,Libya,Spain,ZIYADAZEEZ,GK,20,0,0,26,26
+30,21 September 2024,Group D - Match 30,Libya,Spain,AHMEDABDEIHAFIDE,DF,15,0,0,24,24
+30,21 September 2024,Group D - Match 30,Libya,Spain,ABRAHEEMSUHAYB,DF,32,0,0,56,56
+30,21 September 2024,Group D - Match 30,Libya,Spain,MOHAMEDZREEG,FW,16,0,0,12,12
+30,21 September 2024,Group D - Match 30,Libya,Spain,SULIMANALDRWLSH,DF,15,0,0,22,22
+30,21 September 2024,Group D - Match 30,Libya,Spain,HUSAMBANINA,DF,10,0,1,15,16
+30,21 September 2024,Group D - Match 30,Libya,Spain,AHMEDALAJNEF,W,7,0,1,10,11
+30,21 September 2024,Group D - Match 30,Libya,Spain,MOHAMEDKHAMIS,MF,15,0,0,23,23
+30,21 September 2024,Group D - Match 30,Libya,Spain,ALIJAZOORA,FW,9,0,1,11,12
+30,21 September 2024,Group D - Match 30,Libya,Spain,AHMEDALYAMNY,W,23,0,0,8,8
+30,21 September 2024,Group D - Match 30,Libya,Spain,RASHIDHAKAM,MF,9,0,0,16,16
+30,21 September 2024,Group D - Match 30,Libya,Spain,FERASABUKSHEAM,GK,20,0,0,26,26
+30,21 September 2024,Group D - Match 30,Libya,Spain,IBRAHIMLEMHAMMEL,MF,21,0,2,35,37
+30,21 September 2024,Group D - Match 30,Libya,Spain,MOHAMEDSEMO,DF,8,0,0,18,18
+30,21 September 2024,Group D - Match 30,Spain,Libya,HERRERO Je SUS,GK,20,0,0,14,14
+30,21 September 2024,Group D - Match 30,Spain,Libya,PEREZ Antonio,DF,17,0,12,58,70
+30,21 September 2024,Group D - Match 30,Spain,Libya,CATELA,W,17,1,16,51,67
+30,21 September 2024,Group D - Match 30,Spain,Libya,BRAGA Tomaz,DF,11,0,5,34,39
+30,21 September 2024,Group D - Match 30,Spain,Libya,BOYIS,DF,12,0,2,27,29
+30,21 September 2024,Group D - Match 30,Spain,Libya,GOMEZ Raul,P,15,0,5,20,25
+30,21 September 2024,Group D - Match 30,Spain,Libya,CORTES Francisco,W,19,2,12,54,66
+30,21 September 2024,Group D - Match 30,Spain,Libya,FERNANDEZ Adolfo,W,19,1,14,58,72
+30,21 September 2024,Group D - Match 30,Spain,Libya,GORDILLO Je SUS,W,15,1,8,18,26
+30,21 September 2024,Group D - Match 30,Spain,Libya,CHEMI,GK,20,0,1,19,20
+30,21 September 2024,Group D - Match 30,Spain,Libya,MELLADO Miguel,W,23,3,19,96,115
+30,21 September 2024,Group D - Match 30,Spain,Libya,CAMPOS Raul,P,12,0,7,25,32
+31,21 September 2024,Group C - Match 31,Angola,Argentina,GOMITO,GK,18,0,0,15,15
+31,21 September 2024,Group C - Match 31,Angola,Argentina,ARROZDOCE,DF,2,0,1,12,13
+31,21 September 2024,Group C - Match 31,Angola,Argentina,VEDO,DF,3,0,0,7,7
+31,21 September 2024,Group C - Match 31,Angola,Argentina,PESADO,P,8,0,2,27,29
+31,21 September 2024,Group C - Match 31,Angola,Argentina,BRAULIOFONTOURA,FW,25,0,2,24,26
+31,21 September 2024,Group C - Match 31,Angola,Argentina,ANDERSONFORTES,W,24,0,8,69,77
+31,21 September 2024,Group C - Match 31,Angola,Argentina,HELBER,MF,14,0,3,47,50
+31,21 September 2024,Group C - Match 31,Angola,Argentina,CHICO,DF,37,0,5,98,103
+31,21 September 2024,Group C - Match 31,Angola,Argentina,KALUANDA,W,4,0,0,13,13
+31,21 September 2024,Group C - Match 31,Angola,Argentina,Jo,W,25,3,7,78,85
+31,21 September 2024,Group C - Match 31,Angola,Argentina,ADERITO,FW,18,1,3,32,35
+31,21 September 2024,Group C - Match 31,Angola,Argentina,NELSINHO,GK,2,0,0,3,3
+31,21 September 2024,Group C - Match 31,Angola,Argentina,DENNIS,GK,20,0,0,19,19
+31,21 September 2024,Group C - Match 31,Argentina,Angola,SARMIENTO Nicolas,GK,19,0,0,15,15
+31,21 September 2024,Group C - Match 31,Argentina,Angola,TRIPODI Lucas,W,17,1,8,47,55
+31,21 September 2024,Group C - Match 31,Argentina,Angola,CLAUDINO Angel,W,14,1,5,37,42
+31,21 September 2024,Group C - Match 31,Argentina,Angola,BOLOALEMANY Lu Ca S,W,11,0,1,35,36
+31,21 September 2024,Group C - Match 31,Argentina,Angola,PLAZA Agustin,DF,18,0,1,32,33
+31,21 September 2024,Group C - Match 31,Argentina,Angola,CO Rs OSebastian,DF,8,0,1,17,18
+31,21 September 2024,Group C - Match 31,Argentina,Angola,ROSA Matias,P,15,0,4,15,19
+31,21 September 2024,Group C - Match 31,Argentina,Angola,GAUNA Luciano,W,4,0,1,10,11
+31,21 September 2024,Group C - Match 31,Argentina,Angola,BORRUTO Cristian,P,16,1,1,28,29
+31,21 September 2024,Group C - Match 31,Argentina,Angola,VAPORAKI Constantino,W,11,0,0,23,23
+31,21 September 2024,Group C - Match 31,Argentina,Angola,BRANDI Alan,P,13,5,6,17,23
+31,21 September 2024,Group C - Match 31,Argentina,Angola,KRAVETZKY Nicolas,GK,20,0,0,13,13
+31,21 September 2024,Group C - Match 31,Argentina,Angola,ARRIETA Kevin,W,20,1,10,45,55
+31,21 September 2024,Group C - Match 31,Argentina,Angola,TABORDA Pablo,DF,14,0,3,48,51
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,SUKHOV Oleksandr,GK,39,0,2,38,40
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,SHVED Nazar,DF,20,0,6,43,49
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,ZHUK Yevhenii,DF,7,1,5,4,9
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,MYKYTIUK Mykola,MF,22,0,6,27,33
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,SEMENCHENKO Rosty Slav,FW,19,0,5,35,40
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,CHERNIAVSKYI Ihor,DF,3,0,0,7,7
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,ABAKSHYN Danyil,FW,21,1,5,22,27
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,ZVARYCH Mykhailo,DF,20,1,5,38,43
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,FARENIUK Artem,FW,10,0,0,8,8
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,SAVENKO Yurii,GK,1,0,1,1,2
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,KORSUN Ihor,DF,20,1,6,32,38
+32,21 September 2024,Group C - Match 32,Ukraine,Afghanistan,SHOTURMA Petro,DF,18,0,4,41,45
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,SAFARI Javad,GK,36,0,1,43,44
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,NOROWZI Mahdi,DF,21,0,4,80,84
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,MOHAMMADI Hu SSain,W,15,0,4,21,25
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,HOSSAINI Hamid,W,19,0,5,61,66
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,HOSSEINPOOR Reza,DF,17,0,4,26,30
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,GHOLAMI Mehran,W,18,1,4,27,31
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,QANBARI Omid,P,25,0,6,38,44
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,KAZEMI Akbar,P,19,0,5,43,48
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,MORADI Mohammad,W,11,0,2,26,28
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,MAHMOODI Farzad,W,13,0,4,20,24
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,EBRAHIMI Khodadad,DF,3,0,1,12,13
+32,21 September 2024,Group C - Match 32,Afghanistan,Ukraine,HOSSEINI Sayed,DF,3,0,0,5,5
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,ANBIA Abdelkrim,GK,22,0,0,18,18
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,DAHANI Anas,MF,4,0,0,12,12
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,ELAYYANE Anas,P,28,0,3,79,82
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,KAMAL Mohamed,MF,6,0,1,10,11
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,BORITE Soufiane,DF,14,0,0,39,39
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,AMAZAL Ismail,DF,4,0,1,8,9
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,CHARRAOUI Soufian,FW,18,0,4,56,60
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,BOUMEZOU Otmane,P,15,0,0,31,31
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,ELMESRAR Soufiane,W,28,1,9,86,95
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,BOUZID Khalid,MF,10,0,1,21,22
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,BENSELLAM Youssef,GK,17,0,0,39,39
+33,22 September 2024,Group E - Match 33,Morocco,Portugal,RAISSELFENNI Idriss,MF,34,0,2,112,114
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,EDUSOUSA,GK,40,0,0,39,39
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,ANDRECOELHO,DF,10,0,4,29,33
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,TOMASPACO,DF,12,0,1,24,25
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,AFONSOJESUS,W,9,0,0,29,29
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,FABIOCECILIO,DF,8,0,3,19,22
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,ZICKY,FW,16,1,3,14,17
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,LUCIOROCHA,W,12,0,1,18,19
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,ERICK,P,21,1,2,34,36
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,JOAOMATOS,DF,15,0,1,23,24
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,BRUNOCOELHO,W,16,2,4,40,44
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,PANY,W,22,0,2,47,49
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,TIAGOBRITO,W,15,0,3,40,43
+33,22 September 2024,Group E - Match 33,Portugal,Morocco,KUTCHY,W,4,0,1,6,7
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,PENALOZA Jaime,GK,40,0,1,43,44
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,CABALLEROJO Se,DF,15,2,5,14,19
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,FORERO Mario,W,3,1,1,8,9
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,GARCIA Yail,DF,11,0,0,18,18
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,CASTILLO Ricardo,DF,18,0,0,35,35
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,ORTIZ Abdiel,W,9,0,0,15,15
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,ESCOBAR Jose,DF,4,0,2,9,11
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,MILORD Ruman,W,18,1,4,42,46
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,CAMPOS Aquiles,P,11,0,3,18,21
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,MAQUENSIA Ifonso,W,35,1,9,99,108
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,CASTRELLON Abdiel,P,17,2,9,19,28
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,VASQUEZ Luis,W,7,0,1,12,13
+34,22 September 2024,Group E - Match 34,Panama,Tajikistan,YEARWOODJO Se,W,12,0,5,19,24
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,BEKMURODOV Firuz,GK,40,0,8,111,119
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,ISMOILOV Nasratsho,DF,5,0,1,13,14
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,RIZO Mov Samandar,FW,21,1,7,64,71
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,YOROV Idris,FW,22,1,12,69,81
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,KH Oj AEVBahodur,FW,9,0,3,35,38
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,SHARIPOV Muhamadjon,FW,14,0,2,27,29
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,SARDOROV Fayzali,FW,19,0,8,54,62
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,ALIMAKHMADOV Nekruz,FW,14,1,3,19,22
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,ALIEV Komron,FW,22,0,8,80,88
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,KUZIEV Umed,FW,4,0,0,12,12
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,SOLIEV Bakhtiyor,DF,12,0,4,19,23
+34,22 September 2024,Group E - Match 34,Tajikistan,Panama,SALOMOV Dilshod,DF,18,0,4,44,48
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,VASQUEZ Carlos,GK,39,0,1,38,39
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,SANZ Carlos,DF,35,1,14,83,97
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,CABARCAS Wilmer,P,5,1,2,6,8
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,MORENO Alexander,W,12,0,4,16,20
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,CARRENO Victor,W,20,1,3,28,31
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,VIAMONTE Jesus,W,24,1,5,55,60
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,TORRES Mikel,W,9,0,4,8,12
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,BRICENO Kevin,P,20,3,11,25,36
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,MORILLO Rafael,DF,7,0,0,10,10
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,VIDALA Ifredo,FW,11,0,3,13,16
+35,22 September 2024,Group F - Match 35,Venezuela,Guatemala,FRANCIA Milton,DF,18,0,6,26,32
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,MAZARIEGOS Angel,GK,3,0,1,6,7
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,REYES Jose,GK,20,0,0,28,28
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,PANIAGUA Jenner,DF,26,1,4,74,78
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,TAGRE Nelson,P,11,1,3,23,26
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,SANTIZO Edgar,DF,30,0,2,161,163
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,MARIN Jose,W,2,0,4,12,16
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,ALVARADO Roman,W,15,0,4,25,29
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,RUIZ Patrick,W,27,0,8,94,102
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,SANDOVAL Marvin,W,26,1,8,52,60
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,AGUILAR Alan,DF,23,0,2,106,108
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,DIA Zjhonny,W,7,0,0,11,11
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,CAMPAIGNAC Fernando,P,6,0,0,6,6
+35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,SANTIZO Bryan,W,4,0,1,16,17
+36,22 September 2024,Group F - Match 36,France,Iran,LOKOKA Francis,GK,6,0,0,7,7
+36,22 September 2024,Group F - Match 36,France,Iran,BELHAJ Sid,DF,21,0,1,43,44
+36,22 September 2024,Group F - Match 36,France,Iran,TOURE Mamadou Siragassyw,W,7,1,1,18,19
+36,22 September 2024,Group F - Match 36,France,Iran,MENENDEZ Nicolas,P,11,0,1,13,14
+36,22 September 2024,Group F - Match 36,France,Iran,TCHAPTCHET Arthur,P,21,0,0,34,34
+36,22 September 2024,Group F - Match 36,France,Iran,RAMIREZ Kevin,DF,24,0,2,32,34
+36,22 September 2024,Group F - Match 36,France,Iran,BENDALI Steve,W,12,0,0,24,24
+36,22 September 2024,Group F - Match 36,France,Iran,SAADAOUI Ayoub,DF,17,0,1,22,23
+36,22 September 2024,Group F - Match 36,France,Iran,LUTIN Nelson,W,12,0,0,44,44
+36,22 September 2024,Group F - Match 36,France,Iran,MOUHOUDINE Souheil,DF,20,0,0,72,72
+36,22 September 2024,Group F - Match 36,France,Iran,GARROS Thibaut,GK,31,0,1,22,23
+36,22 September 2024,Group F - Match 36,France,Iran,TOURE Mamadou,DF,18,0,1,29,30
+36,22 September 2024,Group F - Match 36,Iran,France,MOHAMMADI Bagher,GK,17,0,2,10,12
+36,22 September 2024,Group F - Match 36,Iran,France,MOMENI Saeid,GK,20,0,1,25,26
+36,22 September 2024,Group F - Match 36,Iran,France,YOUSEFKHAH Sajad,MF,17,0,0,54,54
+36,22 September 2024,Group F - Match 36,Iran,France,RAFIEIPOUR Alireza,DF,22,1,2,63,65
+36,22 September 2024,Group F - Match 36,Iran,France,Mohammadhossein DERAKHSHANI,DF,18,0,1,74,75
+36,22 September 2024,Group F - Match 36,Iran,France,HASSANZADEH Ali,MF,25,0,3,71,74
+36,22 September 2024,Group F - Match 36,Iran,France,OLADGHOBAD Moslem,MF,12,1,5,47,52
+36,22 September 2024,Group F - Match 36,Iran,France,KARIMI Mahdi,MF,10,0,3,42,45
+36,22 September 2024,Group F - Match 36,Iran,France,AGHAPOUR Salar,MF,19,2,9,67,76
+36,22 September 2024,Group F - Match 36,Iran,France,D Avou DIAmirhossein,MF,25,0,3,56,59
+36,22 September 2024,Group F - Match 36,Iran,France,AZIMI Behrooz,P,15,0,2,28,30
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,WILLIAN,GK,40,0,0,23,23
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,MARLON,DF,25,0,4,49,53
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,NEGUINHO,DF,15,2,8,33,41
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,MARCEL,W,21,1,9,72,81
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,DYEGO,W,23,0,7,76,83
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,LEANDRO LINO,W,13,1,3,33,36
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,FERRAO,P,14,0,8,19,27
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,ARTHUR,W,18,0,4,52,56
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,RAFASANTOS,P,11,0,5,24,29
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,FELIPEVALERIO,W,20,1,6,53,59
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,ROSALES Cesar,GK,40,0,0,73,73
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,VINDAS Gilberth,W,14,0,2,41,43
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,CHAVARRIA Diego,P,15,0,3,17,20
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,SALAS Jean,FW,23,0,2,40,42
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,FONSECA Victor,FW,8,0,1,9,10
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,CABALCETA Minor,P,23,0,7,30,37
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,LEON Yosel,W,17,0,3,51,54
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,RODRIGUEZ Pablo,FW,4,0,3,11,14
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,CUBILLO Edwin,FW,26,0,2,83,85
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,GOMEZ Daniel,W,17,0,1,25,26
+37,24 September 2024,Round of 16 - Match 37,Costa Rica,Brazil,NAVARRETE Luis,W,13,0,1,26,27
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,KU Ij KManuel,GK,39,0,0,23,23
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,CRETIER Jordy,DF,21,0,2,32,34
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,CEYAR Tevfik,DF,16,0,3,45,48
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,BOUKHARI Ayoub,FW,21,0,6,55,61
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,MOSSAOUI Karim,MF,22,0,3,82,85
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,MARTINUS Jordany,P,9,0,0,8,8
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,ATTAHIRI Abdessamad,DF,22,0,5,46,51
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,BOUZAMBOU Said,P,18,1,2,20,22
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,OUADDOUHI Smail,P,18,0,4,51,55
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,BOUYOUZAN Lahcen,MF,4,0,1,10,11
+38,24 September 2024,Round of 16 - Match 38,Netherlands,Ukraine,CHIH Mohamed,DF,10,0,3,10,13
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,SUKHOV Oleksandr,GK,40,0,2,46,48
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,SHVED Nazar,DF,23,0,3,41,44
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,MELNYK Andrii,FW,14,2,7,25,32
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,ZHUK Yevhenii,DF,2,0,0,1,1
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,MYKYTIUK Mykola,MF,20,0,7,26,33
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,SEMENCHENKO Rostyslav,FW,20,0,9,32,41
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,CHERNIAVSKYI Ihor,DF,19,0,2,15,17
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,ABAKSHYN Danyil,FW,18,0,0,19,19
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,ZVARYCH Mykhailo,DF,6,1,1,21,22
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,KORSUN Ihor,DF,17,0,2,45,47
+38,24 September 2024,Round of 16 - Match 38,Ukraine,Netherlands,SHOTURMA Petro,DF,21,0,4,45,49
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,HERRERO Je SUS,GK,13,0,1,14,15
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,PEREZ Antonio,DF,9,0,4,41,45
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,CATELA,W,14,0,5,52,57
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,BRAGA Tomaz,DF,23,0,3,93,96
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,BOYIS,DF,17,0,4,38,42
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,GOMEZ Raul,P,18,1,10,15,25
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,CORTES Francisco,W,20,0,5,88,93
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,FERNANDEZ Adolfo,W,18,0,7,60,67
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,GORDILLO Je SUS,W,2,0,1,4,5
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,PLANA Didac,GK,26,0,0,40,40
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,MELLADO Miguel,W,26,0,11,120,131
+39,25 September 2024,Round of 16 - Match 39,Spain,Venezuela,CAMPOS Raul,P,14,0,7,39,46
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,SANZ Carlos,DF,36,0,5,60,65
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,CABARCAS Wilmer,P,10,0,2,8,10
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,JIMENEZ Carlos,DF,4,0,0,3,3
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,MORENO Alexander,W,4,0,0,4,4
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,CARRENO Victor,W,23,1,4,22,26
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,VIAMONTE Jesus,W,27,0,5,45,50
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,BRICENO Kevin,P,18,0,4,18,22
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,MORILLO Rafael,DF,10,0,0,5,5
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,VIDALA Ifredo,FW,5,0,0,11,11
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,VILLALOBOSJO Se,GK,40,1,2,38,40
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,FRANCIA Milton,DF,20,0,3,34,37
+39,25 September 2024,Round of 16 - Match 39,Venezuela,Spain,FRANCIA Saimond,DF,3,0,0,1,1
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,ROJAS Alan,DF,12,0,1,11,12
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,MENDEZ Emerson,W,20,1,4,67,71
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,SUAREZ Lucas,W,2,0,1,3,4
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,SALAS Javier Adolfo,FW,42,0,11,136,147
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,PASCOTTINI Pedro,W,20,0,7,54,61
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,MARTINEZ Hugo,W,13,0,2,23,25
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,BAEZ Arnaldo,P,36,0,12,97,109
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,MARTINEZ Francisco,FW,24,1,5,41,46
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,GONZALEZ Giovanni,GK,50,0,9,57,66
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,AMARILLAA Ido,P,6,0,1,10,11
+40,,Round of 16 - Match 40,Paraguay,Afghanistan,ESPINOZA Jorge,W,25,1,6,86,92
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,SAFARI Javad,GK,43,0,0,62,62
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,JAFARI Ali,GK,1,0,0,1,1
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,NOROWZI Mahdi,DF,32,0,6,136,142
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,MOHAMMADI Hu SSain,W,15,0,6,23,29
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,HOSSAINI Hamid,W,28,1,5,85,90
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,HOSSEINPOOR Reza,DF,16,0,6,31,37
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,GHOLAMI Mehran,W,17,0,2,30,32
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,QANBARI Omid,P,25,0,10,55,65
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,KAZEMI Akbar,P,31,0,8,39,47
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,MORADI Mohammad,W,23,0,2,60,62
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,MAHMOODI Farzad,W,12,0,3,14,17
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,EBRAHIMI Khodadad,DF,3,0,0,5,5
+40,,Round of 16 - Match 40,Afghanistan,Paraguay,HOSSEINI Sayed,DF,4,0,1,6,7
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,MOHAMMADI Bagher,GK,20,0,0,13,13
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,MOMENI Saeid,GK,19,0,1,15,16
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,YOUSEFKHAH Sajad,MF,1,0,4,4,8
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,RAFIEIPOUR Alireza,DF,8,0,3,17,20
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,DERAKHSHANI Mohammadhossein,DF,18,1,4,39,43
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,SANGI Mohammadreza,DF,13,0,1,45,46
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,HASSANZADEH Ali,MF,12,0,2,53,55
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,OLADGHOBAD Moslem,MF,21,1,5,62,67
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,AHMADABBASI Saeid,P,10,0,1,15,16
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,TAYEBI Hossein,P,23,1,5,30,35
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,KARIMI Mahdi,MF,19,0,4,56,60
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,AGHAPOUR Salar,MF,27,0,11,75,86
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,DA Vou DIAmirhossein,MF,2,0,1,4,5
+41,26 September 2024,Round of 16 - Match 41,Iran,Morocco,A Zi MIBehrooz,P,7,0,5,12,17
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,ANBIA Abdelkrim,GK,35,0,3,44,47
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,DAHANI Anas,MF,2,0,0,2,2
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,ELAYYANE Anas,P,32,0,0,67,67
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,KAMAL Mohamed,MF,1,0,0,3,3
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,BORITE Soufiane,DF,28,0,1,39,40
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,CHARRAOUI Soufian,FW,22,0,4,38,42
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,BOUMEZOU Otmane,P,15,0,2,19,21
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,ELMESRAR Soufiane,W,27,1,5,73,78
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,BOUZID Khalid,MF,5,1,3,15,18
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,BENSELLAM Youssef,GK,4,0,1,9,10
+41,26 September 2024,Round of 16 - Match 41,Morocco,Iran,RAISSELFENNI Idriss,MF,29,1,3,58,61
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,EDUSOUSA,GK,40,0,0,35,35
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,ANDRECOELHO,DF,14,0,4,54,58
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,TOMASPACO,DF,17,0,16,61,77
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,AFONSOJESUS,W,9,0,2,30,32
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,FABIOCECILIO,DF,10,0,8,27,35
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,ZICKY,FW,14,1,4,18,22
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,LUCIOROCHA,W,14,0,4,40,44
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,ERICK,P,17,0,3,41,44
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,JOAOMATOS,DF,10,0,0,21,21
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,BRUNOCOELHO,W,15,0,5,56,61
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,PANY,W,19,0,5,73,78
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,TIAGOBRITO,W,9,0,1,53,54
+42,26 September 2024,Round of 16 - Match 42,Portugal,Kazakhstan,KUTCHY,W,12,0,4,31,35
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,HIGUITA,GK,40,0,6,92,98
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,KNAUB Arnold,DF,19,0,6,28,34
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,TUREGAZIN Rinat,FW,3,0,0,2,2
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,DARIBAY Akzhol,FW,18,0,1,16,17
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,ABDUMANAPULY Abdirassi IFW,FW,3,0,0,2,2
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,AKBALIKOVA Ibert,FW,14,0,0,5,5
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,YESSENAMANOV Chingiz,DF,24,1,3,39,42
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,OR Azo VBirzhan,DF,19,0,3,25,28
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,TURSAGULOV Dauren,FW,31,1,5,42,47
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,RASHIT Zhakhangir,FW,3,0,0,3,3
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,DOUGLASJR.,DF,26,0,4,72,76
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,SARMIENTO Nicolas,GK,40,0,0,44,44
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,TRIPODI Lucas,W,1,0,0,0,0
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,CLAUDINO Angel,W,19,0,4,48,52
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,BOLOALEMANY Lu Ca S,W,18,0,3,48,51
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,PLAZA Agustin,DF,15,0,1,32,33
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,CORSO Sebastian,DF,9,0,0,17,17
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,ROSA Matias,P,12,1,5,23,28
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,GAUNA Luciano,W,17,0,3,47,50
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,BORRUTO Cristian,P,9,0,4,8,12
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,VAPORAKI Constantino,W,21,0,1,47,48
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,BRANDI Alan,P,15,1,2,21,23
+44,27 September 2024,Round of 16 - Match 44,Argentina,Croatia,TABORDA Pablo,DF,25,0,7,65,72
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,PRIMIC Zoran,GK,38,0,2,39,41
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,CEKOL Kristian,W,18,0,8,55,63
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,KUSTURA Duje,DF,8,0,1,18,19
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,VUKMIR Niko,DF,6,0,2,8,10
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,JELOVCIC Franco,MF,23,0,4,92,96
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,MARINOVIC Dario,W,22,0,3,75,78
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,PERIC Luka,P,21,0,4,34,38
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,Nov AKTihomir,DF,19,0,3,61,64
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,SEKULIC Antonio,P,13,0,5,18,23
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,12JURLINA Josip,W,12,0,1,43,44
+44,27 September 2024,Round of 16 - Match 44,Croatia,Argentina,POSTRUZIN Kristijan,W,20,0,5,44,49
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,GUITTA,GK,5,0,0,15,15
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,WILLIAN,GK,35,0,3,25,28
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,MARLON,DF,27,0,2,37,39
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,NEGUINHO,DF,14,0,2,31,33
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,MARCEL,W,16,1,3,42,45
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,DYEGO,W,32,1,6,57,63
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,LEANDROLINO,W,12,1,1,31,32
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,FERRAO,P,13,0,2,16,18
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,ARTHUR,W,21,0,5,35,40
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,RAFASANTOS,P,1,0,0,3,3
+45,29 September 2024,Quarter-final - Match 45,Brazil,Morocco,FELIPEVALERIO,W,24,0,2,37,39
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,ANBIA Abdelkrim,GK,12,0,0,7,7
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,DAHANI Anas,MF,4,0,1,8,9
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,ELAYYANE Anas,P,34,0,4,105,109
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,KAMAL Mohamed,MF,1,0,0,0,0
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,BORITE Soufiane,DF,18,0,1,42,43
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,AMAZAL Ismail,DF,8,0,1,8,9
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,CHARRAOUI Soufian,FW,23,0,8,99,107
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,BOUMEZOU Otmane,P,17,1,3,35,38
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,ELMESRAR Soufiane,W,35,0,12,116,128
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,BENSELLAM You Ssef,GK,19,0,3,27,30
+45,29 September 2024,Quarter-final - Match 45,Morocco,Brazil,RAISSELFENNI Idriss,MF,29,0,7,117,124
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,TSYPUN Kyrylo,GK,2,0,0,1,1
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,SUKH Ov Oleksandr,GK,38,1,3,57,60
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,SHVED Nazar,DF,19,1,4,59,63
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,MELNYK Andrii,FW,16,0,4,59,63
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,ZHUK Yevhenii,DF,1,0,2,1,3
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,MYKYTIUK Mykola,MF,23,1,8,44,52
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,SEMENCHENKO Rostyslav,FW,22,1,8,38,46
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,CHERNIAVSKYI Ihor,DF,18,1,5,36,41
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,ABAKSHYN Danyil,FW,20,3,6,32,38
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,FARENIUK Artem,FW,1,0,0,0,0
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,KORSUN Ihor,DF,22,0,5,46,51
+46,29 September 2024,Quarter-final - Match 46,Ukraine,Venezuela,SHOTURMA Petro,DF,18,1,3,63,66
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,SANZ Carlos,DF,34,0,8,79,87
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,CABARCAS Wilmer,P,7,0,0,3,3
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,JIMENEZ Carlos,DF,3,0,1,12,13
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,MORENO Alexander,W,5,0,0,1,1
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,CARRENO Victor,W,10,0,1,23,24
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,VIAMONTE Jesus,W,25,1,8,60,68
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,TORRES Mikel,W,12,0,0,23,23
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,BRICENO Kevin,P,17,0,1,17,18
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,MORILLO Rafael,DF,13,1,1,33,34
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,VIDALA Ifredo,FW,11,1,5,46,51
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,VILLALOBOSJO Se,GK,35,0,0,28,28
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,FRANCIA Milton,DF,21,1,5,50,55
+46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,FRANCIA Saimond,DF,7,0,0,2,2
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,LOKOKA Francis,GK,40,0,1,44,45
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,BELHAJ Sid,DF,11,0,3,23,26
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,Tou REMamadou Siragassy W,W,18,0,3,56,59
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,MENENDEZ Nicolas,P,13,0,0,12,12
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,TCHAPTCHET Arthur,P,6,0,1,6,7
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,RAMIREZ Kevin,DF,9,0,2,17,19
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,BENDALI Steve,W,7,0,1,15,16
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,SAADAOUI Ayoub,DF,17,0,1,39,40
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,LUTIN Nelson,W,7,0,2,18,20
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,MOHAMMED Abdessamad,P,21,1,7,54,61
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,MOUHOUDINE Souheil,DF,24,0,10,73,83
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,TOURE Mamadou,DF,13,0,1,24,25
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,GUIRIO Ouassini,W,14,1,4,36,40
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,ROJAS Alan,DF,3,0,0,9,9
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,MARECO Damian,DF,13,0,2,28,30
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,MENDEZ Emerson,W,18,0,2,49,51
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,SALAS Javier Adolfo,FW,30,0,7,102,109
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,PASCOTTINI Pedro,W,10,0,3,27,30
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,MARTINEZ Hugo,W,15,0,2,20,22
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,BAEZ Arnaldo,P,28,0,8,64,72
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,MARTINEZ Francisco,FW,22,1,7,26,33
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,GONZALEZ Giovanni,GK,38,0,6,56,62
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,AMARILLAA Ido,P,3,0,1,5,6
+47,30 September 2024,Quarter-final - Match 47,Paraguay,France,ESPINOZA Jorge,W,20,0,3,67,70
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,HIGUITA,GK,34,0,5,77,82
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,KNAUB Arnold,DF,21,0,6,37,43
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,TUREGAZIN Rinat,FW,2,0,1,6,7
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,DARIBAY Akzhol,FW,9,0,2,11,13
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,ABDUMANAPULY Abdirassil FW,FW,3,0,0,6,6
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,VALIULLIN Azat,FW,2,0,1,3,4
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,LEO,DF,29,0,8,99,107
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,AKBALIKOVA Ibert,FW,11,0,2,6,8
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,YESSENAMANOV Chingiz,DF,15,0,1,24,25
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,OR Azo VBirzhan,DF,20,0,3,40,43
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,TURSAGULOV Dauren,FW,25,1,7,41,48
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,RASHIT Zhakhangir,FW,1,0,0,2,2
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,DOUGLASJR.,DF,28,0,6,122,128
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,SARMIENTO Nicolas,GK,40,0,1,29,30
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,CLAUDINO Angel,W,16,1,1,60,61
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,BOLOALEMANY Lu Ca S,W,23,1,9,61,70
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,PLAZA Agustin,DF,10,0,1,31,32
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,CO Rs OSebastian,DF,15,1,2,20,22
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,ROSA Matias,P,13,0,3,20,23
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,GAUNA Luciano,W,13,0,3,42,45
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,BORRUTO Cristian,P,19,0,3,23,26
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,VAPORAKI Constantino,W,9,0,1,12,13
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,BRANDI Alan,P,8,0,1,10,11
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,ARRIETA Kevin,W,8,2,5,15,20
+48,,Quarter-final - Match 48,Argentina,Kazakhstan,TABORDA Pablo,DF,26,1,6,89,95
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,SUKHOV Oleksandr,GK,38,0,0,68,68
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,MELNYK Andrii,FW,23,0,8,65,73
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,ZHUK Yevhenii,DF,9,0,3,9,12
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,MYKYTIUK Mykola,MF,20,0,14,58,72
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,SEMENCHENKO Rostyslav,FW,23,0,9,58,67
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,CHERNIAVSKYI Ihor,DF,17,1,7,36,43
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,ABAKSHYN Danyil,FW,23,0,3,32,35
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,ZVARYCH Mykhailo,DF,16,0,4,31,35
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,KORSUN Ihor,DF,24,1,3,43,46
+49,2 0ctober 2024,Semi-final - Match 49,Ukraine,Brazil,SHOTURMA Petro,DF,7,0,1,20,21
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,GUITTA,GK,11,0,2,12,14
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,WILLIAN,GK,29,0,1,32,33
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,MARLON,DF,27,0,6,41,47
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,NEGUINHO,DF,14,0,3,39,42
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,MARCEL,W,13,0,10,38,48
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,DYEGO,W,31,2,5,96,101
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,MARCENIO,DF,17,0,2,45,47
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,LEANDROLINO,W,10,0,2,28,30
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,FERRAO,P,9,0,4,5,9
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,ARTHUR,W,15,0,8,42,50
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,RAFASANTOS,P,8,0,0,10,10
+49,2 0ctober 2024,Semi-final - Match 49,Brazil,Ukraine,FELIPEVALERIO,W,16,0,8,36,44
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,SARMIENTO Nicolas,GK,40,0,0,46,46
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,TRIPODI Lucas,W,1,0,0,2,2
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,CLAUDINO Angel,W,19,1,2,57,59
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,BOLOALEMANY Lu Ca S,W,23,0,6,57,63
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,PLAZA Agustin,DF,10,0,1,24,25
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,CO Rs OSebastian,DF,9,0,2,27,29
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,ROSA Matias,P,12,0,2,15,17
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,GAUNA Luciano,W,12,0,3,24,27
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,BORRUTO Cristian,P,14,0,3,9,12
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,VAPORAKI Constantino,W,10,0,0,29,29
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,BRANDI Alan,P,12,0,2,16,18
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,ARRIETA Kevin,W,9,2,9,28,37
+50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,TABORDA Pablo,DF,29,0,3,72,75
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,LOKOKA Francis,GK,39,0,1,47,48
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,BELHAJ Sid,DF,11,0,2,27,29
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,TOURE Mamadou Siragassy W,W,14,0,3,79,82
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,MENENDEZ Nicolas,P,9,1,2,8,10
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,TCHAPTCHET Arthur,P,5,0,1,4,5
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,RAMIREZ Kevin,DF,6,0,2,10,12
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,BENDALI Steve,W,11,0,3,35,38
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,SAADAOUI Ayoub,DF,17,0,3,34,37
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,LUTIN Nelson,W,10,0,0,26,26
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,MOHAMMED Abdessamad,P,25,0,10,74,84
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,MOUHOUDINE Souheil,DF,24,0,4,106,110
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,GARROS Thibaut,GK,1,0,0,0,0
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,TOURE Mamadou,DF,13,1,2,24,26
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,GUIRIO Ouassini,W,16,0,4,33,37
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,TSYPUN Kyrylo,GK,1,0,0,3,3
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,SUKHOV Oleksandr,GK,37,0,1,53,54
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,SHVED Nazar,DF,16,0,1,31,32
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,MELNYK Andrii,FW,16,0,1,36,37
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,ZHUK Yevhenii,DF,10,2,3,8,11
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,MYKYTIUK Mykola,MF,1,0,2,2,4
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,SEMENCHENKO Rostyslav,FW,24,0,7,33,40
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,CHERNIAVSKYI Ihor,DF,17,1,6,28,34
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,ABAKSHYN Danyil,FW,26,3,7,16,23
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,ZVARYCH Mykhailo,DF,23,1,3,40,43
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,FARENIUK Artem,FW,2,0,0,2,2
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,SAVENKO Yurii,GK,2,0,1,4,5
+51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,KORSUN Ihor,DF,25,0,7,33,40
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,BELHAJ Sid,DF,10,0,2,25,27
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,TOURE Mamadou Siragassy W,W,18,0,5,84,89
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,MENENDEZ Nicolas,P,12,0,3,17,20
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,TCHAPTCHET Arthur,P,6,0,0,6,6
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,RAMIREZ Kevin,DF,8,0,1,14,15
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,BENDALI Steve,W,14,0,5,26,31
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,SAADAOUI Ayoub,DF,13,1,3,25,28
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,LUTIN Nelson,W,6,0,1,17,18
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,MOHAMMED Abdessamad,P,22,0,7,60,67
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,MOUHOUDINE Souheil,DF,23,0,6,123,129
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,GARROS Thibaut,GK,35,0,1,35,36
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,TOURE Mamadou,DF,15,0,0,27,27
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,GUIRIO Ouassini,W,18,0,5,43,48
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,WILLIAN,GK,40,0,2,42,44
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,MARLON,DF,27,0,4,27,31
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,NEGUINHO,DF,14,0,3,23,26
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,MARCEL,W,18,0,1,41,42
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,DYEGO,W,25,0,4,39,43
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,MARCENIO,DF,11,0,1,21,22
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,LEANDROLINO,W,6,0,0,12,12
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,PITO,P,15,0,1,11,12
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,FERRAO,P,3,1,3,1,4
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,ARTHUR,W,11,0,1,22,23
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,RAFASANTOS,P,15,1,7,9,16
+52,6 0ctober 2024,Final - Match 52,Brazil,Argentina,FELIPEVALERIO,W,15,0,7,24,31
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,SARMIENTO Nicolas,GK,36,0,0,38,38
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,TRIPODI Lucas,W,4,0,1,38,39
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,CLAUDINO Angel,W,18,0,4,68,72
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,BOLOALEMANY Lu Ca S,W,20,0,8,75,83
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,PLAZA Agustin,DF,6,0,0,12,12
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,CO Rs OSebastian,DF,4,0,1,9,10
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,ROSA Matias,P,16,1,6,62,68
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,GAUNA Luciano,W,14,0,6,47,53
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,BORRUTO Cristian,P,19,0,6,28,34
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,VAPORAKI Constantino,W,1,0,0,0,0
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,BRANDI Alan,P,12,0,1,9,10
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,ARRIETA Kevin,W,22,0,17,67,84
+52,6 0ctober 2024,Final - Match 52,Argentina,Brazil,TABORDA Pablo,DF,29,0,8,108,116

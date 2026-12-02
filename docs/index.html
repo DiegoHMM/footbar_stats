@@ -84,6 +84,41 @@
       </div>
     </section>
 
+    <section class="card" id="pro-card">
+      <h2>Comparar com profissionais</h2>
+      <div class="filters compare-filters">
+        <label>Minha posição
+          <select id="c-pos">
+            <option value="GK">Goleiro</option>
+            <option value="DF">Fixo</option>
+            <option value="W">Ala</option>
+            <option value="MF">Meio</option>
+            <option value="P">Pivô</option>
+            <option value="FW">Atacante</option>
+          </select>
+        </label>
+        <label>Comparar com
+          <select id="c-mode">
+            <option value="position">Média da posição</option>
+            <option value="team">Seleção</option>
+            <option value="player">Jogador</option>
+          </select>
+        </label>
+        <label id="c-team-field" hidden>Seleção
+          <select id="c-team"></select>
+        </label>
+        <label id="c-player-field" hidden>Jogador
+          <select id="c-player"></select>
+        </label>
+        <label id="c-samepos-field" class="check" hidden><input type="checkbox" id="c-samepos" checked> Só jogadores da minha posição</label>
+      </div>
+      <p class="muted" id="c-ref"></p>
+      <div class="compare" id="c-bars"></div>
+      <p class="hint">Valores a cada 40 minutos em quadra, considerando os filtros de tipo e período acima.
+        Referência: Copa do Mundo de Futsal FIFA 2024, a partir dos relatórios pós-jogo da FIFA.
+        O Footbar estima passes e chutes pelo movimento da perna e a FIFA conta por vídeo: a comparação é aproximada.</p>
+    </section>
+
     <section class="card">
       <h2>Sessões</h2>
       <div class="table-scroll">
