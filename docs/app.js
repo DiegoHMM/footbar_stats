@@ -145,7 +145,7 @@ async function loadPlayer(players) {
   const types = [...new Set(ALL.map(s => s.match_type).filter(Boolean))];
   for (const t of types) select.add(new Option(typeLabel(t), t));
   select.value = types.includes(previous) ? previous : "all";
-  if (REF && !store.get("cmp-pos")) {
+  if (REF && !MY_POSITIONS.includes(store.get("cmp-pos"))) {  // none saved, or a removed one (MF/FW)
     // No saved choice: start from the position of the player's latest Footbar session.
     const code = String((ALL[ALL.length - 1] || {}).position || "").toLowerCase();
     if (FOOTBAR_POS[code]) { $("c-pos").value = FOOTBAR_POS[code]; fillPlayerOptions(); }
@@ -364,11 +364,15 @@ function renderSessions(rows) {
 
 const POS_LABEL = { GK: "Goleiro", DF: "Fixo", W: "Ala", MF: "Meio", P: "Pivô", FW: "Atacante" };
 const POS_PLURAL = { GK: "goleiros", DF: "fixos", W: "alas", MF: "meios", P: "pivôs", FW: "atacantes" };
-// Footbar session position codes -> FIFA report codes (default for "Minha posição")
+// "Minha posição" offers the four futsal positions only (GK, DF, W, P). Some teams
+// registered players as MF/FW in the FIFA reports: those players stay in the data
+// (player and team comparisons) but have no position average of their own.
+const MY_POSITIONS = ["GK", "DF", "W", "P"];
+// Footbar session position codes -> futsal position (default for "Minha posição")
 const FOOTBAR_POS = {
   gk: "GK", def: "DF", df: "DF", cb: "DF", lb: "DF", rb: "DF", fb: "DF",
-  mid: "MF", cm: "MF", dm: "MF", am: "MF", lw: "W", rw: "W", wg: "W", w: "W",
-  piv: "P", pivot: "P", st: "FW", fw: "FW", att: "FW", cf: "FW",
+  mid: "W", cm: "W", dm: "W", am: "W", lw: "W", rw: "W", wg: "W", w: "W",
+  piv: "P", pivot: "P", st: "P", fw: "P", att: "P", cf: "P",
 };
 // Footbar field -> FIFA field, all shown per 40 minutes on court
 const CMP_METRICS = [
@@ -396,7 +400,7 @@ async function initCompare() {
   for (const t of teams) $("c-team").add(new Option(t, t));
 
   const saved = store.get("cmp-pos");
-  if (saved && POS_LABEL[saved]) $("c-pos").value = saved;
+  if (MY_POSITIONS.includes(saved)) $("c-pos").value = saved;
   $("c-mode").value = store.get("cmp-mode") || "position";
   fillPlayerOptions();
   const savedPlayer = store.get("cmp-player");
