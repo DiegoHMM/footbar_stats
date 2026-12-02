@@ -40,14 +40,14 @@ jobs:
         id: commit
         if: success() || failure()
         run: |
-          if [ -z "$(git status --porcelain data/)" ]; then
+          if [ -z "$(git status --porcelain data/ docs/img/)" ]; then
             echo "Nenhuma sessão nova."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/data/
+          git add data/ docs/data/ docs/img/
           git commit -m "data: sync Footbar sessions"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

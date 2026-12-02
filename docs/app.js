@@ -91,6 +91,8 @@ const TOOLTIP = {
 
 let ALL = [];
 let PLAYER_NAME = "";
+let PLAYER_PHOTO = null;
+let PLAYER_PROFILE = {};  // nickname, fav_foot, fav_position, strength, flag (from the Footbar profile)
 const charts = {};
 
 const fetchJson = async url => {
@@ -132,6 +134,8 @@ async function loadPlayer(players) {
   const slug = $("f-player").value;
   const player = players.find(p => p.slug === slug);
   PLAYER_NAME = player ? player.name : "";
+  PLAYER_PHOTO = player && player.photo ? player.photo : null;
+  PLAYER_PROFILE = player || {};
   const data = await fetchJson(slug === "demo" ? "data/demo.json" : `data/${slug}.json`);
   ALL = (data.sessions || []).filter(s => s.start_date).sort((a, b) => a.start_date.localeCompare(b.start_date));
 
@@ -149,9 +153,10 @@ async function loadPlayer(players) {
   for (const t of types) select.add(new Option(typeLabel(t), t));
   select.value = types.includes(previous) ? previous : "all";
   if (REF && !MY_POSITIONS.includes(store.get("cmp-pos"))) {  // none saved, or a removed one (MF/FW)
-    // No saved choice: start from the position of the player's latest Footbar session.
-    const code = String((ALL[ALL.length - 1] || {}).position || "").toLowerCase();
-    if (FOOTBAR_POS[code]) { $("c-pos").value = FOOTBAR_POS[code]; fillPlayerOptions(); }
+    // No saved choice: preferred position from the Footbar profile, else the latest session's.
+    const codes = [PLAYER_PROFILE.fav_position, (ALL[ALL.length - 1] || {}).position].map(c => String(c || "").toLowerCase());
+    const code = codes.find(c => FOOTBAR_POS[c]);
+    if (code) { $("c-pos").value = FOOTBAR_POS[code]; fillPlayerOptions(); }
   }
   render();
 }
@@ -248,6 +253,11 @@ function renderLastSession(rows) {
 // elite reference (approximate values from futsal studies).
 
 const CARD_WINDOW = 5;
+const FOOT_LABEL = { r: "Destro", right: "Destro", l: "Canhoto", left: "Canhoto", b: "Ambidestro", both: "Ambidestro" };
+// Footbar does not document the strength codes: map the likely ones, show others as they come.
+const STRENGTH_LABEL = { tec: "Técnico", phy: "Físico", fis: "Físico", tac: "Tático", men: "Mental",
+  att: "Ofensivo", off: "Ofensivo", def: "Defensivo", spe: "Velocidade", vel: "Velocidade" };
+const strengthLabel = code => (code ? STRENGTH_LABEL[String(code).toLowerCase().slice(0, 3)] || String(code) : null);
 const FLAG_BR = `<svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/>
   <path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/>
   <path d="M6.7 6.1a7.5 7.5 0 0 1 6.7 1.8" stroke="#fff" stroke-width=".6" fill="none"/></svg>`;
@@ -286,16 +296,20 @@ function renderCard(rows) {
   ];
   const rated = attrs.filter(a => a.rating != null);
   const ovr = rated.length ? Math.round(mean(rated.map(a => a.rating))) : "—";
-  const name = PLAYER_NAME || "Você";
+  const name = PLAYER_PROFILE.nickname || PLAYER_NAME || "Você";
+  const traits = [FOOT_LABEL[String(PLAYER_PROFILE.fav_foot || "").toLowerCase()],
+    strengthLabel(PLAYER_PROFILE.strength)].filter(Boolean);
   const initials = name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
 
   $("fut-card").innerHTML = `<div class="fut-inner">
     <div class="fut-top">
       <div class="fut-side"><div class="fut-ovr">${ovr}</div><div class="fut-pos">${POS_LABEL[pos] || pos}</div>
-        <div class="fut-flag" title="Brasil">${FLAG_BR}</div></div>
+        <div class="fut-flag">${PLAYER_PROFILE.flag ? `<img src="${PLAYER_PROFILE.flag}" alt="Bandeira">` : FLAG_BR}</div></div>
     </div>
-    <div class="fut-avatar" aria-hidden="true">${initials}</div>
+    <div class="fut-avatar${PLAYER_PHOTO ? " has-photo" : ""}" aria-hidden="true">${initials}${PLAYER_PHOTO
+      ? `<img src="${PLAYER_PHOTO}" alt="" onerror="this.parentNode.classList.remove('has-photo'); this.remove()">` : ""}</div>
     <div class="fut-name">${name}</div>
+    ${traits.length ? `<div class="fut-traits">${traits.map(t => `<span>${t}</span>`).join("")}</div>` : ""}
     <div class="fut-sub">Últimas ${recent.length} sess${recent.length === 1 ? "ão" : "ões"} · ${nf(minutes, 0)} min</div>
     <div class="fut-attrs">${attrs.map(a => `<div class="fut-attr${a.rating == null ? " na" : ""}" title="${a.title}">
       <b>${a.rating ?? "—"}</b><span>${a.code}</span></div>`).join("")}</div>
