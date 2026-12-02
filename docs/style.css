@@ -311,3 +311,8 @@ table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
 .fut-avatar { position: relative; overflow: hidden; }
 .fut-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fut-avatar.has-photo { width: 104px; height: 104px; margin-top: 24px; }
+/* Card traits from the Footbar profile (preferred foot, strength) and profile flag */
+.fut-traits { display: flex; gap: 6px; margin: 4px 0 2px; }
+.fut-traits span { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: var(--text-2); }
+.fut-flag img { width: 36px; height: 25px; object-fit: cover; border-radius: 3px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }

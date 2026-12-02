@@ -7,9 +7,11 @@ For each player:
    which may get RPE/goals filled in later), within a per-run request budget
    shared by all players (the free plan allows 100 requests/week per app).
 3. Writes sanitized JSON to data/<player>/sessions/<id>.json.
-4. Every PHOTO_REFRESH_DAYS, downloads the Footbar profile picture to
-   docs/img/players/<player>.<ext>. Only the picture is used from the profile:
-   no other profile field is read into or written to the repository.
+4. Every PHOTO_REFRESH_DAYS, reads the Footbar profile and keeps only card
+   fields: the picture (docs/img/players/<player>.<ext>), the country flag
+   (docs/img/flags/<player>.<ext>) and nickname, preferred foot, preferred
+   position and strength (data/<player>/profile.json). Personal fields (full
+   name, birth date, gender, height, weight) are never written.
 
 Then builds docs/data/players.json and docs/data/<player>.json for the dashboard.
 
@@ -36,7 +38,10 @@ PLAYERS_FILE = ROOT / "players.json"
 DATA_DIR = ROOT / "data"
 SITE_DIR = ROOT / "docs" / "data"
 PHOTO_DIR = ROOT / "docs" / "img" / "players"
-PHOTO_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
+FLAG_DIR = ROOT / "docs" / "img" / "flags"
+PHOTO_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/svg+xml": "svg"}
+# The only profile fields published (see the module docstring).
+PROFILE_FIELDS = ("nickname", "fav_foot", "fav_position", "strength")
 PHOTO_REFRESH_DAYS = int(os.environ.get("PHOTO_REFRESH_DAYS", "30"))
 LOCAL_SECRETS = ROOT / ".secrets"
 
@@ -147,16 +152,41 @@ def parse_date(value: str | None) -> dt.datetime | None:
     return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def photo_files(slug: str) -> list[pathlib.Path]:
-    return sorted(PHOTO_DIR.glob(f"{slug}.*")) if PHOTO_DIR.exists() else []
+def photo_files(slug: str, folder: pathlib.Path = PHOTO_DIR) -> list[pathlib.Path]:
+    return sorted(folder.glob(f"{slug}.*")) if folder.exists() else []
 
 
-def update_photo(player: dict, token: str, user_id: int | None) -> None:
-    """Download the Footbar profile picture, at most every PHOTO_REFRESH_DAYS."""
+def save_image(url: str | None, folder: pathlib.Path, slug: str, label: str) -> None:
+    """Download url to folder/<slug>.<ext>; remove the image when the profile has none."""
+    if not url:
+        for f in photo_files(slug, folder):
+            f.unlink()
+        return
+    if url.startswith("/"):
+        url = "https://api.footbar.com" + url
+    content, ctype = download(url)
+    ext = PHOTO_TYPES.get(ctype)
+    if not ext:
+        raise ValueError(f"{label}: tipo de imagem não suportado: {ctype or 'desconhecido'}")
+    target = folder / f"{slug}.{ext}"
+    if target.exists() and target.read_bytes() == content:
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    for f in photo_files(slug, folder):
+        f.unlink()
+    target.write_bytes(content)
+    print(f"  {label} atualizada: {target.relative_to(ROOT)}")
+
+
+def update_profile(player: dict, token: str, user_id: int | None) -> None:
+    """Card data from the Footbar profile, at most every PHOTO_REFRESH_DAYS."""
     slug = player["slug"]
-    state_file = DATA_DIR / slug / "photo.json"
+    state_file = DATA_DIR / slug / "profile.json"
+    legacy = DATA_DIR / slug / "photo.json"  # earlier name of the state file
+    if not state_file.exists() and legacy.exists():
+        legacy.rename(state_file)
     state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
-    if state.get("checked_at"):
+    if state.get("checked_at") and all(k in state for k in PROFILE_FIELDS):
         age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(state["checked_at"])
         # after a failed attempt retry sooner, but not on every daily run (each try costs a request)
         if age.days < (3 if state.get("failed") else PHOTO_REFRESH_DAYS):
@@ -165,30 +195,21 @@ def update_photo(player: dict, token: str, user_id: int | None) -> None:
         return
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     state_file.parent.mkdir(parents=True, exist_ok=True)
-    # mark the attempt first: if anything below fails, the next try waits 3 days
-    state_file.write_text(json.dumps({"checked_at": now, "failed": True}, indent=2) + "\n", encoding="utf-8")
+    # mark the attempt first (keeping the last good fields): a failure waits 3 days to retry
+    state_file.write_text(json.dumps({**state, "checked_at": now, "failed": True}, indent=2) + "\n", encoding="utf-8")
     profile = get("/v1/profile/detail/", token, {"user_id": user_id})
-    url = profile.get("profile_pic")  # the only profile field used
-    state = {"checked_at": now}
-    if not url:
-        for f in photo_files(slug):
-            f.unlink()
-        print("  sem foto no perfil da Footbar.")
-    else:
-        if url.startswith("/"):
-            url = "https://api.footbar.com" + url
-        content, ctype = download(url)
-        ext = PHOTO_TYPES.get(ctype)
-        if not ext:
-            raise ValueError(f"tipo de imagem não suportado: {ctype or 'desconhecido'}")
-        target = PHOTO_DIR / f"{slug}.{ext}"
-        if not (target.exists() and target.read_bytes() == content):
-            PHOTO_DIR.mkdir(parents=True, exist_ok=True)
-            for f in photo_files(slug):
-                f.unlink()
-            target.write_bytes(content)
-            print(f"  foto atualizada: {target.relative_to(ROOT)}")
-    state_file.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    fields = {k: profile.get(k) or None for k in PROFILE_FIELDS}
+    errors = []
+    for url, folder, label in ((profile.get("profile_pic"), PHOTO_DIR, "foto"),
+                               (profile.get("country_flag"), FLAG_DIR, "bandeira")):
+        try:
+            save_image(url, folder, slug, label)
+        except Exception as e:
+            errors.append(f"{label}: {type(e).__name__}: {str(e)[:100]}")
+    state_file.write_text(json.dumps({"checked_at": now, **fields, **({"failed": True} if errors else {})},
+                                     indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if errors:
+        raise RuntimeError("; ".join(errors))
 
 
 def sync_player(player: dict, budget: int) -> int:
@@ -197,9 +218,9 @@ def sync_player(player: dict, budget: int) -> int:
     folder.mkdir(parents=True, exist_ok=True)
     token, user_id = refresh_access_token(player)
     try:
-        update_photo(player, token, user_id)
-    except Exception as e:  # a missing photo must never break the stats sync
-        print(f"::warning::{player['slug']}: foto não atualizada ({type(e).__name__}: {str(e)[:120]})")
+        update_profile(player, token, user_id)
+    except Exception as e:  # profile/photo problems must never break the stats sync
+        print(f"::warning::{player['slug']}: perfil não atualizado ({type(e).__name__}: {str(e)[:160]})")
 
     remote = list_sessions(token)
     remote_ids = {int(s["id"]) for s in remote}
@@ -283,10 +304,16 @@ def build_site_data() -> None:
         # Only bump updated_at when the data really changed (keeps commits meaningful).
         payload["updated_at"] = old.get("updated_at") if old.get("sessions") == sessions else now
         out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        photo = next(iter(photo_files(player["slug"])), None)
+        # ?v= changes with the image content, so browsers drop a cached old image
+        def img(folder: pathlib.Path, web: str) -> str | None:
+            f = next(iter(photo_files(player["slug"], folder)), None)
+            return f"{web}/{f.name}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}" if f else None
+
+        prof_file = DATA_DIR / player["slug"] / "profile.json"
+        prof = json.loads(prof_file.read_text(encoding="utf-8")) if prof_file.exists() else {}
         index.append({"slug": player["slug"], "name": player["name"],
-                      # ?v= changes with the image content, so browsers drop a cached old photo
-                      "photo": f"img/players/{photo.name}?v={hashlib.sha1(photo.read_bytes()).hexdigest()[:8]}" if photo else None,
+                      "photo": img(PHOTO_DIR, "img/players"), "flag": img(FLAG_DIR, "img/flags"),
+                      **{k: prof.get(k) for k in PROFILE_FIELDS},
                       "sessions": len(sessions), "updated_at": payload["updated_at"]})
         print(f"docs/data/{player['slug']}.json: {len(sessions)} sessões")
 
