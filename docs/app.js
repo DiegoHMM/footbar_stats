@@ -91,6 +91,7 @@ const TOOLTIP = {
 
 let ALL = [];
 let PLAYER_NAME = "";
+let PLAYER_PHOTO = null;
 const charts = {};
 
 const fetchJson = async url => {
@@ -132,6 +133,7 @@ async function loadPlayer(players) {
   const slug = $("f-player").value;
   const player = players.find(p => p.slug === slug);
   PLAYER_NAME = player ? player.name : "";
+  PLAYER_PHOTO = player && player.photo ? player.photo : null;
   const data = await fetchJson(slug === "demo" ? "data/demo.json" : `data/${slug}.json`);
   ALL = (data.sessions || []).filter(s => s.start_date).sort((a, b) => a.start_date.localeCompare(b.start_date));
 
@@ -294,7 +296,8 @@ function renderCard(rows) {
       <div class="fut-side"><div class="fut-ovr">${ovr}</div><div class="fut-pos">${POS_LABEL[pos] || pos}</div>
         <div class="fut-flag" title="Brasil">${FLAG_BR}</div></div>
     </div>
-    <div class="fut-avatar" aria-hidden="true">${initials}</div>
+    <div class="fut-avatar${PLAYER_PHOTO ? " has-photo" : ""}" aria-hidden="true">${initials}${PLAYER_PHOTO
+      ? `<img src="${PLAYER_PHOTO}" alt="" onerror="this.parentNode.classList.remove('has-photo'); this.remove()">` : ""}</div>
     <div class="fut-name">${name}</div>
     <div class="fut-sub">Últimas ${recent.length} sess${recent.length === 1 ? "ão" : "ões"} · ${nf(minutes, 0)} min</div>
     <div class="fut-attrs">${attrs.map(a => `<div class="fut-attr${a.rating == null ? " na" : ""}" title="${a.title}">

@@ -7,6 +7,9 @@ For each player:
    which may get RPE/goals filled in later), within a per-run request budget
    shared by all players (the free plan allows 100 requests/week per app).
 3. Writes sanitized JSON to data/<player>/sessions/<id>.json.
+4. Every PHOTO_REFRESH_DAYS, downloads the Footbar profile picture to
+   docs/img/players/<player>.<ext>. Only the picture is used from the profile:
+   no other profile field is read into or written to the repository.
 
 Then builds docs/data/players.json and docs/data/<player>.json for the dashboard.
 
@@ -16,6 +19,7 @@ are dropped before anything is written. Tokens are never printed.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 import pathlib
@@ -23,7 +27,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from footbar import ApiError, get, load_dotenv, mask, token_request  # noqa: E402
+from footbar import ApiError, download, get, load_dotenv, mask, token_request  # noqa: E402
 
 load_dotenv()  # local runs: client id/secret from .env
 
@@ -31,6 +35,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAYERS_FILE = ROOT / "players.json"
 DATA_DIR = ROOT / "data"
 SITE_DIR = ROOT / "docs" / "data"
+PHOTO_DIR = ROOT / "docs" / "img" / "players"
+PHOTO_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
+PHOTO_REFRESH_DAYS = int(os.environ.get("PHOTO_REFRESH_DAYS", "30"))
 LOCAL_SECRETS = ROOT / ".secrets"
 
 PRIVATE_FIELDS = {"location", "tracker_data", "description"}
@@ -85,7 +92,7 @@ def save_refresh_token(player: dict, token: str) -> None:
         print(f"  refresh token rotacionado em .secrets/{player['slug']}.json.")
 
 
-def refresh_access_token(player: dict) -> str:
+def refresh_access_token(player: dict) -> tuple[str, int | None]:
     try:
         tokens = token_request({
             "client_id": secret("FOOTBAR_CLIENT_ID"),
@@ -105,7 +112,7 @@ def refresh_access_token(player: dict) -> str:
     except subprocess.CalledProcessError as e:
         sys.exit("ERRO ao salvar o novo refresh token (o antigo já foi invalidado). Confira o GH_PAT e "
                  f"rode scripts/authorize.py --player {player['slug']}. stderr: {e.stderr.decode()[:200]}")
-    return tokens["access_token"]
+    return tokens["access_token"], (tokens.get("user") or {}).get("id")
 
 
 def list_sessions(token: str) -> list[dict]:
@@ -140,11 +147,59 @@ def parse_date(value: str | None) -> dt.datetime | None:
     return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def photo_files(slug: str) -> list[pathlib.Path]:
+    return sorted(PHOTO_DIR.glob(f"{slug}.*")) if PHOTO_DIR.exists() else []
+
+
+def update_photo(player: dict, token: str, user_id: int | None) -> None:
+    """Download the Footbar profile picture, at most every PHOTO_REFRESH_DAYS."""
+    slug = player["slug"]
+    state_file = DATA_DIR / slug / "photo.json"
+    state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
+    if state.get("checked_at"):
+        age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(state["checked_at"])
+        # after a failed attempt retry sooner, but not on every daily run (each try costs a request)
+        if age.days < (3 if state.get("failed") else PHOTO_REFRESH_DAYS):
+            return
+    if not user_id:
+        return
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    # mark the attempt first: if anything below fails, the next try waits 3 days
+    state_file.write_text(json.dumps({"checked_at": now, "failed": True}, indent=2) + "\n", encoding="utf-8")
+    profile = get("/v1/profile/detail/", token, {"user_id": user_id})
+    url = profile.get("profile_pic")  # the only profile field used
+    state = {"checked_at": now}
+    if not url:
+        for f in photo_files(slug):
+            f.unlink()
+        print("  sem foto no perfil da Footbar.")
+    else:
+        if url.startswith("/"):
+            url = "https://api.footbar.com" + url
+        content, ctype = download(url)
+        ext = PHOTO_TYPES.get(ctype)
+        if not ext:
+            raise ValueError(f"tipo de imagem não suportado: {ctype or 'desconhecido'}")
+        target = PHOTO_DIR / f"{slug}.{ext}"
+        if not (target.exists() and target.read_bytes() == content):
+            PHOTO_DIR.mkdir(parents=True, exist_ok=True)
+            for f in photo_files(slug):
+                f.unlink()
+            target.write_bytes(content)
+            print(f"  foto atualizada: {target.relative_to(ROOT)}")
+    state_file.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+
 def sync_player(player: dict, budget: int) -> int:
     """Returns how many detail requests were used."""
     folder = sessions_dir(player)
     folder.mkdir(parents=True, exist_ok=True)
-    token = refresh_access_token(player)
+    token, user_id = refresh_access_token(player)
+    try:
+        update_photo(player, token, user_id)
+    except Exception as e:  # a missing photo must never break the stats sync
+        print(f"::warning::{player['slug']}: foto não atualizada ({type(e).__name__}: {str(e)[:120]})")
 
     remote = list_sessions(token)
     remote_ids = {int(s["id"]) for s in remote}
@@ -228,7 +283,10 @@ def build_site_data() -> None:
         # Only bump updated_at when the data really changed (keeps commits meaningful).
         payload["updated_at"] = old.get("updated_at") if old.get("sessions") == sessions else now
         out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        photo = next(iter(photo_files(player["slug"])), None)
         index.append({"slug": player["slug"], "name": player["name"],
+                      # ?v= changes with the image content, so browsers drop a cached old photo
+                      "photo": f"img/players/{photo.name}?v={hashlib.sha1(photo.read_bytes()).hexdigest()[:8]}" if photo else None,
                       "sessions": len(sessions), "updated_at": payload["updated_at"]})
         print(f"docs/data/{player['slug']}.json: {len(sessions)} sessões")
 

@@ -21,7 +21,7 @@ docs/                     dashboard (index.html, app.js, callback.html)
 
 ## Privacidade
 
-O repositório é público. Antes de gravar, o `sync.py` remove `location`, `tracker_data` e `description` (veja `PRIVATE_FIELDS`). O perfil do jogador não é baixado e os tokens nunca são impressos nos logs.
+O repositório é público. Antes de gravar, o `sync.py` remove `location`, `tracker_data` e `description` (veja `PRIVATE_FIELDS`). Do perfil do jogador, só a **foto** é usada: a cada 30 dias o sync consulta o perfil e salva a imagem em `docs/img/players/<jogador>.<ext>`, que aparece na carta do dashboard. Nenhum outro dado do perfil é gravado. Se o jogador não tiver foto no app, a carta mostra as iniciais. Os tokens nunca são impressos nos logs.
 
 ## Configuração (uma vez)
 

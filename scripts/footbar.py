@@ -70,6 +70,19 @@ def load_dotenv(path: pathlib.Path | None = None) -> None:
         os.environ.setdefault(key, value)
 
 
+def download(url: str, max_bytes: int = 5_000_000) -> tuple[bytes, str]:
+    """GET a binary file (e.g. a profile picture). Returns (content, content-type)."""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = resp.read(max_bytes + 1)
+            if len(data) > max_bytes:
+                raise ApiError(413, f"file larger than {max_bytes} bytes")
+            return data, resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    except urllib.error.HTTPError as e:
+        raise ApiError(e.code, e.read().decode("utf-8", "replace")) from None
+
+
 def mask(value: str) -> None:
     """Hide a secret from GitHub Actions logs (no-op locally)."""
     if value and os.environ.get("GITHUB_ACTIONS") == "true":

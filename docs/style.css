@@ -307,3 +307,7 @@ table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
 .fut-avatar { margin-top: 34px; }
 /* Attribute columns centred in the card instead of hugging the left edge */
 .fut-attrs { grid-template-columns: repeat(2, auto); justify-content: center; column-gap: 40px; }
+/* Profile photo from Footbar (falls back to initials if missing or broken) */
+.fut-avatar { position: relative; overflow: hidden; }
+.fut-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fut-avatar.has-photo { width: 104px; height: 104px; margin-top: 24px; }
