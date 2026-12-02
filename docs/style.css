@@ -150,7 +150,11 @@ table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
 
 /* Pro comparison: one row per metric, two bars (you vs reference) */
 .compare-filters { margin-bottom: 8px; }
-.compare { display: grid; gap: 18px; margin: 14px 0 6px; }
+.compare { display: grid; gap: 18px; margin: 14px 0 6px; align-content: start; }
+.compare-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 900px) { .compare-grid { grid-template-columns: 3fr 2fr; align-items: start; } }
+.cmp-radar { margin-top: 10px; }
+.cmp-radar-box { position: relative; height: 320px; }
 .cmp-row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; align-items: center; }
 .cmp-label { font-weight: 700; font-size: 0.85rem; }
 .cmp-label .delta { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
@@ -164,6 +168,7 @@ table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
 .cmp-val small { display: block; font-weight: 500; color: var(--muted); font-size: 0.7rem; }
 @media (max-width: 560px) {
   .cmp-row { grid-template-columns: 1fr; }
+  .cmp-radar-box { height: 280px; }
 }
 
 .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 20px; padding: 28px; text-align: center; }
