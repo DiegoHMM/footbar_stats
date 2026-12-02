@@ -111,7 +111,17 @@
         <label id="c-samepos-field" class="check" hidden><input type="checkbox" id="c-samepos" checked> Só jogadores da minha posição</label>
       </div>
       <p class="muted" id="c-ref"></p>
-      <div class="compare" id="c-bars"></div>
+      <div class="compare-grid">
+        <div class="compare" id="c-bars"></div>
+        <div class="cmp-radar">
+          <ul class="legend">
+            <li><span class="dot g1"></span>Você</li>
+            <li><span class="dot g2"></span>Referência</li>
+          </ul>
+          <div class="cmp-radar-box"><canvas id="c-radar" aria-label="Radar: você em porcentagem da referência em cada métrica"></canvas></div>
+          <p class="hint">Cada eixo mostra você em % da referência (anel destacado = 100%).</p>
+        </div>
+      </div>
       <p class="hint">Valores a cada 40 minutos em quadra, considerando os filtros de tipo e período acima.
         Referência: Copa do Mundo de Futsal FIFA 2024, a partir dos relatórios pós-jogo da FIFA.
         O Footbar estima passes e chutes pelo movimento da perna e a FIFA conta por vídeo: a comparação é aproximada.</p>

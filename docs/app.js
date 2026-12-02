@@ -472,6 +472,7 @@ function renderCompare(rows) {
       ? `${$("c-team").value} não teve ${POS_PLURAL[$("c-pos").value]} na Copa. Desmarque "Só jogadores da minha posição" para comparar com todos os jogadores de linha.`
       : "Sem dados de referência para essa combinação.";
     $("c-bars").innerHTML = "";
+    if (charts.cmp) { charts.cmp.destroy(); charts.cmp = null; }
     return;
   }
   const people = ref.list.length;
@@ -479,9 +480,14 @@ function renderCompare(rows) {
   $("c-ref").textContent = `Comparando com ${ref.label}: ${people} jogador${people > 1 ? "es" : ""}, ${nf(refMinutes, 0)} min em quadra${unstable}. ` +
     `Você: ${rows.length} sessões, ${nf(myMinutes, 0)} min.`;
 
-  $("c-bars").innerHTML = CMP_METRICS.map(m => {
-    const me = myMinutes ? rows.reduce((a, s) => a + (Number(s[m.me]) || 0), 0) / myMinutes * 40 : null;
-    const them = ref.list.reduce((a, p) => a + refValue(p, m), 0) / refMinutes * 40;
+  const values = CMP_METRICS.map(m => ({
+    m,
+    me: myMinutes ? rows.reduce((a, s) => a + (Number(s[m.me]) || 0), 0) / myMinutes * 40 : null,
+    them: ref.list.reduce((a, p) => a + refValue(p, m), 0) / refMinutes * 40,
+  }));
+  renderCompareRadar(values, ref.label);
+
+  $("c-bars").innerHTML = values.map(({ m, me, them }) => {
     const max = Math.max(me || 0, them) || 1;
     const delta = me == null || !them ? "" : `${me >= them ? "+" : ""}${nf((me / them - 1) * 100, 0)}% vs referência`;
     return `<div class="cmp-row">
@@ -494,6 +500,60 @@ function renderCompare(rows) {
       </div>
     </div>`;
   }).join("");
+}
+
+// Radar: the reference is the 100% ring on every axis; "you" is drawn as % of it,
+// so metrics with different scales (passes vs goals) share one chart.
+function renderCompareRadar(values, refLabel) {
+  const pct = ({ me, them }) => (me == null || !them ? 0 : (me / them) * 100);
+  const mine = values.map(pct);
+  const top = Math.max(125, Math.ceil(Math.max(...mine) / 25) * 25);
+  const data = {
+    labels: values.map(v => v.m.label.toUpperCase()),
+    datasets: [
+      { label: "Você", data: mine, order: 1, fill: true,
+        backgroundColor: gradient(G.g1, 0.55), borderColor: gradient(G.g1, 1), borderWidth: 2,
+        pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: "#ffffff",
+        pointBorderColor: "rgba(29, 7, 69, 0.9)", pointBorderWidth: 2 },
+      { label: "Referência", data: values.map(() => 100), order: 2, fill: true,
+        backgroundColor: gradient(G.g2, 0.45), borderColor: gradient(G.g2, 1), borderWidth: 2,
+        pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: "#ffffff",
+        pointBorderColor: "rgba(29, 7, 69, 0.9)", pointBorderWidth: 2 },
+    ],
+  };
+  const options = {
+    responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...TOOLTIP,
+        callbacks: {
+          title: items => values[items[0].dataIndex].m.label,
+          label: c => {
+            const v = values[c.dataIndex];
+            return c.datasetIndex === 0
+              ? `Você: ${nf(v.me, v.m.dec)} a cada 40 min (${nf(c.parsed.r, 0)}% da referência)`
+              : `Referência (${refLabel}): ${nf(v.them, v.m.dec)} a cada 40 min`;
+          },
+          labelColor: c => {
+            const color = c.datasetIndex === 0 ? G.g1[0] : G.g2[0];
+            return { borderColor: color, backgroundColor: color };
+          },
+        },
+      },
+    },
+    scales: {
+      r: {
+        min: 0, max: top,
+        ticks: { stepSize: 25, display: false },
+        grid: { color: "rgba(255, 255, 255, 0.45)", lineWidth: ctx => (ctx.tick && ctx.tick.value === 100 ? 3 : 1) },
+        angleLines: { color: "rgba(255, 255, 255, 0.45)" },
+        pointLabels: { color: "#ffffff", font: { size: 10, weight: "700" }, padding: 8 },
+      },
+    },
+  };
+  if (charts.cmp) charts.cmp.destroy();
+  charts.cmp = new Chart($("c-radar"), { type: "radar", data, options });
 }
 
 load().catch(err => {
