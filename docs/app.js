@@ -90,6 +90,7 @@ const TOOLTIP = {
 };
 
 let ALL = [];
+let PLAYER_NAME = "";
 const charts = {};
 
 const fetchJson = async url => {
@@ -130,6 +131,7 @@ async function load() {
 async function loadPlayer(players) {
   const slug = $("f-player").value;
   const player = players.find(p => p.slug === slug);
+  PLAYER_NAME = player ? player.name : "";
   const data = await fetchJson(slug === "demo" ? "data/demo.json" : `data/${slug}.json`);
   ALL = (data.sessions || []).filter(s => s.start_date).sort((a, b) => a.start_date.localeCompare(b.start_date));
 
@@ -172,6 +174,8 @@ function render() {
   $("content").hidden = empty;
   if (empty) return;
   renderRecordBanner(rows);
+  renderLastSession(rows);
+  renderCard(rows);
   renderTiles(rows);
   renderRadar(rows);
   renderEvolution(rows);
@@ -180,6 +184,123 @@ function render() {
   renderTable(rows);
   renderSessions(rows);
   renderCompare(rows);
+}
+
+// ---------- Last session summary ----------
+
+const LAST_METRICS = ["distance", "playing_time", "pass_count", "shot_count", "balls_played",
+  "sprint_speed", "shot_speed", "acceleration_count", "footbar_load"];
+
+function renderLastSession(rows) {
+  const box = $("last-session");
+  const s = rows[rows.length - 1];
+  if (!s) { box.innerHTML = '<p class="muted">Nenhuma sessão no período.</p>'; return; }
+  const prev = rows.slice(0, -1);
+  const when = new Date(s.start_date);
+  const chips = [
+    typeLabel(s.match_type),
+    POSITIONS[s.position] || s.position,
+    s.duration ? `${nf(s.duration / 60, 0)} min de sessão` : null,
+    s.rpe != null ? `RPE ${s.rpe}/10` : null,
+    s.deprecated_stats ? "algoritmo antigo" : null,
+  ].filter(Boolean);
+  // The app stores 0 x 0 when no score was typed in (common for training), so hide that case.
+  const hasScore = s.own_score != null && s.opponent_score != null && (s.own_score > 0 || s.opponent_score > 0);
+  const ga = [s.goals_scored ? `${s.goals_scored} gol${s.goals_scored > 1 ? "s" : ""}` : null,
+    s.assists_delivered ? `${s.assists_delivered} assist.` : null].filter(Boolean).join(" · ");
+
+  const stats = LAST_METRICS.map(metric).map(m => {
+    const v = val(s, m);
+    const before = prev.map(x => val(x, m)).filter(x => x != null);
+    const avg = mean(before);
+    const isRecord = v != null && v > 0 && before.length && v > Math.max(...before);
+    let delta = "";
+    if (v != null && avg) {
+      const d = (v / avg - 1) * 100;
+      const cls = Math.abs(d) < 3 ? "flat" : d > 0 ? "up" : "down";
+      delta = `<div class="d ${cls}">${cls === "flat" ? "→" : d > 0 ? "▲" : "▼"} ${d > 0 ? "+" : ""}${nf(d, 0)}% vs média</div>`;
+    }
+    return `<div class="ls-stat${isRecord ? " rec" : ""}">
+      <div class="lbl">${isRecord ? "🏆 " : ""}${m.short || m.label}</div>
+      <div class="v">${withUnit(nf(v, m.dec), m.unit)}</div>${delta}</div>`;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="ls-head">
+      <div>
+        <div class="ls-title">${s.title || typeLabel(s.match_type)}</div>
+        <div class="muted">${when.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })}
+          às ${when.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</div>
+        <div class="ls-meta">${chips.map(c => `<span>${c}</span>`).join("")}</div>
+      </div>
+      ${hasScore || ga ? `<div class="ls-score">
+        ${hasScore ? `<div class="big">${s.own_score} × ${s.opponent_score}</div><div class="lbl">placar</div>` : ""}
+        ${ga ? `<div class="muted">${ga}</div>` : ""}</div>` : ""}
+    </div>
+    <div class="ls-grid">${stats}</div>
+    ${prev.length ? "" : '<p class="hint">As comparações com a média aparecem a partir da segunda sessão.</p>'}`;
+}
+
+// ---------- Estimated player card ----------
+// Technical attributes: percentile among the FIFA Futsal World Cup 2024 players of my
+// position (per 40 min, players with >= 20 min), mapped to 40..99. Physical attributes:
+// FIFA reports have no tracking data, so they use a fixed scale between an amateur and an
+// elite reference (approximate values from futsal studies).
+
+const CARD_WINDOW = 5;
+const toRating = pctl => Math.round(40 + 0.59 * Math.max(0, Math.min(100, pctl)));
+const scaleRating = (v, lo, hi) => Math.round(40 + 59 * Math.max(0, Math.min(1, (v - lo) / (hi - lo))));
+
+function renderCard(rows) {
+  const recent = rows.slice(-CARD_WINDOW);
+  const minutes = recent.reduce((a, s) => a + (Number(s.playing_time) || 0), 0) / 60;
+  const pos = $("c-pos").value;
+  const pool = REF ? REF.players.filter(p => p.pos === pos && p.minutes >= 20) : [];
+  const sumOf = key => recent.reduce((a, s) => a + (Number(s[key]) || 0), 0);
+  const per40 = key => (minutes ? (sumOf(key) / minutes) * 40 : null);
+  const goalsKnown = ALL.some(s => Number(s.goals_scored) > 0);
+
+  const technical = (code, mine, refOf, label, unit) => {
+    if (mine == null || pool.length < 5) return { code, rating: null, title: `${label}: sem referência` };
+    const below = pool.filter(p => (refOf(p) / p.minutes) * 40 < mine).length;
+    const pctl = (below / pool.length) * 100;
+    return { code, rating: toRating(pctl),
+      title: `${label}: ${nf(mine, 1)} ${unit} a cada 40 min, acima de ${nf(pctl, 0)}% dos ${POS_PLURAL[pos]} da Copa` };
+  };
+  const distPerMin = minutes ? sumOf("distance") / minutes : null;
+  const topSpeed = recent.length ? Math.max(...recent.map(s => (Number(s.sprint_speed) || 0) * MS_TO_KMH)) : null;
+
+  const attrs = [
+    technical("PAS", per40("pass_count"), p => p.passes, "Passes", "passes"),
+    technical("FIN", per40("shot_count"), p => p.shots, "Finalizações", "finalizações"),
+    technical("PAR", per40("balls_played"), p => p.passes + p.shots, "Participação (bolas jogadas)", "bolas"),
+    goalsKnown ? technical("GOL", per40("goals_scored"), p => p.goals, "Gols", "gols")
+      : { code: "GOL", rating: null, title: "Gols: registre os gols das sessões no app da Footbar" },
+    distPerMin ? { code: "RIT", rating: scaleRating(distPerMin, 50, 120),
+      title: `Ritmo: ${nf(distPerMin, 0)} m por minuto em quadra (escala 50 a 120 m/min)` } : { code: "RIT", rating: null, title: "Ritmo: sem dados" },
+    topSpeed ? { code: "VEL", rating: scaleRating(topSpeed, 15, 28),
+      title: `Velocidade: ${nf(topSpeed, 1)} km/h de pico (escala 15 a 28 km/h)` } : { code: "VEL", rating: null, title: "Velocidade: sem dados" },
+  ];
+  const rated = attrs.filter(a => a.rating != null);
+  const ovr = rated.length ? Math.round(mean(rated.map(a => a.rating))) : "—";
+  const name = PLAYER_NAME || "Você";
+  const initials = name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+  $("fut-card").innerHTML = `<div class="fut-inner">
+    <div class="fut-top">
+      <div><div class="fut-ovr">${ovr}</div><div class="fut-pos">${POS_LABEL[pos] || pos}</div></div>
+      <span class="fut-tag">Estimativa</span>
+    </div>
+    <div class="fut-avatar" aria-hidden="true">${initials}</div>
+    <div class="fut-name">${name}</div>
+    <div class="fut-sub">Últimas ${recent.length} sess${recent.length === 1 ? "ão" : "ões"} · ${nf(minutes, 0)} min</div>
+    <div class="fut-attrs">${attrs.map(a => `<div class="fut-attr${a.rating == null ? " na" : ""}" title="${a.title}">
+      <b>${a.rating ?? "—"}</b><span>${a.code}</span></div>`).join("")}</div>
+  </div>`;
+  $("fut-hint").textContent =
+    `Nota estimada, não é a carta oficial da Footbar. PAS, FIN, PAR e GOL: percentil entre os ${POS_PLURAL[pos]} ` +
+    `da Copa do Mundo FIFA 2024 (40 = abaixo de todos, 99 = acima de todos). RIT e VEL: escala entre valores ` +
+    `amadores e de elite. A posição é a escolhida em "Comparar com profissionais". Passe o mouse nos atributos para ver os valores.`;
 }
 
 // (6) Banner when the latest session (within the filters) beat every earlier one.

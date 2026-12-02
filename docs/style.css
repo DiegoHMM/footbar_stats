@@ -237,3 +237,63 @@ table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
   }
   table.data tbody tr:hover td { background: none; }
 }
+
+/* ---------- Hero: estimated player card + last session ---------- */
+.grid-hero { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 18px; }
+.grid-hero .card { margin-bottom: 0; }
+@media (min-width: 900px) { .grid-hero { grid-template-columns: 330px 1fr; } }
+
+.fut-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fut-card {
+  --shape: polygon(14% 0, 86% 0, 100% 7%, 100% 86%, 50% 100%, 0 86%, 0 7%);
+  width: 260px; aspect-ratio: 260 / 370; padding: 3px;
+  background: linear-gradient(160deg, #ffb23f, #e637d8 55%, #4e6cff);
+  clip-path: var(--shape);
+  filter: drop-shadow(0 10px 30px rgba(230, 55, 216, 0.35));
+}
+.fut-inner {
+  height: 100%; clip-path: var(--shape);
+  background:
+    radial-gradient(140% 70% at 50% 0%, rgba(255, 178, 63, 0.25), transparent 60%),
+    linear-gradient(180deg, #2d1170, #160538);
+  display: flex; flex-direction: column; align-items: center; padding: 22px 18px 40px;
+}
+.fut-top { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
+.fut-ovr { font-size: 2.6rem; font-weight: 800; line-height: 1;
+  background: linear-gradient(135deg, #ffe08a, #ffb23f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fut-pos { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); margin-top: 4px; }
+.fut-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: var(--text-2); }
+.fut-avatar {
+  width: 86px; height: 86px; border-radius: 50%; margin: 6px 0 10px; display: grid; place-items: center;
+  font-size: 1.9rem; font-weight: 800; background: var(--grad-3);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+.fut-name { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; text-align: center; }
+.fut-sub { font-size: 0.7rem; color: var(--muted); margin: 2px 0 12px; text-align: center; }
+.fut-attrs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.fut-attr { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+.fut-attr b { font-size: 1.15rem; font-weight: 800; min-width: 2ch; text-align: right; }
+.fut-attr span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-2); }
+.fut-attr.na b { color: var(--muted); }
+#fut-hint { text-align: center; max-width: 290px; }
+
+/* Last session */
+.ls-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; align-items: flex-start; margin-bottom: 14px; }
+.ls-title { font-size: 1.15rem; font-weight: 800; }
+.ls-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ls-meta span { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--text-2); }
+.ls-score { text-align: right; }
+.ls-score .big { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+.ls-score .lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.ls-stat { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); }
+.ls-stat .lbl { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ls-stat .v { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ls-stat .d { font-size: 0.72rem; font-weight: 700; }
+.ls-stat .d.up { color: #7ef0b0; }
+.ls-stat .d.down { color: #ff9aa8; }
+.ls-stat .d.flat { color: var(--muted); }
+.ls-stat.rec { border-color: rgba(255, 178, 63, 0.55); background: rgba(255, 178, 63, 0.08); }
+@media (max-width: 560px) { .ls-grid { grid-template-columns: 1fr 1fr; } }
