@@ -40,14 +40,18 @@ jobs:
         id: commit
         if: success() || failure()
         run: |
-          if [ -z "$(git status --porcelain data/ docs/img/)" ]; then
+          # docs/img only exists once a photo or flag has been downloaded:
+          # naming a missing path makes git add fail, so include it only when present.
+          watch="data"; add="data docs/data"
+          if [ -d docs/img ]; then watch="$watch docs/img"; add="$add docs/img"; fi
+          if [ -z "$(git status --porcelain -- $watch)" ]; then
             echo "Nenhuma sessão nova."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/data/ docs/img/
+          git add -A -- $add
           git commit -m "data: sync Footbar sessions"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

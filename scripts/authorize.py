@@ -147,10 +147,15 @@ def main() -> None:
         sys.exit(f"Falha ao trocar o código (ele vale só 60 s; rode de novo): {e}")
 
     secret = secret_name(slug, players)
+    user_id = (tokens.get("user") or {}).get("id") or tokens.get("user_id")
     if existing:
         existing["name"] = name
+        entry = existing
     else:
-        players.append({"slug": slug, "name": name, "secret": secret})
+        entry = {"slug": slug, "name": name, "secret": secret}
+        players.append(entry)
+    if user_id:
+        entry["user_id"] = user_id  # used by the sync to fetch the profile (photo, flag, nickname...)
     PLAYERS_FILE.write_text(json.dumps(players, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     SECRETS_DIR.mkdir(exist_ok=True)
