@@ -248,6 +248,9 @@ function renderLastSession(rows) {
 // elite reference (approximate values from futsal studies).
 
 const CARD_WINDOW = 5;
+const FLAG_BR = `<svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/>
+  <path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/>
+  <path d="M6.7 6.1a7.5 7.5 0 0 1 6.7 1.8" stroke="#fff" stroke-width=".6" fill="none"/></svg>`;
 const toRating = pctl => Math.round(40 + 0.59 * Math.max(0, Math.min(100, pctl)));
 const scaleRating = (v, lo, hi) => Math.round(40 + 59 * Math.max(0, Math.min(1, (v - lo) / (hi - lo))));
 
@@ -288,8 +291,8 @@ function renderCard(rows) {
 
   $("fut-card").innerHTML = `<div class="fut-inner">
     <div class="fut-top">
-      <div><div class="fut-ovr">${ovr}</div><div class="fut-pos">${POS_LABEL[pos] || pos}</div></div>
-      <span class="fut-tag">Estimativa</span>
+      <div class="fut-side"><div class="fut-ovr">${ovr}</div><div class="fut-pos">${POS_LABEL[pos] || pos}</div>
+        <div class="fut-flag" title="Brasil">${FLAG_BR}</div></div>
     </div>
     <div class="fut-avatar" aria-hidden="true">${initials}</div>
     <div class="fut-name">${name}</div>
@@ -297,10 +300,6 @@ function renderCard(rows) {
     <div class="fut-attrs">${attrs.map(a => `<div class="fut-attr${a.rating == null ? " na" : ""}" title="${a.title}">
       <b>${a.rating ?? "—"}</b><span>${a.code}</span></div>`).join("")}</div>
   </div>`;
-  $("fut-hint").textContent =
-    `Nota estimada, não é a carta oficial da Footbar. PAS, FIN, PAR e GOL: percentil entre os ${POS_PLURAL[pos]} ` +
-    `da Copa do Mundo FIFA 2024 (40 = abaixo de todos, 99 = acima de todos). RIT e VEL: escala entre valores ` +
-    `amadores e de elite. A posição é a escolhida em "Comparar com profissionais". Passe o mouse nos atributos para ver os valores.`;
 }
 
 // (6) Banner when the latest session (within the filters) beat every earlier one.
@@ -640,18 +639,7 @@ function renderBlocks(rows) {
     return `${m}–${m + 5}'`;
   });
   const totals = blocks.map(b => cfg.parts.reduce((a, p) => a + (Number(b[p.key]) || 0), 0));
-  const active = totals.filter(t => t > 0);
-  if (!blocks.length) {
-    $("blocks-hint").textContent = "Sem dados por bloco de 5 minutos para esta sessão.";
-  } else if (active.length >= 2) {
-    const half = Math.ceil(active.length / 2);
-    const first = mean(active.slice(0, half)), second = mean(active.slice(half));
-    const change = first ? (second / first - 1) * 100 : 0;
-    $("blocks-hint").textContent = `Média por bloco: 1ª metade ${nf(first, 0)}${unit}, 2ª metade ${nf(second, 0)}${unit} ` +
-      `(${change >= 0 ? "+" : ""}${nf(change, 0)}%). Blocos sem atividade ficam fora da média.`;
-  } else {
-    $("blocks-hint").textContent = "";
-  }
+  $("blocks-hint").textContent = blocks.length ? "" : "Sem dados por bloco de 5 minutos para esta sessão.";
 
   const data = {
     labels,
