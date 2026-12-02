@@ -148,6 +148,24 @@ table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
   background: var(--grad-2); margin-right: 8px; vertical-align: 1px;
 }
 
+/* Pro comparison: one row per metric, two bars (you vs reference) */
+.compare-filters { margin-bottom: 8px; }
+.compare { display: grid; gap: 18px; margin: 14px 0 6px; }
+.cmp-row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; align-items: center; }
+.cmp-label { font-weight: 700; font-size: 0.85rem; }
+.cmp-label .delta { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.cmp-bars { display: grid; gap: 6px; }
+.cmp-bar { display: grid; grid-template-columns: 1fr 72px; align-items: center; gap: 10px; }
+.cmp-track { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.cmp-fill { height: 100%; border-radius: 999px; min-width: 2px; }
+.cmp-fill.me { background: var(--grad-1); }
+.cmp-fill.ref { background: var(--grad-2); }
+.cmp-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.85rem; }
+.cmp-val small { display: block; font-weight: 500; color: var(--muted); font-size: 0.7rem; }
+@media (max-width: 560px) {
+  .cmp-row { grid-template-columns: 1fr; }
+}
+
 .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: 20px; padding: 28px; text-align: center; }
 .foot { margin-top: 32px; text-align: center; color: var(--text-2); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .foot strong { font-weight: 800; }

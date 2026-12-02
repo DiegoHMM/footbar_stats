@@ -113,6 +113,7 @@ async function load() {
 
   for (const m of METRICS) $("f-metric").add(new Option(m.label + (m.unit ? ` (${m.unit})` : ""), m.key));
   for (const id of ["f-type", "f-period", "f-deprecated", "f-metric"]) $(id).addEventListener("change", render);
+  await initCompare();
   $("f-player").addEventListener("change", () => {
     const slug = $("f-player").value;
     try { localStorage.setItem("player", slug); } catch { /* storage blocked */ }
@@ -144,6 +145,11 @@ async function loadPlayer(players) {
   const types = [...new Set(ALL.map(s => s.match_type).filter(Boolean))];
   for (const t of types) select.add(new Option(typeLabel(t), t));
   select.value = types.includes(previous) ? previous : "all";
+  if (REF && !store.get("cmp-pos")) {
+    // No saved choice: start from the position of the player's latest Footbar session.
+    const code = String((ALL[ALL.length - 1] || {}).position || "").toLowerCase();
+    if (FOOTBAR_POS[code]) { $("c-pos").value = FOOTBAR_POS[code]; fillPlayerOptions(); }
+  }
   render();
 }
 
@@ -169,6 +175,7 @@ function render() {
   renderEvolution(rows);
   renderTable(rows);
   renderSessions(rows);
+  renderCompare(rows);
 }
 
 function renderTiles(rows) {
@@ -351,6 +358,138 @@ function renderSessions(rows) {
     <td>${typeLabel(s.match_type)}</td><td>${POSITIONS[s.position] || s.position || "—"}</td>
     ${cell(s, "playing_time")}${cell(s, "distance")}${cell(s, "pass_count")}${cell(s, "shot_count")}
     ${cell(s, "shot_speed")}${cell(s, "sprint_speed")}</tr>`).join("");
+}
+
+// ---------- Comparison with FIFA Futsal World Cup 2024 players ----------
+
+const POS_LABEL = { GK: "Goleiro", DF: "Fixo", W: "Ala", MF: "Meio", P: "Pivô", FW: "Atacante" };
+const POS_PLURAL = { GK: "goleiros", DF: "fixos", W: "alas", MF: "meios", P: "pivôs", FW: "atacantes" };
+// Footbar session position codes -> FIFA report codes (default for "Minha posição")
+const FOOTBAR_POS = {
+  gk: "GK", def: "DF", df: "DF", cb: "DF", lb: "DF", rb: "DF", fb: "DF",
+  mid: "MF", cm: "MF", dm: "MF", am: "MF", lw: "W", rw: "W", wg: "W", w: "W",
+  piv: "P", pivot: "P", st: "FW", fw: "FW", att: "FW", cf: "FW",
+};
+// Footbar field -> FIFA field, all shown per 40 minutes on court
+const CMP_METRICS = [
+  { label: "Passes", me: "pass_count", ref: "passes", dec: 1 },
+  { label: "Finalizações", me: "shot_count", ref: "shots", dec: 1 },
+  { label: "Bolas jogadas", me: "balls_played", ref: p => p.passes + p.shots, dec: 1 },
+  { label: "Gols", me: "goals_scored", ref: "goals", dec: 2 },
+];
+
+let REF = null;
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } },
+};
+
+async function initCompare() {
+  try {
+    REF = await fetchJson("data/fifa_ffwc2024.json");
+  } catch {
+    $("pro-card").hidden = true;
+    return;
+  }
+  const teams = [...new Set(REF.players.map(p => p.team))].sort((a, b) => a.localeCompare(b));
+  for (const t of teams) $("c-team").add(new Option(t, t));
+
+  const saved = store.get("cmp-pos");
+  if (saved && POS_LABEL[saved]) $("c-pos").value = saved;
+  $("c-mode").value = store.get("cmp-mode") || "position";
+  fillPlayerOptions();
+  const savedPlayer = store.get("cmp-player");
+  if (savedPlayer && [...$("c-player").options].some(o => o.value === savedPlayer)) $("c-player").value = savedPlayer;
+  const savedTeam = store.get("cmp-team");
+  if (savedTeam && teams.includes(savedTeam)) $("c-team").value = savedTeam;
+
+  $("c-pos").addEventListener("change", () => { store.set("cmp-pos", $("c-pos").value); fillPlayerOptions(); render(); });
+  $("c-mode").addEventListener("change", () => { store.set("cmp-mode", $("c-mode").value); render(); });
+  $("c-team").addEventListener("change", () => { store.set("cmp-team", $("c-team").value); render(); });
+  $("c-player").addEventListener("change", () => { store.set("cmp-player", $("c-player").value); render(); });
+  $("c-samepos").addEventListener("change", render);
+}
+
+const playerId = p => `${p.team}|${p.name}`;
+
+// Players of my position first, then everyone else, grouped by team.
+function fillPlayerOptions() {
+  const pos = $("c-pos").value;
+  const select = $("c-player");
+  const keep = select.value;
+  select.innerHTML = "";
+  const groups = [
+    [`${POS_PLURAL[pos][0].toUpperCase()}${POS_PLURAL[pos].slice(1)}`, REF.players.filter(p => p.pos === pos)],
+    ["Outras posições", REF.players.filter(p => p.pos !== pos)],
+  ];
+  for (const [label, list] of groups) {
+    const og = document.createElement("optgroup");
+    og.label = label;
+    list.sort((a, b) => b.minutes - a.minutes);
+    for (const p of list) og.append(new Option(`${p.name} · ${p.team} · ${POS_LABEL[p.pos] || p.pos} · ${p.minutes} min`, playerId(p)));
+    select.append(og);
+  }
+  if ([...select.options].some(o => o.value === keep)) select.value = keep;
+}
+
+function referenceGroup() {
+  const pos = $("c-pos").value;
+  const mode = $("c-mode").value;
+  const field = p => (pos === "GK" ? p.pos === "GK" : p.pos !== "GK");
+  if (mode === "player") {
+    const p = REF.players.find(x => playerId(x) === $("c-player").value);
+    return p ? { list: [p], label: `${p.name} (${p.team}, ${POS_LABEL[p.pos] || p.pos}) · ${p.games} jogo(s)` } : null;
+  }
+  if (mode === "team") {
+    const team = $("c-team").value;
+    const same = $("c-samepos").checked;
+    const list = REF.players.filter(p => p.team === team && (same ? p.pos === pos : field(p)));
+    return { list, label: same ? `${POS_PLURAL[pos]} de ${team}` : `jogadores de linha de ${team}` };
+  }
+  return { list: REF.players.filter(p => p.pos === pos), label: `média dos ${POS_PLURAL[pos]} da Copa` };
+}
+
+const refValue = (p, m) => (typeof m.ref === "function" ? m.ref(p) : p[m.ref]);
+
+function renderCompare(rows) {
+  if (!REF) return;
+  const mode = $("c-mode").value;
+  $("c-team-field").hidden = mode !== "team";
+  $("c-samepos-field").hidden = mode !== "team";
+  $("c-player-field").hidden = mode !== "player";
+
+  const myMinutes = rows.reduce((a, s) => a + (Number(s.playing_time) || 0), 0) / 60;
+  const ref = referenceGroup();
+  const refMinutes = ref ? ref.list.reduce((a, p) => a + p.minutes, 0) : 0;
+
+  if (!ref || !ref.list.length || !refMinutes) {
+    $("c-ref").textContent = mode === "team" && $("c-samepos").checked
+      ? `${$("c-team").value} não teve ${POS_PLURAL[$("c-pos").value]} na Copa. Desmarque "Só jogadores da minha posição" para comparar com todos os jogadores de linha.`
+      : "Sem dados de referência para essa combinação.";
+    $("c-bars").innerHTML = "";
+    return;
+  }
+  const people = ref.list.length;
+  const unstable = refMinutes < 40 ? " · poucos minutos, valores instáveis" : "";
+  $("c-ref").textContent = `Comparando com ${ref.label}: ${people} jogador${people > 1 ? "es" : ""}, ${nf(refMinutes, 0)} min em quadra${unstable}. ` +
+    `Você: ${rows.length} sessões, ${nf(myMinutes, 0)} min.`;
+
+  $("c-bars").innerHTML = CMP_METRICS.map(m => {
+    const me = myMinutes ? rows.reduce((a, s) => a + (Number(s[m.me]) || 0), 0) / myMinutes * 40 : null;
+    const them = ref.list.reduce((a, p) => a + refValue(p, m), 0) / refMinutes * 40;
+    const max = Math.max(me || 0, them) || 1;
+    const delta = me == null || !them ? "" : `${me >= them ? "+" : ""}${nf((me / them - 1) * 100, 0)}% vs referência`;
+    return `<div class="cmp-row">
+      <div class="cmp-label">${m.label}<span class="delta">${delta}</span></div>
+      <div class="cmp-bars">
+        <div class="cmp-bar"><div class="cmp-track"><div class="cmp-fill me" style="width:${(me || 0) / max * 100}%"></div></div>
+          <div class="cmp-val">${nf(me, m.dec)}<small>você</small></div></div>
+        <div class="cmp-bar"><div class="cmp-track"><div class="cmp-fill ref" style="width:${them / max * 100}%"></div></div>
+          <div class="cmp-val">${nf(them, m.dec)}<small>referência</small></div></div>
+      </div>
+    </div>`;
+  }).join("");
 }
 
 load().catch(err => {

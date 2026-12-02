@@ -20,7 +20,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 1,14 September 2024,Group B - Match 1,Thailand,Croatia,THUEANKLANG Suphawut,P,3,0,1,5,6
 1,14 September 2024,Group B - Match 1,Thailand,Croatia,PHALAPHRUEK Sarawut,DF,20,0,0,30,30
 1,14 September 2024,Group B - Match 1,Thailand,Croatia,OSAMANMUSA Muhammad P,P,27,1,9,18,27
-1,14 September 2024,Group B - Match 1,Thailand,Croatia,13JUNGWONGSUK Ronnachai DF,P,16,1,2,32,34
+1,14 September 2024,Group B - Match 1,Thailand,Croatia,13JUNGWONGSUK Ronnachai DF,DF,16,1,2,32,34
 1,14 September 2024,Group B - Match 1,Thailand,Croatia,CHAEMCHAROEN Apiwat,W,12,0,0,36,36
 2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,ROJAS Alan,DF,16,0,2,60,62
 2,14 September 2024,Group A - Match 2,Paraguay,Costa Rica,MAR Ec ODamian,DF,2,0,0,4,4
@@ -282,7 +282,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 12,,Group F - Match 12,Guatemala,France,SANTIZO Bryan,W,3,0,0,6,6
 12,,Group F - Match 12,France,Guatemala,LOKOKA Francis,GK,22,0,0,23,23
 12,,Group F - Match 12,France,Guatemala,BELHAJ Sid,DF,11,0,2,31,33
-12,,Group F - Match 12,France,Guatemala,TOURE Mamadou Siragassy W,P,12,0,4,44,48
+12,,Group F - Match 12,France,Guatemala,TOURE Mamadou Siragassy W,W,12,0,4,44,48
 12,,Group F - Match 12,France,Guatemala,MENENDEZ Nicolas,P,10,0,8,14,22
 12,,Group F - Match 12,France,Guatemala,TCHAPTCHET Arthur,P,9,2,4,11,15
 12,,Group F - Match 12,France,Guatemala,RAMIREZ Kevin,DF,13,1,5,42,47
@@ -329,7 +329,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 14,17 September 2024,Group B - Match 14,Thailand,Cuba,THUEANKLANG Suphawut,P,10,2,7,25,32
 14,17 September 2024,Group B - Match 14,Thailand,Cuba,PHALAPHRUEK Sarawut,DF,22,1,4,74,78
 14,17 September 2024,Group B - Match 14,Thailand,Cuba,OSAMANMUSA Muhammad P,P,22,2,6,30,36
-14,17 September 2024,Group B - Match 14,Thailand,Cuba,JUNGWONGSUK Ronnachai DF,P,16,1,4,44,48
+14,17 September 2024,Group B - Match 14,Thailand,Cuba,JUNGWONGSUK Ronnachai DF,DF,16,1,4,44,48
 14,17 September 2024,Group B - Match 14,Thailand,Cuba,CHAEMCHAROEN Apiwat,W,13,1,4,46,50
 14,17 September 2024,Group B - Match 14,Cuba,Thailand,RUEDA Kevin,GK,29,0,0,37,37
 14,17 September 2024,Group B - Match 14,Cuba,Thailand,CABRERA Cristian,MF,16,0,0,25,25
@@ -429,7 +429,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,KNAUB Arnold,DF,23,0,6,54,60
 18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,TUREGAZIN Rinat,FW,2,0,0,4,4
 18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,DARIBAY Akzhol,FW,17,0,2,46,48
-18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,ABDUMANAPULY Abdirassi IFW,P,10,0,3,13,16
+18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,ABDUMANAPULY Abdirassi IFW,FW,10,0,3,13,16
 18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,LEO,DF,23,0,8,79,87
 18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,AKBALIKOVA Ibert,FW,22,1,6,24,30
 18,18 September 2024,Group D - Match 18,Kazakhstan,Libya,YESSENAMANOV Chingiz,DF,18,0,5,50,55
@@ -560,7 +560,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 23,,Group E - Match 23,Tajikistan,Portugal,SALOMOV Dilshod,DF,23,0,2,42,44
 24,19 September 2024,Group F - Match 24,France,Venezuela,LOKOKA Francis,GK,40,0,0,47,47
 24,19 September 2024,Group F - Match 24,France,Venezuela,BELHAJ Sid,DF,12,1,3,35,38
-24,19 September 2024,Group F - Match 24,France,Venezuela,Tou REMamadou Siragassy W,P,15,0,2,50,52
+24,19 September 2024,Group F - Match 24,France,Venezuela,Tou REMamadou Siragassy W,W,15,0,2,50,52
 24,19 September 2024,Group F - Match 24,France,Venezuela,MENENDEZ Nicolas,P,9,1,3,14,17
 24,19 September 2024,Group F - Match 24,France,Venezuela,TCHAPTCHET Arthur,P,6,0,1,7,8
 24,19 September 2024,Group F - Match 24,France,Venezuela,RAMIREZ Kevin,DF,9,2,6,24,30
@@ -686,7 +686,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 29,,Group D - Match 29,Kazakhstan,New Zealand,KNAUB Arnold,DF,26,5,22,68,90
 29,,Group D - Match 29,Kazakhstan,New Zealand,TUREGAZIN Rinat,FW,19,1,5,46,51
 29,,Group D - Match 29,Kazakhstan,New Zealand,DARIBAY Akzhol,FW,16,1,1,58,59
-29,,Group D - Match 29,Kazakhstan,New Zealand,ABDUMANAPULY Abdirassil FW,P,11,0,4,30,34
+29,,Group D - Match 29,Kazakhstan,New Zealand,ABDUMANAPULY Abdirassil FW,FW,11,0,4,30,34
 29,,Group D - Match 29,Kazakhstan,New Zealand,LEO,DF,24,2,9,119,128
 29,,Group D - Match 29,Kazakhstan,New Zealand,AKBALIKOVA Ibert,FW,16,0,7,25,32
 29,,Group D - Match 29,Kazakhstan,New Zealand,YESSENAMANOV Chingiz,DF,11,0,5,49,54
@@ -859,7 +859,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 35,22 September 2024,Group F - Match 35,Guatemala,Venezuela,SANTIZO Bryan,W,4,0,1,16,17
 36,22 September 2024,Group F - Match 36,France,Iran,LOKOKA Francis,GK,6,0,0,7,7
 36,22 September 2024,Group F - Match 36,France,Iran,BELHAJ Sid,DF,21,0,1,43,44
-36,22 September 2024,Group F - Match 36,France,Iran,TOURE Mamadou Siragassyw,P,7,1,1,18,19
+36,22 September 2024,Group F - Match 36,France,Iran,TOURE Mamadou Siragassyw,W,7,1,1,18,19
 36,22 September 2024,Group F - Match 36,France,Iran,MENENDEZ Nicolas,P,11,0,1,13,14
 36,22 September 2024,Group F - Match 36,France,Iran,TCHAPTCHET Arthur,P,21,0,0,34,34
 36,22 September 2024,Group F - Match 36,France,Iran,RAMIREZ Kevin,DF,24,0,2,32,34
@@ -885,7 +885,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,NEGUINHO,DF,15,2,8,33,41
 37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,MARCEL,W,21,1,9,72,81
 37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,DYEGO,W,23,0,7,76,83
-37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,LEANDROLINO,W,13,1,3,33,36
+37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,LEANDRO LINO,W,13,1,3,33,36
 37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,FERRAO,P,14,0,8,19,27
 37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,ARTHUR,W,18,0,4,52,56
 37,24 September 2024,Round of 16 - Match 37,Brazil,Costa Rica,RAFASANTOS,P,11,0,5,24,29
@@ -1013,7 +1013,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,KNAUB Arnold,DF,19,0,6,28,34
 42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,TUREGAZIN Rinat,FW,3,0,0,2,2
 42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,DARIBAY Akzhol,FW,18,0,1,16,17
-42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,ABDUMANAPULY Abdirassi IFW,P,3,0,0,2,2
+42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,ABDUMANAPULY Abdirassi IFW,FW,3,0,0,2,2
 42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,AKBALIKOVA Ibert,FW,14,0,0,5,5
 42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,YESSENAMANOV Chingiz,DF,24,1,3,39,42
 42,26 September 2024,Round of 16 - Match 42,Kazakhstan,Portugal,OR Azo VBirzhan,DF,19,0,3,25,28
@@ -1092,7 +1092,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 46,29 September 2024,Quarter-final - Match 46,Venezuela,Ukraine,FRANCIA Saimond,DF,7,0,0,2,2
 47,30 September 2024,Quarter-final - Match 47,France,Paraguay,LOKOKA Francis,GK,40,0,1,44,45
 47,30 September 2024,Quarter-final - Match 47,France,Paraguay,BELHAJ Sid,DF,11,0,3,23,26
-47,30 September 2024,Quarter-final - Match 47,France,Paraguay,Tou REMamadou Siragassy W,P,18,0,3,56,59
+47,30 September 2024,Quarter-final - Match 47,France,Paraguay,Tou REMamadou Siragassy W,W,18,0,3,56,59
 47,30 September 2024,Quarter-final - Match 47,France,Paraguay,MENENDEZ Nicolas,P,13,0,0,12,12
 47,30 September 2024,Quarter-final - Match 47,France,Paraguay,TCHAPTCHET Arthur,P,6,0,1,6,7
 47,30 September 2024,Quarter-final - Match 47,France,Paraguay,RAMIREZ Kevin,DF,9,0,2,17,19
@@ -1118,7 +1118,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 48,,Quarter-final - Match 48,Kazakhstan,Argentina,KNAUB Arnold,DF,21,0,6,37,43
 48,,Quarter-final - Match 48,Kazakhstan,Argentina,TUREGAZIN Rinat,FW,2,0,1,6,7
 48,,Quarter-final - Match 48,Kazakhstan,Argentina,DARIBAY Akzhol,FW,9,0,2,11,13
-48,,Quarter-final - Match 48,Kazakhstan,Argentina,ABDUMANAPULY Abdirassil FW,P,3,0,0,6,6
+48,,Quarter-final - Match 48,Kazakhstan,Argentina,ABDUMANAPULY Abdirassil FW,FW,3,0,0,6,6
 48,,Quarter-final - Match 48,Kazakhstan,Argentina,VALIULLIN Azat,FW,2,0,1,3,4
 48,,Quarter-final - Match 48,Kazakhstan,Argentina,LEO,DF,29,0,8,99,107
 48,,Quarter-final - Match 48,Kazakhstan,Argentina,AKBALIKOVA Ibert,FW,11,0,2,6,8
@@ -1176,7 +1176,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 50,3 0ctober 2024,Semi-final -Match 50,Argentina,France,TABORDA Pablo,DF,29,0,3,72,75
 50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,LOKOKA Francis,GK,39,0,1,47,48
 50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,BELHAJ Sid,DF,11,0,2,27,29
-50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,TOURE Mamadou Siragassy W,P,14,0,3,79,82
+50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,TOURE Mamadou Siragassy W,W,14,0,3,79,82
 50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,MENENDEZ Nicolas,P,9,1,2,8,10
 50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,TCHAPTCHET Arthur,P,5,0,1,4,5
 50,3 0ctober 2024,Semi-final -Match 50,France,Argentina,RAMIREZ Kevin,DF,6,0,2,10,12
@@ -1202,7 +1202,7 @@ match,date,stage,team,opponent,player,position,minutes,goals,shots,passes,balls_
 51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,SAVENKO Yurii,GK,2,0,1,4,5
 51,6 0ctober 2024,Match for third place - Match 51,Ukraine,France,KORSUN Ihor,DF,25,0,7,33,40
 51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,BELHAJ Sid,DF,10,0,2,25,27
-51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,TOURE Mamadou Siragassy W,P,18,0,5,84,89
+51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,TOURE Mamadou Siragassy W,W,18,0,5,84,89
 51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,MENENDEZ Nicolas,P,12,0,3,17,20
 51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,TCHAPTCHET Arthur,P,6,0,0,6,6
 51,6 0ctober 2024,Match for third place - Match 51,France,Ukraine,RAMIREZ Kevin,DF,8,0,1,14,15
