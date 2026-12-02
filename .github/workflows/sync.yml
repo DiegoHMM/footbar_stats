@@ -1,0 +1,56 @@
+name: Sync Footbar
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 06:00 em Brasília
+  workflow_dispatch:
+
+# Refresh tokens are single-use: never let two syncs run at the same time.
+concurrency:
+  group: footbar-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync sessions
+        env:
+          FOOTBAR_CLIENT_ID: ${{ secrets.FOOTBAR_CLIENT_ID }}
+          FOOTBAR_CLIENT_SECRET: ${{ secrets.FOOTBAR_CLIENT_SECRET }}
+          FOOTBAR_REFRESH_TOKEN: ${{ secrets.FOOTBAR_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: python scripts/sync.py
+
+      - name: Commit data
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain data/)" ]; then
+            echo "Nenhuma sessão nova."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/data/
+          git commit -m "data: sync Footbar sessions"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/pages.yml

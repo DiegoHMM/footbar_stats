@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footbar Stats</title>
+<meta name="description" content="Histórico, médias e recordes das minhas sessões de futebol medidas com o Footbar Meteor.">
+<meta name="theme-color" content="#1d0745">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1>Minhas estatísticas</h1>
+      <p class="muted" id="updated"></p>
+    </div>
+    <div class="brand">Footbar Meteor</div>
+  </header>
+
+  <p id="demo-banner" class="banner" hidden>Dados de demonstração: valores fictícios.</p>
+
+  <section class="filters" aria-label="Filtros">
+    <label>Tipo de partida
+      <select id="f-type"><option value="all">Todos</option></select>
+    </label>
+    <label>Período
+      <select id="f-period">
+        <option value="all">Tudo</option>
+        <option value="365">Últimos 12 meses</option>
+        <option value="90">Últimos 90 dias</option>
+        <option value="30">Últimos 30 dias</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="f-deprecated"> Incluir sessões com algoritmo antigo</label>
+  </section>
+
+  <div id="empty" class="empty" hidden>
+    <p>Nenhuma sessão ainda. Assim que o sync rodar, os dados aparecem aqui.</p>
+    <p class="muted"><a href="?demo=1">Ver com dados de demonstração</a></p>
+  </div>
+
+  <div id="content">
+    <section class="tiles" id="tiles" aria-label="Totais"></section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Perfil do jogador</h2>
+        <ul class="legend" id="radar-legend">
+          <li><span class="dot g1"></span>Média</li>
+          <li><span class="dot g3"></span>Últimas 5</li>
+          <li><span class="dot g2"></span>Última sessão</li>
+        </ul>
+        <div class="radar-box"><canvas id="radar" aria-label="Radar com média, últimas 5 sessões e última sessão em porcentagem do recorde de cada métrica"></canvas></div>
+        <p class="hint">Cada eixo vai de 0 ao seu recorde na métrica (borda = 100%).</p>
+      </section>
+
+      <section class="card">
+        <h2>Evolução</h2>
+        <div class="chart-head">
+          <label>Métrica <select id="f-metric"></select></label>
+        </div>
+        <ul class="legend">
+          <li><span class="dot g1"></span>Por sessão</li>
+          <li><span class="dot g2"></span>Média móvel (5 sessões)</li>
+        </ul>
+        <div class="chart-box"><canvas id="evo" aria-label="Gráfico de evolução da métrica por sessão"></canvas></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Médias e recordes</h2>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Métrica</th><th class="num">Média</th><th class="num">Últimas 5</th><th class="num">Recorde</th><th>Data do recorde</th></tr></thead>
+          <tbody id="avg-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sessões</h2>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Data</th><th>Tipo</th><th>Posição</th><th class="num">Tempo de jogo</th><th class="num">Distância</th><th class="num">Passes</th><th class="num">Chutes</th><th class="num">Chute máx.</th><th class="num">Sprint máx.</th></tr></thead>
+          <tbody id="sessions-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <strong>Stats powered by <a href="https://footbar.com" rel="noopener">Footbar</a></strong>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autorização Footbar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap narrow">
+  <h1>Autorização Footbar</h1>
+  <p id="msg" class="muted">Processando…</p>
+  <div id="manual" hidden>
+    <p>Cole este código no terminal do <code>authorize.py</code> (ele vale só 60 segundos):</p>
+    <p><code id="code" class="code-box"></code> <button id="copy" type="button">Copiar</button></p>
+  </div>
+</main>
+<script>
+  // Receives ?code=&state= from Footbar. If the local authorize.py started the
+  // flow (state "local-…"), forward the code to its server on 127.0.0.1.
+  const qs = new URLSearchParams(location.search);
+  const code = qs.get("code"), state = qs.get("state") || "", error = qs.get("error");
+  const msg = document.getElementById("msg");
+  if (error) {
+    msg.textContent = "A Footbar retornou um erro: " + error;
+  } else if (!code) {
+    msg.textContent = "Nenhum código de autorização nesta URL.";
+  } else {
+    document.getElementById("code").textContent = code;
+    document.getElementById("manual").hidden = false;
+    document.getElementById("copy").onclick = () => navigator.clipboard.writeText(code);
+    // Remove the code from the address bar/history.
+    history.replaceState(null, "", location.pathname);
+    if (state.startsWith("local-")) {
+      msg.textContent = "Enviando para o script local…";
+      location.href = "http://127.0.0.1:8765/callback?" + new URLSearchParams({ code, state });
+    } else {
+      msg.textContent = "Código recebido.";
+    }
+  }
+</script>
+</body>
+</html>
