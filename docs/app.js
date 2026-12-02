@@ -113,6 +113,7 @@ async function load() {
 
   for (const m of METRICS) $("f-metric").add(new Option(m.label + (m.unit ? ` (${m.unit})` : ""), m.key));
   for (const id of ["f-type", "f-period", "f-deprecated", "f-metric"]) $(id).addEventListener("change", render);
+  for (const id of ["b-session", "b-metric"]) $(id).addEventListener("change", () => renderBlocks(filtered()));
   await initCompare();
   $("f-player").addEventListener("change", () => {
     const slug = $("f-player").value;
@@ -170,32 +171,90 @@ function render() {
   $("empty").hidden = !empty;
   $("content").hidden = empty;
   if (empty) return;
+  renderRecordBanner(rows);
   renderTiles(rows);
   renderRadar(rows);
   renderEvolution(rows);
+  renderZones(rows);
+  renderBlocks(rows);
   renderTable(rows);
   renderSessions(rows);
   renderCompare(rows);
 }
 
+// (6) Banner when the latest session (within the filters) beat every earlier one.
+function renderRecordBanner(rows) {
+  const banner = $("record-banner");
+  const last = rows[rows.length - 1];
+  const prev = rows.slice(0, -1);
+  const records = !last || !prev.length ? [] : METRICS.filter(m => {
+    const v = val(last, m);
+    const before = prev.map(s => val(s, m)).filter(x => x != null);
+    return v != null && v > 0 && before.length && v > Math.max(...before);
+  });
+  banner.hidden = !records.length;
+  if (!records.length) return;
+  banner.innerHTML = `<strong>🏆 Novo recorde!</strong><span class="muted">Sessão de ${fmtDate(last.start_date)}</span>` +
+    records.slice(0, 4).map(m => `<span class="chip">${m.label}: ${withUnit(nf(val(last, m), m.dec), m.unit)}</span>`).join("") +
+    (records.length > 4 ? `<span class="chip" title="${records.slice(4).map(m => m.label).join(", ")}">+${records.length - 4} recordes</span>` : "");
+}
+
+// Tiny inline SVG line, gradient stroke, last point marked.
+function sparkline(values, [from, to], id) {
+  const vs = values.filter(v => v != null);
+  if (vs.length < 2 || Math.max(...vs) <= 0) return "";  // nothing to draw (e.g. no goals recorded)
+  const w = 84, h = 28, pad = 3;
+  const lo = Math.min(...vs), hi = Math.max(...vs), span = hi - lo || 1;
+  const pts = vs.map((v, i) => [pad + (i * (w - 2 * pad)) / (vs.length - 1), h - pad - ((v - lo) / span) * (h - 2 * pad)]);
+  const [lx, ly] = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>
+    <polyline fill="none" stroke="url(#${id})" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      points="${pts.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ")}"/>
+    <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.5" fill="#fff"/></svg>`;
+}
+
+// (9) Average of the last 5 sessions vs the 5 before them.
+function trend(series) {
+  const vs = series.filter(v => v != null);
+  if (vs.length < 2) return "";
+  const recent = vs.slice(-5);
+  const before = vs.slice(-10, -5).length ? vs.slice(-10, -5) : vs.slice(0, -recent.length);
+  if (!before.length) return "";
+  const a = mean(recent), b = mean(before);
+  if (!b) return "";
+  const d = (a / b - 1) * 100;
+  const cls = Math.abs(d) < 3 ? "flat" : d > 0 ? "up" : "down";
+  const arrow = cls === "flat" ? "→" : d > 0 ? "▲" : "▼";
+  return `<div class="trend ${cls}">${arrow} ${d > 0 ? "+" : ""}${nf(d, 0)}% por sessão (últimas 5)</div>`;
+}
+
 function renderTiles(rows) {
   const sum = key => rows.reduce((a, s) => a + (Number(s[key]) || 0), 0);
+  const series = (key, f = v => v) => rows.slice(-12).map(s => (s[key] == null ? null : f(Number(s[key]))));
+  const per = key => rows.map(s => (s[key] == null ? null : Number(s[key])));
+  const recent30 = rows.filter(s => Date.now() - new Date(s.start_date).getTime() < 30 * 864e5).length;
   const tiles = [
-    { label: "Sessões", value: nf(rows.length, 0), icon: "calendar", g: "g1" },
-    { label: "Distância total", value: withUnit(nf(sum("distance") / 1000, 1), "km"), icon: "route", g: "g2" },
-    { label: "Tempo de jogo", value: withUnit(nf(sum("playing_time") / 3600, 1), "h"), icon: "clock", g: "g3" },
-    { label: "Gols", value: nf(sum("goals_scored"), 0), sub: `${nf(sum("assists_delivered"), 0)} assistências`, icon: "ball", g: "g1" },
+    { label: "Sessões", value: nf(rows.length, 0), sub: `${recent30} nos últimos 30 dias`, icon: "calendar", g: "g1" },
+    { label: "Distância total", value: withUnit(nf(sum("distance") / 1000, 1), "km"), icon: "route", g: "g2",
+      trend: trend(per("distance")), spark: series("distance", v => v / 1000) },
+    { label: "Tempo de jogo", value: withUnit(nf(sum("playing_time") / 3600, 1), "h"), icon: "clock", g: "g3",
+      trend: trend(per("playing_time")), spark: series("playing_time") },
+    { label: "Gols", value: nf(sum("goals_scored"), 0), sub: `${nf(sum("assists_delivered"), 0)} assistências`, icon: "ball", g: "g1",
+      spark: series("goals_scored") },
   ];
-  $("tiles").innerHTML = tiles.map(t => `
+  $("tiles").innerHTML = tiles.map((t, i) => `
     <div class="tile">
       <div class="badge ${t.g}" aria-hidden="true">${ICONS[t.icon]}</div>
       <div><div class="label">${t.label}</div><div class="value">${t.value}</div>
-      ${t.sub ? `<div class="sub">${t.sub}</div>` : ""}</div>
+      ${t.sub ? `<div class="sub">${t.sub}</div>` : ""}${t.trend || ""}</div>
+      ${t.spark ? sparkline(t.spark, G[t.g], `spark-${i}`) : ""}
     </div>`).join("");
 }
 
 function renderRadar(rows) {
-  const ms = RADAR_KEYS.map(metric);
+  const withData = RADAR_KEYS.map(metric).filter(m => rows.some(s => (val(s, m) || 0) > 0));
+  const ms = withData.length >= 3 ? withData : RADAR_KEYS.map(metric);
   const last5 = rows.slice(-5);
   const last = rows.slice(-1);
   const stats = ms.map(m => {
@@ -294,7 +353,27 @@ function renderEvolution(rows) {
         pointRadius: 0, pointHoverRadius: 4, pointBackgroundColor: G.g2[1],
         tension: 0.35, fill: false,
       },
+      {
+        label: "Média geral", data: values.map(() => mean(values)),
+        borderColor: "rgba(255, 255, 255, 0.7)", borderWidth: 1.5, borderDash: [6, 5],
+        pointRadius: 0, pointHoverRadius: 0, fill: false,
+      },
     ],
+  };
+  const recordIdx = values.length && Math.max(...values) > 0 ? values.indexOf(Math.max(...values)) : -1;
+  const trophy = {
+    id: "trophy",
+    afterDatasetsDraw(chart) {
+      if (recordIdx < 0) return;
+      const pt = chart.getDatasetMeta(0).data[recordIdx];
+      if (!pt) return;
+      const { ctx } = chart;
+      ctx.save();
+      ctx.font = "16px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("🏆", pt.x, pt.y - 12);
+      ctx.restore();
+    },
   };
   const options = {
     responsive: true, maintainAspectRatio: false, animation: false,
@@ -310,12 +389,13 @@ function renderEvolution(rows) {
           },
           label: c => `${c.dataset.label}: ${withUnit(nf(c.parsed.y, m.dec), m.unit)}`,
           labelColor: c => {
-            const color = c.datasetIndex === 0 ? G.g1[0] : G.g2[0];
+            const color = [G.g1[0], G.g2[0], "#ffffff"][c.datasetIndex];
             return { borderColor: color, backgroundColor: color };
           },
         },
       },
     },
+    layout: { padding: { top: 18 } },
     scales: {
       x: {
         ticks: { color: "#a594cf", maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 11 } },
@@ -330,7 +410,7 @@ function renderEvolution(rows) {
     },
   };
   if (charts.evo) charts.evo.destroy();
-  charts.evo = new Chart($("evo"), { type: "line", data, options });
+  charts.evo = new Chart($("evo"), { type: "line", data, options, plugins: [trophy] });
 }
 
 function renderTable(rows) {
@@ -340,24 +420,140 @@ function renderTable(rows) {
     if (!pts.length) return "";
     const best = pts.reduce((a, b) => (b.v > a.v ? b : a));
     const avg5 = mean(last5.map(s => val(s, m)).filter(v => v != null));
+    const hasRecord = best.v > 0;  // a "record" of 0 sprints is not a record
     return `<tr><td>${m.label}</td>
-      <td class="num">${withUnit(nf(mean(pts.map(p => p.v)), m.dec), m.unit)}</td>
-      <td class="num">${withUnit(nf(avg5, m.dec), m.unit)}</td>
-      <td class="num"><span class="record">${withUnit(nf(best.v, m.dec), m.unit)}</span></td>
-      <td>${fmtDate(best.s.start_date)}</td></tr>`;
+      <td class="num" data-label="Média">${withUnit(nf(mean(pts.map(p => p.v)), m.dec), m.unit)}</td>
+      <td class="num" data-label="Últimas 5">${withUnit(nf(avg5, m.dec), m.unit)}</td>
+      <td class="num" data-label="Recorde"><span class="${hasRecord ? "record" : ""}">${withUnit(nf(best.v, m.dec), m.unit)}</span></td>
+      <td data-label="Data do recorde">${hasRecord ? fmtDate(best.s.start_date) : "—"}</td></tr>`;
   }).join("");
 }
 
 function renderSessions(rows) {
+  const LABELS = { playing_time: "Tempo de jogo", distance: "Distância", pass_count: "Passes",
+    shot_count: "Chutes", shot_speed: "Chute máx.", sprint_speed: "Sprint máx." };
   const cell = (s, key) => {
     const m = metric(key);
-    return `<td class="num">${withUnit(nf(val(s, m), m.dec), m.unit)}</td>`;
+    return `<td class="num" data-label="${LABELS[key]}">${withUnit(nf(val(s, m), m.dec), m.unit)}</td>`;
   };
   $("sessions-body").innerHTML = rows.slice().reverse().slice(0, 30).map(s => `
     <tr><td>${fmtDate(s.start_date)}${s.deprecated_stats ? " *" : ""}</td>
-    <td>${typeLabel(s.match_type)}</td><td>${POSITIONS[s.position] || s.position || "—"}</td>
+    <td data-label="Tipo">${typeLabel(s.match_type)}</td><td data-label="Posição">${POSITIONS[s.position] || s.position || "—"}</td>
     ${cell(s, "playing_time")}${cell(s, "distance")}${cell(s, "pass_count")}${cell(s, "shot_count")}
     ${cell(s, "shot_speed")}${cell(s, "sprint_speed")}</tr>`).join("");
+}
+
+// (4) Distance per speed zone, stacked, last 15 sessions.
+const ZONES = [
+  { key: "walk_speed_distance", label: "Caminhada", color: "#7a6ab8" },
+  { key: "low_speed_distance", label: "Baixa", color: "#4e6cff" },
+  { key: "med_speed_distance", label: "Média", color: "#4fe3d6" },
+  { key: "high_speed_distance", label: "Alta", color: "#d6f36a" },
+  { key: "sprint_distance", label: "Sprint", color: "#ffb23f" },
+];
+
+const BAR_STYLE = { borderColor: "#1d0745", borderWidth: { top: 2 }, borderSkipped: false, borderRadius: 3, maxBarThickness: 24 };
+const AXIS_X = { stacked: true, ticks: { color: "#a594cf", maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 11 } },
+  grid: { display: false }, border: { color: "rgba(255,255,255,0.25)" } };
+const axisY = unit => ({ stacked: true, beginAtZero: true, ticks: { color: "#a594cf", font: { size: 11 }, precision: 0 },
+  grid: { color: "rgba(255, 255, 255, 0.1)" }, border: { display: false },
+  title: { display: !!unit, text: unit, color: "#a594cf" } });
+
+function renderZones(rows) {
+  const list = rows.filter(s => ZONES.some(z => s[z.key] != null)).slice(-15);
+  $("zones-legend").innerHTML = ZONES.map(z => `<li><span class="dot" style="background:${z.color}"></span>${z.label}</li>`).join("");
+  const km = s => (Number(s.distance) || 0) / 1000;
+  const data = {
+    labels: list.map(s => shortDate(s.start_date)),
+    datasets: ZONES.map(z => ({ label: z.label, data: list.map(s => (Number(s[z.key]) || 0) / 1000), backgroundColor: z.color, ...BAR_STYLE })),
+  };
+  const options = {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...TOOLTIP,
+        callbacks: {
+          title: items => `${fmtDate(list[items[0].dataIndex].start_date)} · ${nf(km(list[items[0].dataIndex]), 2)} km`,
+          label: c => {
+            const total = km(list[c.dataIndex]);
+            return `${c.dataset.label}: ${nf(c.parsed.y, 2)} km (${nf(total ? (c.parsed.y / total) * 100 : 0, 0)}%)`;
+          },
+          labelColor: c => ({ borderColor: ZONES[c.datasetIndex].color, backgroundColor: ZONES[c.datasetIndex].color }),
+        },
+      },
+    },
+    scales: { x: AXIS_X, y: { ...axisY("km"), ticks: { color: "#a594cf", font: { size: 11 } } } },
+  };
+  if (charts.zones) charts.zones.destroy();
+  charts.zones = new Chart($("zones"), { type: "bar", data, options });
+}
+
+// (5) One session split into 5-minute blocks.
+const BLOCK_METRICS = {
+  distance: { field: "distance_5min", unit: "m", parts: [
+    { key: "low", label: "Baixa intensidade", color: "#4e6cff" },
+    { key: "normal", label: "Média intensidade", color: "#4fe3d6" },
+    { key: "high", label: "Alta intensidade", color: "#ffb23f" },
+  ] },
+  balls: { field: "balls_played_5min", unit: "", parts: [{ key: "balls_played", label: "Bolas jogadas", color: "#e637d8" }] },
+  sprints: { field: "sprints_count_5min", unit: "", parts: [{ key: "sprints_count", label: "Sprints", color: "#ffb23f" }] },
+};
+
+function renderBlocks(rows) {
+  const select = $("b-session");
+  const keep = select.value;
+  const sessions = rows.slice().reverse();
+  select.innerHTML = sessions.map(s => `<option value="${s.id}">${fmtDate(s.start_date)} · ${typeLabel(s.match_type)}</option>`).join("");
+  if (sessions.some(s => String(s.id) === keep)) select.value = keep;
+  const s = sessions.find(x => String(x.id) === select.value);
+  const cfg = BLOCK_METRICS[$("b-metric").value];
+  const blocks = s && Array.isArray(s[cfg.field]) ? s[cfg.field] : [];
+  const unit = cfg.unit ? " " + cfg.unit : "";
+  $("blocks-legend").innerHTML = cfg.parts.map(p => `<li><span class="dot" style="background:${p.color}"></span>${p.label}</li>`).join("");
+
+  const start = s ? new Date(s.start_date).getTime() : 0;
+  const labels = blocks.map(b => {
+    const m = Math.round((new Date(b.index).getTime() - start) / 60000);
+    return `${m}–${m + 5}'`;
+  });
+  const totals = blocks.map(b => cfg.parts.reduce((a, p) => a + (Number(b[p.key]) || 0), 0));
+  const active = totals.filter(t => t > 0);
+  if (!blocks.length) {
+    $("blocks-hint").textContent = "Sem dados por bloco de 5 minutos para esta sessão.";
+  } else if (active.length >= 2) {
+    const half = Math.ceil(active.length / 2);
+    const first = mean(active.slice(0, half)), second = mean(active.slice(half));
+    const change = first ? (second / first - 1) * 100 : 0;
+    $("blocks-hint").textContent = `Média por bloco: 1ª metade ${nf(first, 0)}${unit}, 2ª metade ${nf(second, 0)}${unit} ` +
+      `(${change >= 0 ? "+" : ""}${nf(change, 0)}%). Blocos sem atividade ficam fora da média.`;
+  } else {
+    $("blocks-hint").textContent = "";
+  }
+
+  const data = {
+    labels,
+    datasets: cfg.parts.map(p => ({ label: p.label, data: blocks.map(b => Number(b[p.key]) || 0), backgroundColor: p.color, ...BAR_STYLE })),
+  };
+  const options = {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...TOOLTIP,
+        callbacks: {
+          title: items => `${labels[items[0].dataIndex]} · total ${nf(totals[items[0].dataIndex], 0)}${unit}`,
+          label: c => `${c.dataset.label}: ${nf(c.parsed.y, 0)}${unit}`,
+          labelColor: c => ({ borderColor: cfg.parts[c.datasetIndex].color, backgroundColor: cfg.parts[c.datasetIndex].color }),
+        },
+      },
+    },
+    scales: { x: { ...AXIS_X, ticks: { ...AXIS_X.ticks, maxTicksLimit: 12 } }, y: axisY(cfg.unit) },
+  };
+  if (charts.blocks) charts.blocks.destroy();
+  charts.blocks = new Chart($("blocks"), { type: "bar", data, options });
 }
 
 // ---------- Comparison with FIFA Futsal World Cup 2024 players ----------
@@ -472,6 +668,7 @@ function renderCompare(rows) {
       ? `${$("c-team").value} não teve ${POS_PLURAL[$("c-pos").value]} na Copa. Desmarque "Só jogadores da minha posição" para comparar com todos os jogadores de linha.`
       : "Sem dados de referência para essa combinação.";
     $("c-bars").innerHTML = "";
+    $("c-summary").innerHTML = "";
     if (charts.cmp) { charts.cmp.destroy(); charts.cmp = null; }
     return;
   }
@@ -487,11 +684,35 @@ function renderCompare(rows) {
   }));
   renderCompareRadar(values, ref.label);
 
-  $("c-bars").innerHTML = values.map(({ m, me, them }) => {
+  // (7) Percentile within the reference group: share of its players (>= 20 min,
+  // per 40 min) below me. Not meaningful against a single player.
+  const MIN_MINUTES = 20;
+  const pool = mode === "player" ? [] : ref.list.filter(p => p.minutes >= MIN_MINUTES);
+  const groupName = mode === "team" ? ref.label : POS_PLURAL[$("c-pos").value];
+  for (const v of values) {
+    v.pctl = null;
+    if (v.me == null || pool.length < 5) continue;
+    const below = pool.filter(p => (refValue(p, v.m) / p.minutes) * 40 < v.me).length;
+    v.pctl = Math.round((below / pool.length) * 100);
+  }
+
+  // (8) Strongest and weakest metric relative to the reference. Goals are left out
+  // while I have none recorded (they are typed in the Footbar app by hand).
+  const myGoals = rows.reduce((a, s2) => a + (Number(s2.goals_scored) || 0), 0);
+  const ranked = values
+    .filter(v => v.me != null && v.them > 0 && (v.m.ref !== "goals" || myGoals > 0))
+    .map(v => ({ ...v, ratio: v.me / v.them }))
+    .sort((x, y) => y.ratio - x.ratio);
+  $("c-summary").innerHTML = ranked.length >= 2
+    ? `<span>⭐ Destaque: ${ranked[0].m.label} (${nf(ranked[0].ratio * 100, 0)}% da referência)</span>` +
+      `<span>🎯 A melhorar: ${ranked[ranked.length - 1].m.label} (${nf(ranked[ranked.length - 1].ratio * 100, 0)}%)</span>`
+    : "";
+
+  $("c-bars").innerHTML = values.map(({ m, me, them, pctl }) => {
     const max = Math.max(me || 0, them) || 1;
     const delta = me == null || !them ? "" : `${me >= them ? "+" : ""}${nf((me / them - 1) * 100, 0)}% vs referência`;
     return `<div class="cmp-row">
-      <div class="cmp-label">${m.label}<span class="delta">${delta}</span></div>
+      <div class="cmp-label">${m.label}<span class="delta">${delta}</span>${pctl == null ? "" : `<span class="pctl">Supera ${pctl}% dos ${groupName}</span>`}</div>
       <div class="cmp-bars">
         <div class="cmp-bar"><div class="cmp-track"><div class="cmp-fill me" style="width:${(me || 0) / max * 100}%"></div></div>
           <div class="cmp-val">${nf(me, m.dec)}<small>você</small></div></div>
