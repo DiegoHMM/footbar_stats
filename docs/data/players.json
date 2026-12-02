@@ -2,6 +2,12 @@
   {
     "slug": "diego",
     "name": "Diego",
+    "photo": "img/players/diego.jpg?v=cd5ac34e",
+    "flag": null,
+    "nickname": "dieguim",
+    "fav_foot": "l",
+    "fav_position": "rw",
+    "strength": "sta",
     "sessions": 2,
     "updated_at": "2026-12-02T12:40:16+00:00"
   }
