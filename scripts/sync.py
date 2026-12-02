@@ -23,7 +23,9 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from footbar import ApiError, get, mask, token_request  # noqa: E402
+from footbar import ApiError, get, load_dotenv, mask, token_request  # noqa: E402
+
+load_dotenv()  # local runs: client id/secret from .env
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAYERS_FILE = ROOT / "players.json"

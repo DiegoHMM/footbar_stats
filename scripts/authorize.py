@@ -9,8 +9,8 @@ A friend on another device (you send them a link, they send back the code):
 The script registers the player in players.json, exchanges the code for tokens
 and prints the refresh token plus the name of the repository secret to create.
 
-Env (optional, otherwise prompted): FOOTBAR_CLIENT_ID, FOOTBAR_CLIENT_SECRET,
-FOOTBAR_REDIRECT_URI.
+FOOTBAR_CLIENT_ID and FOOTBAR_CLIENT_SECRET are read from the environment or
+from a .env file at the repo root (see .env.example); missing ones are prompted.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ import urllib.parse
 import webbrowser
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from footbar import AUTHORIZE_URL, ApiError, token_request  # noqa: E402
+from footbar import AUTHORIZE_URL, ApiError, load_dotenv, token_request  # noqa: E402
 
 DEFAULT_REDIRECT = "https://diegohmm.github.io/footbar_stats/callback.html"
 LOCAL_PORT = 8765
@@ -98,6 +98,7 @@ def main() -> None:
     ap.add_argument("--name", help="nome exibido no site (padrão: o identificador)")
     ap.add_argument("--remote", action="store_true", help="o jogador autoriza em outro aparelho")
     args = ap.parse_args()
+    load_dotenv()
 
     slug = args.player.strip().lower()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,30}", slug):

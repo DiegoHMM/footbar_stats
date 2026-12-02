@@ -62,11 +62,17 @@ Em **Settings → Secrets and variables → Actions → New repository secret**:
 
 ### 5. Autorizar sua conta Footbar
 
+Para não digitar o client ID e o secret toda vez, copie o `.env.example` para `.env` e preencha. O `.env` está no `.gitignore` e só é usado nas execuções locais; sem ele, o script pergunta os valores.
+
+```powershell
+Copy-Item .env.example .env
+```
+
 ```powershell
 python scripts/authorize.py --player diego --name "Diego"
 ```
 
-O script pede o client ID e o secret e abre a tela de consentimento. Depois que você clica em **Authorize**, a `callback.html` devolve o código para o script, que mostra o refresh token. Cole esse valor no secret `FOOTBAR_REFRESH_TOKEN`.
+O script lê o client ID e o secret do `.env` (ou pergunta) e abre a tela de consentimento. Depois que você clica em **Authorize**, a `callback.html` devolve o código para o script, que mostra o refresh token. Cole esse valor no secret `FOOTBAR_REFRESH_TOKEN`.
 
 > O código de autorização vale só 60 segundos. Se expirar, rode o script de novo.
 
