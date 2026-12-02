@@ -29,14 +29,16 @@ jobs:
 
       - name: Sync sessions
         env:
-          FOOTBAR_CLIENT_ID: ${{ secrets.FOOTBAR_CLIENT_ID }}
-          FOOTBAR_CLIENT_SECRET: ${{ secrets.FOOTBAR_CLIENT_SECRET }}
-          FOOTBAR_REFRESH_TOKEN: ${{ secrets.FOOTBAR_REFRESH_TOKEN }}
+          # All secrets as JSON, so each player's refresh token (named in
+          # players.json) is found without editing this file.
+          SECRETS_JSON: ${{ toJSON(secrets) }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: python scripts/sync.py
 
+      # Runs even if one player failed, so the others' data is still saved.
       - name: Commit data
         id: commit
+        if: success() || failure()
         run: |
           if [ -z "$(git status --porcelain data/)" ]; then
             echo "Nenhuma sessão nova."
@@ -52,5 +54,5 @@ jobs:
 
   deploy:
     needs: sync
-    if: needs.sync.outputs.changed == 'true'
+    if: always() && needs.sync.outputs.changed == 'true'
     uses: ./.github/workflows/pages.yml

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import pathlib
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -47,6 +48,26 @@ def get(path_or_url: str, access_token: str, params: dict | None = None) -> dict
     req = urllib.request.Request(url)
     req.add_header("Authorization", f"Bearer {access_token}")
     return _request(req)
+
+
+def load_dotenv(path: pathlib.Path | None = None) -> None:
+    """Load KEY=VALUE lines from the repo's .env into os.environ (local runs only).
+
+    Variables already set in the environment win. Supports comments (#), blank
+    lines, an optional `export ` prefix and single/double quotes around values.
+    """
+    path = path or pathlib.Path(__file__).resolve().parent.parent / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.removeprefix("export ").partition("=")
+        key, value = key.strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        os.environ.setdefault(key, value)
 
 
 def mask(value: str) -> None:

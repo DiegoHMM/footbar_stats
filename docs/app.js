@@ -92,22 +92,58 @@ const TOOLTIP = {
 let ALL = [];
 const charts = {};
 
+const fetchJson = async url => {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+};
+
 async function load() {
-  const demo = new URLSearchParams(location.search).has("demo");
-  const res = await fetch(demo ? "data/demo.json" : "data/sessions.json", { cache: "no-cache" });
-  const data = await res.json();
+  const params = new URLSearchParams(location.search);
+  const demo = params.has("demo");
   $("demo-banner").hidden = !demo;
+
+  const players = demo ? [{ slug: "demo", name: "Demo" }] : await fetchJson("data/players.json");
+  for (const p of players) $("f-player").add(new Option(p.name, p.slug));
+  $("player-field").hidden = players.length < 2;
+  let saved = null;
+  try { saved = localStorage.getItem("player"); } catch { /* storage blocked */ }
+  const wanted = params.get("p") || saved;
+  if (players.some(p => p.slug === wanted)) $("f-player").value = wanted;
+
+  for (const m of METRICS) $("f-metric").add(new Option(m.label + (m.unit ? ` (${m.unit})` : ""), m.key));
+  for (const id of ["f-type", "f-period", "f-deprecated", "f-metric"]) $(id).addEventListener("change", render);
+  $("f-player").addEventListener("change", () => {
+    const slug = $("f-player").value;
+    try { localStorage.setItem("player", slug); } catch { /* storage blocked */ }
+    const url = new URL(location.href);
+    url.searchParams.set("p", slug);
+    history.replaceState(null, "", url);
+    loadPlayer(players);
+  });
+  if (document.fonts) await document.fonts.ready; // canvas text needs the web font loaded
+  await loadPlayer(players);
+}
+
+async function loadPlayer(players) {
+  const slug = $("f-player").value;
+  const player = players.find(p => p.slug === slug);
+  const data = await fetchJson(slug === "demo" ? "data/demo.json" : `data/${slug}.json`);
   ALL = (data.sessions || []).filter(s => s.start_date).sort((a, b) => a.start_date.localeCompare(b.start_date));
+
+  $("title").textContent = players.length > 1 ? `Estatísticas de ${player.name}` : "Minhas estatísticas";
+  document.title = players.length > 1 ? `${player.name} · Footbar Stats` : "Footbar Stats";
   $("updated").textContent = data.updated_at
     ? `Atualizado em ${new Date(data.updated_at).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}`
     : "";
 
+  // Match types differ per player: rebuild the filter, keeping the choice when possible.
+  const select = $("f-type");
+  const previous = select.value;
+  select.length = 1;
   const types = [...new Set(ALL.map(s => s.match_type).filter(Boolean))];
-  for (const t of types) $("f-type").add(new Option(typeLabel(t), t));
-  for (const m of METRICS) $("f-metric").add(new Option(m.label + (m.unit ? ` (${m.unit})` : ""), m.key));
-
-  for (const id of ["f-type", "f-period", "f-deprecated", "f-metric"]) $(id).addEventListener("change", render);
-  if (document.fonts) await document.fonts.ready; // canvas text needs the web font loaded
+  for (const t of types) select.add(new Option(typeLabel(t), t));
+  select.value = types.includes(previous) ? previous : "all";
   render();
 }
 

@@ -15,7 +15,7 @@
 <main class="wrap">
   <header class="top">
     <div>
-      <h1>Minhas estatísticas</h1>
+      <h1 id="title">Minhas estatísticas</h1>
       <p class="muted" id="updated"></p>
     </div>
     <div class="brand">Footbar Meteor</div>
@@ -24,6 +24,9 @@
   <p id="demo-banner" class="banner" hidden>Dados de demonstração: valores fictícios.</p>
 
   <section class="filters" aria-label="Filtros">
+    <label id="player-field" hidden>Jogador
+      <select id="f-player"></select>
+    </label>
     <label>Tipo de partida
       <select id="f-type"><option value="all">Todos</option></select>
     </label>

@@ -12,7 +12,7 @@
   <h1>Autorização Footbar</h1>
   <p id="msg" class="muted">Processando…</p>
   <div id="manual" hidden>
-    <p>Cole este código no terminal do <code>authorize.py</code> (ele vale só 60 segundos):</p>
+    <p id="instr">Cole este código no terminal do <code>authorize.py</code> (ele vale só 60 segundos):</p>
     <p><code id="code" class="code-box"></code> <button id="copy" type="button">Copiar</button></p>
   </div>
 </main>
@@ -36,7 +36,9 @@
       msg.textContent = "Enviando para o script local…";
       location.href = "http://127.0.0.1:8765/callback?" + new URLSearchParams({ code, state });
     } else {
-      msg.textContent = "Código recebido.";
+      msg.textContent = "Autorização concedida!";
+      document.getElementById("instr").textContent =
+        "Envie AGORA este código para quem te mandou o link (ele vale só 60 segundos):";
     }
   }
 </script>
