@@ -117,7 +117,8 @@ def refresh_access_token(player: dict) -> tuple[str, int | None]:
     except subprocess.CalledProcessError as e:
         sys.exit("ERRO ao salvar o novo refresh token (o antigo já foi invalidado). Confira o GH_PAT e "
                  f"rode scripts/authorize.py --player {player['slug']}. stderr: {e.stderr.decode()[:200]}")
-    return tokens["access_token"], (tokens.get("user") or {}).get("id")
+    user_id = (tokens.get("user") or {}).get("id") or tokens.get("user_id")
+    return tokens["access_token"], user_id
 
 
 def list_sessions(token: str) -> list[dict]:
@@ -191,13 +192,18 @@ def update_profile(player: dict, token: str, user_id: int | None) -> None:
         # after a failed attempt retry sooner, but not on every daily run (each try costs a request)
         if age.days < (3 if state.get("failed") else PHOTO_REFRESH_DAYS):
             return
-    if not user_id:
-        return
+    user_id = user_id or player.get("user_id")
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     state_file.parent.mkdir(parents=True, exist_ok=True)
     # mark the attempt first (keeping the last good fields): a failure waits 3 days to retry
     state_file.write_text(json.dumps({**state, "checked_at": now, "failed": True}, indent=2) + "\n", encoding="utf-8")
-    profile = get("/v1/profile/detail/", token, {"user_id": user_id})
+    if not user_id:
+        print("  perfil: o ID do usuário não veio na renovação do token; tentando sem ele.")
+    profile = get("/v1/profile/detail/", token, {"user_id": user_id} if user_id else None)
+    if isinstance(profile.get("results"), list):  # paginated shape, like the session endpoints
+        profile = profile["results"][0] if profile["results"] else {}
+    # field names only (no values), to diagnose what the API sends
+    print(f"  perfil: campos recebidos: {', '.join(sorted(profile)) or 'nenhum'}")
     fields = {k: profile.get(k) or None for k in PROFILE_FIELDS}
     errors = []
     for url, folder, label in ((profile.get("profile_pic"), PHOTO_DIR, "foto"),
