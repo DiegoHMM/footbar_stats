@@ -29,9 +29,14 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      # One artifact name per attempt: a re-run keeps the artifact of the failed
+      # attempt, and deploy-pages refuses to pick between two "github-pages".
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+          name: github-pages-${{ github.run_attempt }}
 
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
