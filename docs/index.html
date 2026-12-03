@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Footbar Stats</title>
 <meta name="description" content="Histórico, médias e recordes das minhas sessões de futebol medidas com o Footbar Meteor.">
-<meta name="theme-color" content="#1d0745">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +28,13 @@
     <label>Tipo de partida
       <select id="f-type"><option value="all">Todos</option></select>
     </label>
-    <label>Período
+    <div class="seg" id="period-seg" role="group" aria-label="Período">
+      <button type="button" data-v="30">30 d</button>
+      <button type="button" data-v="90">90 d</button>
+      <button type="button" data-v="365">12 m</button>
+      <button type="button" data-v="all" aria-pressed="true">Tudo</button>
+    </div>
+    <label hidden>Período
       <select id="f-period">
         <option value="all">Tudo</option>
         <option value="365">Últimos 12 meses</option>
@@ -55,48 +59,53 @@
       </section>
 
       <section class="card" id="last-card">
-        <h2>Última sessão</h2>
+        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Última sessão</h2>
+      <p class="insight" id="ins-last" hidden></p>
         <div id="last-session"></div>
       </section>
     </div>
     <section class="tiles" id="tiles" aria-label="Totais"></section>
 
     <div class="grid-2">
-      <section class="card">
-        <h2>Perfil do jogador</h2>
+      <section class="card cat-distance">
+        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Perfil do jogador</h2>
+      <p class="insight" id="ins-radar" hidden></p>
         <ul class="legend" id="radar-legend">
-          <li><span class="dot g1"></span>Média</li>
-          <li><span class="dot g3"></span>Últimas 5</li>
-          <li><span class="dot g2"></span>Última sessão</li>
+          <li><span class="dot g1"></span>Última sessão</li>
+          <li><span class="dot g2"></span>Últimas 5</li>
+          <li><span class="dot avg"></span>Média</li>
         </ul>
         <div class="radar-box"><canvas id="radar" aria-label="Radar com média, últimas 5 sessões e última sessão em porcentagem do recorde de cada métrica"></canvas></div>
         <p class="hint">Cada eixo vai de 0 ao seu recorde na métrica (borda = 100%).</p>
       </section>
 
-      <section class="card">
-        <h2>Evolução</h2>
+      <section class="card cat-distance">
+        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18c4-1 5-6 8-8s6-2 8-6"/></svg></span>Evolução</h2>
+      <p class="insight" id="ins-evo" hidden></p>
         <div class="chart-head">
           <label>Métrica <select id="f-metric"></select></label>
         </div>
         <ul class="legend">
           <li><span class="dot g1"></span>Por sessão</li>
-          <li><span class="dot g2"></span>Média móvel (5 sessões)</li>
+          <li><span class="dot avg"></span>Média móvel (5 sessões)</li>
           <li><span class="dash"></span>Média geral</li>
-          <li>🏆 Recorde</li>
+          <li><span class="dot" style="background:none;box-shadow:inset 0 0 0 2px var(--cat-goal)"></span>Recorde</li>
         </ul>
         <div class="chart-box"><canvas id="evo" aria-label="Gráfico de evolução da métrica por sessão"></canvas></div>
       </section>
     </div>
 
     <div class="grid-2">
-      <section class="card">
-        <h2>Zonas de velocidade</h2>
+      <section class="card cat-distance">
+        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18c4-1 5-6 8-8s6-2 8-6"/></svg></span>Zonas de velocidade</h2>
+      <p class="insight" id="ins-zones" hidden></p>
         <ul class="legend" id="zones-legend"></ul>
         <div class="chart-box"><canvas id="zones" aria-label="Distância por zona de velocidade em cada sessão"></canvas></div>
       </section>
 
-      <section class="card">
-        <h2>Partida em blocos de 5 minutos</h2>
+      <section class="card cat-speed">
+        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg></span>Partida em blocos de 5 minutos</h2>
+      <p class="insight" id="ins-blocks" hidden></p>
         <div class="chart-head">
           <label>Sessão <select id="b-session"></select></label>
           <label>Métrica
@@ -113,8 +122,36 @@
       </section>
     </div>
 
-    <section class="card">
-      <h2>Médias e recordes</h2>
+    <section class="card cat-load" id="load-card">
+      <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>Carga e recuperação</h2>
+      <div class="load-grid">
+        <div>
+          <div class="load-status" id="load-status"></div>
+          <div class="load-stats" id="load-stats"></div>
+          <ul class="load-signals" id="load-signals"></ul>
+        </div>
+        <div>
+          <ul class="legend">
+            <li><span class="dot g3"></span>Carga da semana</li>
+            <li><span class="dash"></span>Média das 4 semanas anteriores</li>
+          </ul>
+          <div class="chart-box"><canvas id="load-weeks" aria-label="Carga Footbar somada por semana, últimas 8 semanas"></canvas></div>
+        </div>
+      </div>
+      <div id="rpe-wrap" hidden>
+        <h2 class="sub-h">Esforço percebido</h2>
+        <ul class="legend">
+          <li><span class="dot g3"></span>RPE por 100 de carga</li>
+          <li><span class="dash"></span>Sua média</li>
+        </ul>
+        <div class="chart-box short"><canvas id="load-rpe" aria-label="RPE dividido pela carga de cada sessão"></canvas></div>
+      </div>
+      <p class="hint">Orientação a partir da carga registrada pelo sensor. Não substitui como você se sente: dor ou cansaço fora do normal pedem descanso.</p>
+    </section>
+
+    <section class="card cat-goal">
+      <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V6h16v14M4 10h16M9 6v4m6-4v4"/></svg></span>Médias e recordes</h2>
+      <p class="insight" id="ins-records" hidden></p>
       <div class="table-scroll">
         <table class="data cards">
           <thead><tr><th>Métrica</th><th class="num">Média</th><th class="num">Últimas 5</th><th class="num">Recorde</th><th>Data do recorde</th></tr></thead>
@@ -123,8 +160,9 @@
       </div>
     </section>
 
-    <section class="card" id="pro-card">
-      <h2>Comparar com profissionais</h2>
+    <section class="card cat-ball" id="pro-card">
+      <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 8 4 3-1.5 4.5h-5L8 11z"/></svg></span>Comparar com profissionais</h2>
+      <p class="insight" id="ins-compare" hidden></p>
       <div class="filters compare-filters">
         <label>Minha posição
           <select id="c-pos">
@@ -156,7 +194,7 @@
         <div class="cmp-radar">
           <ul class="legend">
             <li><span class="dot g1"></span>Você</li>
-            <li><span class="dot g2"></span>Referência</li>
+            <li><span class="dot avg"></span>Referência</li>
           </ul>
           <div class="cmp-radar-box"><canvas id="c-radar" aria-label="Radar: você em porcentagem da referência em cada métrica"></canvas></div>
           <p class="hint">Cada eixo mostra você em % da referência (anel destacado = 100%).</p>
@@ -168,7 +206,8 @@
     </section>
 
     <section class="card">
-      <h2>Sessões</h2>
+      <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Sessões</h2>
+      <p class="insight" id="ins-sessions" hidden></p>
       <div class="table-scroll">
         <table class="data cards">
           <thead><tr><th>Data</th><th>Tipo</th><th>Posição</th><th class="num">Tempo de jogo</th><th class="num">Distância</th><th class="num">Passes</th><th class="num">Chutes</th><th class="num">Chute máx.</th><th class="num">Sprint máx.</th></tr></thead>
@@ -184,5 +223,16 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="app.js"></script>
+<script>
+  // Segmented period control drives the (hidden) select the dashboard listens to.
+  (function () {
+    var seg = document.getElementById("period-seg"), sel = document.getElementById("f-period");
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      sel.value = b.dataset.v; sel.dispatchEvent(new Event("change"));
+    });
+  })();
+</script>
 </body>
 </html>
