@@ -2,19 +2,20 @@
 // averages, records and evolution in the browser. API values are SI units.
 const MS_TO_KMH = 3.6;
 
+// Grouped by kind (distance, speed, ball, load, goals) so related metrics sit together in the table and selector.
 const METRICS = [
   { key: "distance", label: "Distância", short: "Distância", unit: "km", conv: v => v / 1000, dec: 2 },
   { key: "playing_time", label: "Tempo de jogo", unit: "min", conv: v => v / 60, dec: 0 },
   { key: "sprint_speed", label: "Velocidade máx. de sprint", short: "Sprint máx.", unit: "km/h", conv: v => v * MS_TO_KMH, dec: 1 },
   { key: "sprint_count", label: "Sprints", short: "Sprints", unit: "", dec: 0 },
   { key: "sprint_distance", label: "Distância em sprint", unit: "m", dec: 0 },
+  { key: "acceleration_count", label: "Acelerações", short: "Acelerações", unit: "", dec: 0 },
   { key: "shot_speed", label: "Chute mais forte", short: "Chute máx.", unit: "km/h", conv: v => v * MS_TO_KMH, dec: 1 },
   { key: "avg_shot_speed", label: "Velocidade média do chute", unit: "km/h", conv: v => v * MS_TO_KMH, dec: 1 },
   { key: "pass_count", label: "Passes", short: "Passes", unit: "", dec: 0 },
   { key: "shot_count", label: "Chutes", short: "Chutes", unit: "", dec: 0 },
   { key: "balls_played", label: "Bolas jogadas", unit: "", dec: 0 },
   { key: "time_with_ball", label: "Tempo com a bola", short: "Posse", unit: "s", dec: 0 },
-  { key: "acceleration_count", label: "Acelerações", short: "Acelerações", unit: "", dec: 0 },
   { key: "footbar_load", label: "Carga Footbar", unit: "", dec: 0 },
   { key: "goals_scored", label: "Gols", unit: "", dec: 0 },
   { key: "assists_delivered", label: "Assistências", unit: "", dec: 0 },
@@ -372,8 +373,9 @@ function insightCompare(values) {
 
 // ---------- Last session summary ----------
 
-const LAST_METRICS = ["distance", "playing_time", "pass_count", "shot_count", "balls_played",
-  "sprint_speed", "shot_speed", "acceleration_count", "footbar_load"];
+// Grouped by kind, like METRICS.
+const LAST_METRICS = ["distance", "playing_time", "sprint_speed", "acceleration_count",
+  "pass_count", "shot_count", "balls_played", "shot_speed", "footbar_load"];
 
 function renderLastSession(rows) {
   const box = $("last-session");
@@ -404,7 +406,7 @@ function renderLastSession(rows) {
       const cls = Math.abs(d) < 3 ? "flat" : d > 0 ? "up" : "down";
       delta = `<div class="d ${cls}">${cls === "flat" ? "→" : d > 0 ? "▲" : "▼"} ${d > 0 ? "+" : ""}${nf(d, 0)}% vs média</div>`;
     }
-    return `<div class="ls-stat${isRecord ? " rec" : ""}" style="--cat:${CAT[METRIC_CAT[m.key]] || "inherit"}">
+    return `<div class="ls-stat${isRecord ? " rec" : ""}">
       <div class="lbl">${m.short || m.label}</div>
       <div class="v">${withUnit(nf(v, m.dec), m.unit)}</div>${delta}</div>`;
   }).join("");
@@ -642,10 +644,10 @@ function renderTiles(rows) {
   const per = key => rows.map(s => (s[key] == null ? null : Number(s[key])));
   const recent30 = rows.filter(s => Date.now() - new Date(s.start_date).getTime() < 30 * 864e5).length;
   const tiles = [
-    { label: "Sessões", value: nf(rows.length, 0), sub: `${recent30} nos últimos 30 dias`, icon: "calendar", cat: "load" },
+    { label: "Sessões", value: nf(rows.length, 0), sub: `${recent30} nos últimos 30 dias`, icon: "calendar", cat: "none" },
     { label: "Distância total", value: withUnit(nf(sum("distance") / 1000, 1), "km"), icon: "route", cat: "distance",
       trend: trend(per("distance")), spark: series("distance", v => v / 1000) },
-    { label: "Tempo de jogo", value: withUnit(nf(sum("playing_time") / 3600, 1), "h"), icon: "clock", cat: "speed",
+    { label: "Tempo de jogo", value: withUnit(nf(sum("playing_time") / 3600, 1), "h"), icon: "clock", cat: "distance",
       trend: trend(per("playing_time")), spark: series("playing_time") },
     { label: "Gols", value: nf(sum("goals_scored"), 0), sub: `${nf(sum("assists_delivered"), 0)} assistências`, icon: "ball", cat: "goal",
       spark: series("goals_scored") },
