@@ -740,6 +740,20 @@ function rolling(values, n) {
   });
 }
 
+// Y range fitted to the values with ~10% headroom, snapped to a round step
+// (1, 2 or 5 x 10^n) so ticks read 50, 55, 60... Never below zero.
+function fitRange(values) {
+  if (!values.length) return { min: 0 };
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const span = hi - lo || Math.abs(hi) * 0.2 || 1;
+  const raw = (span * 1.2) / 5;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map(k => k * mag).find(x => x >= raw);
+  const min = Math.max(0, Math.floor((lo - span * 0.1) / step) * step);
+  const max = Math.ceil((hi + span * 0.1) / step) * step;
+  return { min, max, step };
+}
+
 function renderEvolution(rows) {
   const m = metric($("f-metric").value);
   const pts = rows.map(s => ({ s, v: val(s, m) })).filter(p => p.v != null);
@@ -751,7 +765,7 @@ function renderEvolution(rows) {
       {
         label: "Por sessão", data: values,
         borderColor: gradient(G.g1, 1, "horizontal"), borderWidth: 2,
-        backgroundColor: gradient(G.g1, 0.1, "horizontal"), fill: "origin",
+        fill: false,
         pointRadius: 4, pointHoverRadius: 6,
         pointBackgroundColor: G.g1[0], pointBorderColor: "#1c1c1e", pointBorderWidth: 2,
         tension: 0.25,
@@ -770,6 +784,7 @@ function renderEvolution(rows) {
     ],
   };
   const recordIdx = values.length && Math.max(...values) > 0 ? values.indexOf(Math.max(...values)) : -1;
+  const yRange = fitRange(values);
   const trophy = {
     id: "trophy",
     afterDatasetsDraw(chart) {
@@ -814,9 +829,10 @@ function renderEvolution(rows) {
         ticks: { color: TICK, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 11 } },
         grid: { display: false }, border: { color: "#48484a" },
       },
+      // Fitted to the data, not to zero: session-to-session changes fill the chart height.
       y: {
-        beginAtZero: true,
-        ticks: { color: TICK, font: { size: 11 } },
+        min: yRange.min, max: yRange.max,
+        ticks: { color: TICK, font: { size: 11 }, stepSize: yRange.step },
         grid: { color: GRID }, border: { display: false },
         title: { display: !!m.unit, text: m.unit, color: TICK },
       },
