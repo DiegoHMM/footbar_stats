@@ -35,12 +35,21 @@ const ICONS = {
   ball: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m12 7.5 3.8 2.8-1.5 4.5H9.7l-1.5-4.5z"/><path d="M12 3.5v4M20.1 9.4l-4.3.9M17 19l-2.7-4.2M7 19l2.7-4.2M3.9 9.4l4.3.9"/></svg>',
 };
 
-// Gradient pairs, matching the CSS tokens.
+// Flat category colors (Footbar Stats design system). Pairs keep the gradient() API; same color = solid.
 const G = {
-  g1: ["#4fe3d6", "#d6f36a"],
-  g2: ["#e637d8", "#ffb23f"],
-  g3: ["#b03cf0", "#4e6cff"],
+  g1: ["#ff6b2c", "#ff6b2c"],   // cat-distance: the main series ("você", por sessão, última sessão)
+  g2: ["#64d2ff", "#64d2ff"],   // cat-ball: a second series
+  g3: ["#ff375f", "#ff375f"],   // cat-load
+  avg: ["#98989f", "#98989f"],  // series-avg: references are always gray
 };
+const CAT = { distance: "#ff6b2c", speed: "#ffd60a", ball: "#64d2ff", load: "#ff375f", goal: "#30d158" };
+const METRIC_CAT = {
+  distance: "distance", playing_time: "distance", sprint_speed: "speed", sprint_count: "speed", sprint_distance: "speed",
+  acceleration_count: "speed", shot_speed: "ball", avg_shot_speed: "ball", pass_count: "ball", shot_count: "ball",
+  balls_played: "ball", time_with_ball: "ball", footbar_load: "load", goals_scored: "goal", assists_delivered: "goal",
+};
+const GRID = "rgba(235, 235, 245, 0.12)";
+const TICK = "#98989f";
 
 const $ = id => document.getElementById(id);
 const nf = (v, dec) => v == null || Number.isNaN(v) ? "—"
@@ -74,12 +83,12 @@ function gradient([from, to], a = 1, direction = "diagonal") {
   };
 }
 
-Chart.defaults.font.family = '"Montserrat", system-ui, sans-serif';
-Chart.defaults.color = "#d9cdf5";
+Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif';
+Chart.defaults.color = TICK;
 
 const TOOLTIP = {
-  backgroundColor: "rgba(20, 4, 50, 0.95)",
-  borderColor: "rgba(255, 255, 255, 0.18)",
+  backgroundColor: "rgba(44, 44, 46, 0.97)",
+  borderColor: "rgba(255, 255, 255, 0.08)",
   borderWidth: 1,
   padding: 12,
   cornerRadius: 12,
@@ -185,10 +194,180 @@ function render() {
   renderRadar(rows);
   renderEvolution(rows);
   renderZones(rows);
+  renderLoad();
   renderBlocks(rows);
   renderTable(rows);
   renderSessions(rows);
   renderCompare(rows);
+  renderInsights(rows);
+}
+
+// ---------- Insights: one plain sentence per card with the finding ----------
+
+// How each metric reads inside a sentence: [phrase with article, plural?]
+const PHRASE = {
+  distance: ["a distância percorrida", false], playing_time: ["o tempo de jogo", false],
+  pass_count: ["os passes", true], shot_count: ["os chutes", true], balls_played: ["as bolas jogadas", true],
+  sprint_speed: ["o sprint máximo", false], sprint_count: ["os sprints", true], sprint_distance: ["a distância em sprint", false],
+  shot_speed: ["o chute mais forte", false], avg_shot_speed: ["a velocidade média do chute", false],
+  time_with_ball: ["o tempo com a bola", false], acceleration_count: ["as acelerações", true],
+  footbar_load: ["a carga", false], goals_scored: ["os gols", true], assists_delivered: ["as assistências", true],
+};
+const phrase = m => (PHRASE[m.key] || [m.label.toLowerCase(), false]);
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const pctTxt = d => `${nf(Math.abs(d), 0)}%`;
+const listTxt = xs => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}`;
+
+function setInsight(id, text) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = text || "";
+  el.hidden = !text;
+}
+
+function renderInsights(rows) {
+  setInsight("ins-last", insightLast(rows));
+  setInsight("ins-radar", insightRadar(rows));
+  setInsight("ins-evo", insightEvolution(rows));
+  setInsight("ins-zones", insightZones(rows));
+  setInsight("ins-records", insightRecords(rows));
+  setInsight("ins-sessions", insightSessions(rows));
+}
+
+// The metric of the last session furthest from the player's own average.
+function insightLast(rows) {
+  if (rows.length < 2) return "";
+  const s = rows[rows.length - 1], prev = rows.slice(0, -1);
+  const scored = LAST_METRICS.map(metric).map(m => {
+    const v = val(s, m), before = prev.map(x => val(x, m)).filter(x => x != null);
+    const avg = mean(before);
+    if (v == null || !avg) return null;
+    return { m, d: (v / avg - 1) * 100, record: v > 0 && v > Math.max(...before) };
+  }).filter(Boolean);
+  if (!scored.length) return "";
+  // With only a couple of earlier sessions almost anything is a "record": wait for 3.
+  const records = prev.length >= 3 ? scored.filter(x => x.record) : [];
+  if (records.length) {
+    const names = records.slice(0, 3).map(x => (x.m.short || x.m.label).toLowerCase());
+    return records.length === 1
+      ? `Sua última sessão bateu o seu recorde de ${(records[0].m.short || records[0].m.label).toLowerCase()}.`
+      : `Sua última sessão bateu ${records.length} recordes, entre eles ${listTxt(names)}.`;
+  }
+  const top = scored.reduce((a, b) => (Math.abs(b.d) > Math.abs(a.d) ? b : a));
+  if (Math.abs(top.d) < 5) return "Sua última sessão ficou dentro da sua média em quase tudo.";
+  const [ph, plural] = phrase(top.m);
+  return `Na última sessão, ${ph} ${plural ? "ficaram" : "ficou"} ${pctTxt(top.d)} ${top.d > 0 ? "acima" : "abaixo"} da sua média.`;
+}
+
+// How many radar axes the last session beat the average on, and the strongest one.
+function insightRadar(rows) {
+  if (rows.length < 2) return "";
+  const s = rows[rows.length - 1];
+  const ds = RADAR_KEYS.map(metric).map(m => {
+    const v = val(s, m), avg = mean(rows.map(x => val(x, m)).filter(x => x != null));
+    return v == null || !avg ? null : { m, d: (v / avg - 1) * 100 };
+  }).filter(Boolean);
+  if (ds.length < 3) return "";
+  const above = ds.filter(x => x.d > 0).length;
+  const best = ds.reduce((a, b) => (b.d > a.d ? b : a));
+  const name = (best.m.short || best.m.label).toLowerCase();
+  if (above === 0) return "A última sessão ficou abaixo da sua média em todas as métricas do radar.";
+  return `A última sessão ficou acima da sua média em ${above} de ${ds.length} métricas; o destaque foi ${name} (+${pctTxt(best.d)}).`;
+}
+
+// Last 5 sessions vs the 5 before, for the metric picked in the chart.
+function insightEvolution(rows) {
+  const m = metric($("f-metric").value);
+  if (!m) return "";
+  const vs = rows.map(s => ({ s, v: val(s, m) })).filter(p => p.v != null);
+  if (vs.length < 6) return vs.length ? `Ainda são poucas sessões para ver uma tendência de ${m.label.toLowerCase()}.` : "";
+  const recent = vs.slice(-5), before = vs.slice(-10, -5);
+  const a = mean(recent.map(p => p.v)), b = mean(before.map(p => p.v));
+  const best = vs.reduce((x, y) => (y.v > x.v ? y : x));
+  const recordNote = recent.includes(best) && best.v > 0 ? ` O recorde veio em ${shortDate(best.s.start_date)}.` : "";
+  if (!b) return recordNote.trim();
+  const d = (a / b - 1) * 100;
+  const label = m.label.toLowerCase();
+  if (Math.abs(d) < 3) return `Nas últimas 5 sessões, a média de ${label} ficou estável em relação às 5 anteriores.${recordNote}`;
+  return `Nas últimas 5 sessões, a média de ${label} foi ${pctTxt(d)} ${d > 0 ? "maior" : "menor"} que nas 5 anteriores.${recordNote}`;
+}
+
+// Share of the distance covered at high speed or sprinting.
+function insightZones(rows) {
+  const fast = s => (Number(s.high_speed_distance) || 0) + (Number(s.sprint_distance) || 0);
+  const list = rows.filter(s => Number(s.distance) > 0 && s.high_speed_distance != null);
+  if (!list.length) return "";
+  const share = s => fast(s) / Number(s.distance) * 100;
+  const last = list[list.length - 1];
+  const lastShare = share(last);
+  if (list.length < 2) return `Na última sessão, ${pctTxt(lastShare)} da distância foi em alta velocidade ou sprint.`;
+  const avgShare = mean(list.slice(0, -1).map(share));
+  const diff = lastShare - avgShare;
+  const tail = Math.abs(diff) < 1 ? ", igual à sua média" : `, contra ${pctTxt(avgShare)} na sua média`;
+  return `Na última sessão, ${pctTxt(lastShare)} da distância foi em alta velocidade ou sprint${tail}.`;
+}
+
+// Records set in the last 5 sessions.
+function insightRecords(rows) {
+  if (rows.length < 2) return "";
+  if (rows.length <= 5) return "Os recordes ganham sentido a partir de 6 sessões no período: amplie o filtro para comparar.";
+  const recentIds = new Set(rows.slice(-5).map(s => s.id));
+  const fresh = METRICS.filter(m => {
+    const pts = rows.map(s => ({ s, v: val(s, m) })).filter(p => p.v != null && p.v > 0);
+    if (pts.length < 2) return false;
+    const best = pts.reduce((a, b) => (b.v > a.v ? b : a));
+    return recentIds.has(best.s.id);
+  });
+  if (!fresh.length) return "Nenhum recorde novo nas últimas 5 sessões.";
+  const names = fresh.slice(0, 3).map(m => (m.short || m.label).toLowerCase());
+  const more = fresh.length > 3 ? ` e mais ${fresh.length - 3}` : "";
+  return fresh.length === 1
+    ? `Você bateu 1 recorde nas últimas 5 sessões: ${names[0]}.`
+    : `Você bateu ${fresh.length} recordes nas últimas 5 sessões: ${more ? names.join(", ") + more : listTxt(names)}.`;
+}
+
+// Playing frequency in the last 30 days vs the 30 before.
+function insightSessions(rows) {
+  if (!rows.length) return "";
+  const now = Date.now(), DAY = 864e5;
+  const inRange = (a, b) => rows.filter(s => { const t = new Date(s.start_date).getTime(); return t >= now - a * DAY && t < now - b * DAY; }).length;
+  const last30 = inRange(30, 0), prev30 = inRange(60, 30);
+  if (!last30 && !prev30) {
+    const days = Math.floor((now - new Date(rows[rows.length - 1].start_date).getTime()) / DAY);
+    return `Sua última sessão registrada foi há ${days} dias.`;
+  }
+  const n = k => `${k} sess${k === 1 ? "ão" : "ões"}`;
+  if (!prev30) return `Você jogou ${n(last30)} nos últimos 30 dias.`;
+  if (last30 === prev30) return `Você jogou ${n(last30)} nos últimos 30 dias, o mesmo ritmo do mês anterior.`;
+  return `Você jogou ${n(last30)} nos últimos 30 dias, ${last30 > prev30 ? "mais" : "menos"} que as ${prev30} do mês anterior.`;
+}
+
+// First half vs second half of one session, and where it peaked.
+function insightBlocks(labels, totals, metricKey) {
+  if (totals.length < 4 || !totals.some(v => v > 0)) return "";
+  const half = Math.floor(totals.length / 2);
+  const sum = xs => xs.reduce((a, b) => a + b, 0);
+  const first = sum(totals.slice(0, half)), second = sum(totals.slice(totals.length - half));
+  const peak = labels[totals.indexOf(Math.max(...totals))];
+  const [what, plural] = { distance: ["a distância", false], balls: ["as bolas jogadas", true], sprints: ["os sprints", true] }[metricKey] || ["o volume", false];
+  if (!first) return `O pico foi no bloco ${peak}.`;
+  const d = (second / first - 1) * 100;
+  if (Math.abs(d) < 5) return `${cap(what)} ${plural ? "ficaram estáveis" : "ficou estável"} nas duas metades da sessão; o pico foi no bloco ${peak}.`;
+  const verb = d > 0 ? (plural ? "subiram" : "subiu") : (plural ? "caíram" : "caiu");
+  return `Na segunda metade da sessão, ${what} ${verb} ${pctTxt(d)}; o pico foi no bloco ${peak}.`;
+}
+
+// Against the pros: how many metrics beat the reference, and the biggest gap.
+function insightCompare(values) {
+  const ds = values.filter(v => v.me != null && v.them > 0).map(v => ({ ...v, d: (v.me / v.them - 1) * 100 }));
+  if (!ds.length) return "";
+  const above = ds.filter(x => x.d > 0);
+  const best = ds.reduce((a, b) => (b.d > a.d ? b : a));
+  if (!above.length) {
+    const close = ds.reduce((a, b) => (b.d > a.d ? b : a));
+    return `Você ainda fica abaixo da referência em todas as métricas; o mais perto é ${close.m.label.toLowerCase()} (${nf(close.d, 0)}%).`;
+  }
+  return `Você supera a referência em ${above.length} de ${ds.length} métricas; o ponto forte é ${best.m.label.toLowerCase()} (+${pctTxt(best.d)}).`;
 }
 
 // ---------- Last session summary ----------
@@ -225,8 +404,8 @@ function renderLastSession(rows) {
       const cls = Math.abs(d) < 3 ? "flat" : d > 0 ? "up" : "down";
       delta = `<div class="d ${cls}">${cls === "flat" ? "→" : d > 0 ? "▲" : "▼"} ${d > 0 ? "+" : ""}${nf(d, 0)}% vs média</div>`;
     }
-    return `<div class="ls-stat${isRecord ? " rec" : ""}">
-      <div class="lbl">${isRecord ? "🏆 " : ""}${m.short || m.label}</div>
+    return `<div class="ls-stat${isRecord ? " rec" : ""}" style="--cat:${CAT[METRIC_CAT[m.key]] || "inherit"}">
+      <div class="lbl">${m.short || m.label}</div>
       <div class="v">${withUnit(nf(v, m.dec), m.unit)}</div>${delta}</div>`;
   }).join("");
 
@@ -422,7 +601,7 @@ function renderRecordBanner(rows) {
   });
   banner.hidden = !records.length;
   if (!records.length) return;
-  banner.innerHTML = `<strong>🏆 Novo recorde!</strong><span class="muted">Sessão de ${fmtDate(last.start_date)}</span>` +
+  banner.innerHTML = `<strong>Novo recorde</strong><span class="muted">Sessão de ${fmtDate(last.start_date)}</span>` +
     records.slice(0, 4).map(m => `<span class="chip">${m.label}: ${withUnit(nf(val(last, m), m.dec), m.unit)}</span>`).join("") +
     (records.length > 4 ? `<span class="chip" title="${records.slice(4).map(m => m.label).join(", ")}">+${records.length - 4} recordes</span>` : "");
 }
@@ -439,7 +618,7 @@ function sparkline(values, [from, to], id) {
     <defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>
     <polyline fill="none" stroke="url(#${id})" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
       points="${pts.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ")}"/>
-    <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.5" fill="#fff"/></svg>`;
+    <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3" fill="${to}"/></svg>`;
 }
 
 // (9) Average of the last 5 sessions vs the 5 before them.
@@ -463,20 +642,20 @@ function renderTiles(rows) {
   const per = key => rows.map(s => (s[key] == null ? null : Number(s[key])));
   const recent30 = rows.filter(s => Date.now() - new Date(s.start_date).getTime() < 30 * 864e5).length;
   const tiles = [
-    { label: "Sessões", value: nf(rows.length, 0), sub: `${recent30} nos últimos 30 dias`, icon: "calendar", g: "g1" },
-    { label: "Distância total", value: withUnit(nf(sum("distance") / 1000, 1), "km"), icon: "route", g: "g2",
+    { label: "Sessões", value: nf(rows.length, 0), sub: `${recent30} nos últimos 30 dias`, icon: "calendar", cat: "load" },
+    { label: "Distância total", value: withUnit(nf(sum("distance") / 1000, 1), "km"), icon: "route", cat: "distance",
       trend: trend(per("distance")), spark: series("distance", v => v / 1000) },
-    { label: "Tempo de jogo", value: withUnit(nf(sum("playing_time") / 3600, 1), "h"), icon: "clock", g: "g3",
+    { label: "Tempo de jogo", value: withUnit(nf(sum("playing_time") / 3600, 1), "h"), icon: "clock", cat: "speed",
       trend: trend(per("playing_time")), spark: series("playing_time") },
-    { label: "Gols", value: nf(sum("goals_scored"), 0), sub: `${nf(sum("assists_delivered"), 0)} assistências`, icon: "ball", g: "g1",
+    { label: "Gols", value: nf(sum("goals_scored"), 0), sub: `${nf(sum("assists_delivered"), 0)} assistências`, icon: "ball", cat: "goal",
       spark: series("goals_scored") },
   ];
   $("tiles").innerHTML = tiles.map((t, i) => `
-    <div class="tile">
-      <div class="badge ${t.g}" aria-hidden="true">${ICONS[t.icon]}</div>
-      <div><div class="label">${t.label}</div><div class="value">${t.value}</div>
-      ${t.sub ? `<div class="sub">${t.sub}</div>` : ""}${t.trend || ""}</div>
-      ${t.spark ? sparkline(t.spark, G[t.g], `spark-${i}`) : ""}
+    <div class="tile cat-${t.cat}">
+      <div class="head"><span aria-hidden="true">${ICONS[t.icon]}</span>${t.label}</div>
+      <div class="value">${t.value.replace(/ (km|h)$/, ' <span class="u">$1</span>')}</div>
+      ${t.sub ? `<div class="sub">${t.sub}</div>` : ""}${t.trend || ""}
+      ${t.spark ? sparkline(t.spark, [CAT[t.cat], CAT[t.cat]], `spark-${i}`) : ""}
     </div>`).join("");
 }
 
@@ -495,9 +674,9 @@ function renderRadar(rows) {
 
   const series = [
     // Chart.js draws lower `order` on top: average at the back, last session in front.
-    { label: "Média", field: "avg", g: G.g1, a: 0.55, order: 3 },
-    { label: "Últimas 5", field: "avg5", g: G.g3, a: 0.5, order: 2 },
-    { label: "Última sessão", field: "last", g: G.g2, a: 0.55, order: 1 },
+    { label: "Média", field: "avg", g: G.avg, a: 0.12, order: 3 },
+    { label: "Últimas 5", field: "avg5", g: G.g2, a: 0.12, order: 2 },
+    { label: "Última sessão", field: "last", g: G.g1, a: 0.22, order: 1 },
   ];
   const data = {
     labels: ms.map(m => (m.short || m.label).toUpperCase()),
@@ -509,10 +688,10 @@ function renderRadar(rows) {
       backgroundColor: gradient(sr.g, sr.a),
       borderColor: gradient(sr.g, 1),
       borderWidth: 2,
-      pointRadius: 3.5,
+      pointRadius: 3,
       pointHoverRadius: 6,
-      pointBackgroundColor: "#ffffff",
-      pointBorderColor: "rgba(29, 7, 69, 0.9)",
+      pointBackgroundColor: sr.g[0],
+      pointBorderColor: "#1c1c1e",
       pointBorderWidth: 2,
       fill: true,
     })),
@@ -542,9 +721,9 @@ function renderRadar(rows) {
       r: {
         min: 0, max: 100,
         ticks: { display: false, stepSize: 25 },
-        grid: { color: "rgba(255, 255, 255, 0.55)", lineWidth: ctx => (ctx.tick && ctx.tick.value === 100 ? 3 : 1.2) },
-        angleLines: { color: "rgba(255, 255, 255, 0.55)", lineWidth: 1.2 },
-        pointLabels: { color: "#ffffff", font: { size: 10, weight: "700" }, padding: 10 },
+        grid: { color: ctx => (ctx.tick && ctx.tick.value === 100 ? "#48484a" : GRID), lineWidth: ctx => (ctx.tick && ctx.tick.value === 100 ? 2 : 1) },
+        angleLines: { color: GRID, lineWidth: 1 },
+        pointLabels: { color: TICK, font: { size: 11, weight: "600" }, padding: 10 },
       },
     },
   };
@@ -570,20 +749,20 @@ function renderEvolution(rows) {
       {
         label: "Por sessão", data: values,
         borderColor: gradient(G.g1, 1, "horizontal"), borderWidth: 2,
-        backgroundColor: gradient(G.g1, 0.12, "horizontal"), fill: "origin",
+        backgroundColor: gradient(G.g1, 0.1, "horizontal"), fill: "origin",
         pointRadius: 4, pointHoverRadius: 6,
-        pointBackgroundColor: "#ffffff", pointBorderColor: "#1d0745", pointBorderWidth: 2,
+        pointBackgroundColor: G.g1[0], pointBorderColor: "#1c1c1e", pointBorderWidth: 2,
         tension: 0.25,
       },
       {
         label: "Média móvel (5 sessões)", data: rolling(values, 5),
-        borderColor: gradient(G.g2, 1, "horizontal"), borderWidth: 2.5,
-        pointRadius: 0, pointHoverRadius: 4, pointBackgroundColor: G.g2[1],
+        borderColor: G.avg[0], borderWidth: 2.5,
+        pointRadius: 0, pointHoverRadius: 4, pointBackgroundColor: G.avg[0],
         tension: 0.35, fill: false,
       },
       {
         label: "Média geral", data: values.map(() => mean(values)),
-        borderColor: "rgba(255, 255, 255, 0.7)", borderWidth: 1.5, borderDash: [6, 5],
+        borderColor: "#98989f", borderWidth: 1.5, borderDash: [6, 5],
         pointRadius: 0, pointHoverRadius: 0, fill: false,
       },
     ],
@@ -597,9 +776,13 @@ function renderEvolution(rows) {
       if (!pt) return;
       const { ctx } = chart;
       ctx.save();
-      ctx.font = "16px sans-serif";
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
+      ctx.strokeStyle = CAT.goal; ctx.lineWidth = 2; ctx.stroke();
+      ctx.font = '700 11px -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif';
       ctx.textAlign = "center";
-      ctx.fillText("🏆", pt.x, pt.y - 12);
+      ctx.fillStyle = CAT.goal;
+      ctx.fillText("Recorde", pt.x, pt.y - 14);
       ctx.restore();
     },
   };
@@ -617,7 +800,7 @@ function renderEvolution(rows) {
           },
           label: c => `${c.dataset.label}: ${withUnit(nf(c.parsed.y, m.dec), m.unit)}`,
           labelColor: c => {
-            const color = [G.g1[0], G.g2[0], "#ffffff"][c.datasetIndex];
+            const color = [G.g1[0], G.avg[0], "#ebebf5"][c.datasetIndex];
             return { borderColor: color, backgroundColor: color };
           },
         },
@@ -626,14 +809,14 @@ function renderEvolution(rows) {
     layout: { padding: { top: 18 } },
     scales: {
       x: {
-        ticks: { color: "#a594cf", maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 11 } },
-        grid: { display: false }, border: { color: "rgba(255,255,255,0.25)" },
+        ticks: { color: TICK, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 11 } },
+        grid: { display: false }, border: { color: "#48484a" },
       },
       y: {
         beginAtZero: true,
-        ticks: { color: "#a594cf", font: { size: 11 } },
-        grid: { color: "rgba(255, 255, 255, 0.1)" }, border: { display: false },
-        title: { display: !!m.unit, text: m.unit, color: "#a594cf" },
+        ticks: { color: TICK, font: { size: 11 } },
+        grid: { color: GRID }, border: { display: false },
+        title: { display: !!m.unit, text: m.unit, color: TICK },
       },
     },
   };
@@ -671,21 +854,173 @@ function renderSessions(rows) {
     ${cell(s, "shot_speed")}${cell(s, "sprint_speed")}</tr>`).join("");
 }
 
+// ---------- Load and recovery ----------
+// Uses every session of the player (filters don't apply: load is about the calendar).
+// Acute load = Footbar load of the last 7 days; chronic = average weekly load of the
+// 4 weeks before. Their ratio (ACWR) is the usual team-sport guide: 0.8-1.3 is the
+// zone the body is used to, above 1.5 is a jump in load linked to injury risk.
+const DAY = 864e5;
+const LOAD_STATUS = {
+  wait:   { color: "#98989f", icon: "⏳", title: "Acumulando dados" },
+  low:    { color: "#64d2ff", icon: "🔋", title: "Descansado" },
+  good:   { color: "#30d158", icon: "✅", title: "Pode treinar" },
+  watch:  { color: "#ff9f0a", icon: "⚠️", title: "Atenção" },
+  rest:   { color: "#ff375f", icon: "🛑", title: "Descanse" },
+};
+const loadOf = s => Number(s.footbar_load) || 0;
+
+function renderLoad() {
+  const sessions = ALL.filter(s => s.footbar_load != null);
+  const card = $("load-card");
+  card.hidden = !sessions.length;
+  if (!sessions.length) return;
+
+  // Demo data is old: measure "today" from its last session so the page shows something.
+  const demo = new URLSearchParams(location.search).has("demo");
+  const lastTime = new Date(sessions[sessions.length - 1].start_date).getTime();
+  const now = demo ? lastTime + DAY : Date.now();
+  const sumIn = (from, to) => sessions.filter(s => {
+    const t = new Date(s.start_date).getTime();
+    return t >= from && t < to;
+  }).reduce((a, s) => a + loadOf(s), 0);
+
+  const acute = sumIn(now - 7 * DAY, now + 1);
+  const prevWeeks = [1, 2, 3, 4].map(k => sumIn(now - (k + 1) * 7 * DAY, now - k * 7 * DAY));
+  const chronic = mean(prevWeeks);
+  const historyDays = (now - new Date(sessions[0].start_date).getTime()) / DAY;
+  const weeksOfData = Math.min(5, Math.floor(historyDays / 7));
+  const ready = historyDays >= 35 && chronic > 0;  // this week + 4 earlier weeks
+  const acwr = ready ? acute / chronic : null;
+  const daysSince = Math.max(0, Math.floor((now - lastTime) / DAY));
+
+  // Monotony (Foster): mean / standard deviation of the daily load over the last 7 days.
+  const daily = [...Array(7)].map((_, i) => sumIn(now - (i + 1) * DAY, now - i * DAY));
+  const dMean = mean(daily);
+  const dSd = Math.sqrt(mean(daily.map(v => (v - dMean) ** 2)));
+  const monotony = dSd > 0 ? dMean / dSd : null;
+
+  let key, advice;
+  if (!ready) {
+    key = "wait";
+    advice = `São precisas 5 semanas de jogos para comparar a semana atual com as 4 anteriores (${Math.max(1, weeksOfData)} de 5).`;
+  } else if (acwr > 1.5) {
+    key = "rest"; advice = "A carga desta semana passou muito da que você está acostumado. Pegue leve ou descanse.";
+  } else if (acwr > 1.3) {
+    key = "watch"; advice = "Carga acima do habitual. Dá para jogar, mas evite outra sessão pesada em seguida.";
+  } else if (acwr >= 0.8) {
+    key = "good"; advice = "Carga dentro do que o seu corpo já está acostumado.";
+  } else {
+    key = "low"; advice = "Você está treinando menos que o habitual. Dá para aumentar o volume aos poucos.";
+  }
+  const st = LOAD_STATUS[key];
+  $("load-status").innerHTML = `<div class="ls-light" style="--c:${st.color}"><span>${st.icon}</span></div>
+    <div><div class="ls-state" style="color:${st.color}">${st.title}</div><div class="ls-advice">${advice}</div></div>`;
+
+  const stat = (label, value, title) => `<div class="ld-stat" title="${title}"><div class="lbl">${label}</div><div class="v">${value}</div></div>`;
+  $("load-stats").innerHTML = [
+    stat("Carga 7 dias", nf(acute, 0), "Soma da Carga Footbar dos últimos 7 dias"),
+    stat("Média semanal", ready ? nf(chronic, 0) : "—", "Média da carga semanal das 4 semanas anteriores"),
+    stat("Aguda / crônica", acwr == null ? "—" : nf(acwr, 2), "Ideal entre 0,8 e 1,3; acima de 1,5, risco maior"),
+    stat("Dias sem jogar", nf(daysSince, 0), "Dias desde a última sessão"),
+    stat("Monotonia", monotony == null || !ready ? "—" : nf(monotony, 1), "Carga diária média ÷ variação. Acima de 2: semana pesada e sem dias leves"),
+  ].join("");
+
+  // Fatigue signals from the last 3 sessions vs the earlier ones.
+  const signals = [];
+  const recent = sessions.slice(-3), earlier = sessions.slice(0, -3);
+  if (earlier.length >= 3) {
+    const pct = (key, f = v => v) => {
+      const a = mean(recent.map(s => Number(s[key])).filter(Number.isFinite).map(f));
+      const b = mean(earlier.map(s => Number(s[key])).filter(Number.isFinite).map(f));
+      return a && b ? (a / b - 1) * 100 : null;
+    };
+    const sp = pct("sprint_speed"), sh = pct("shot_speed");
+    if (sp != null && sp <= -5) signals.push(`Velocidade máxima de sprint ${nf(-sp, 0)}% abaixo da sua média nas últimas 3 sessões`);
+    if (sh != null && sh <= -5) signals.push(`Chute ${nf(-sh, 0)}% mais fraco que a sua média nas últimas 3 sessões`);
+    const rel = s => (s.rpe != null && loadOf(s) > 0 ? s.rpe / (loadOf(s) / 100) : null);
+    const ra = mean(recent.map(rel).filter(v => v != null)), rb = mean(earlier.map(rel).filter(v => v != null));
+    if (ra && rb && ra / rb >= 1.2) signals.push("Os jogos recentes pareceram mais pesados (RPE) do que a carga indica: sinal de cansaço acumulado");
+  }
+  if (ready && monotony != null && monotony > 2 && acute > chronic) signals.push("Semana pesada e sem dias leves (monotonia alta)");
+  $("load-signals").innerHTML = signals.map(t => `<li>⚠️ ${t}</li>`).join("");
+
+  renderLoadWeeks(sumIn, now, new Date(sessions[0].start_date).getTime());
+  renderLoadRpe(sessions);
+}
+
+function renderLoadWeeks(sumIn, now, firstTime) {
+  const weeks = [...Array(8)].map((_, i) => 7 - i);  // 7 weeks ago .. this week
+  const totals = weeks.map(k => sumIn(now - (k + 1) * 7 * DAY, now - k * 7 * DAY + (k === 0 ? 1 : 0)));
+  // reference = average of the 4 weeks before, drawn only when those weeks are all after the first session
+  const refs = weeks.map((k, i) => (i >= 4 && now - (k + 4) * 7 * DAY > firstTime ? mean(totals.slice(i - 4, i)) : null));
+  const labels = weeks.map(k => (k === 0 ? "Esta semana" : new Date(now - (k + 1) * 7 * DAY + DAY)
+    .toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })));
+  const data = {
+    labels,
+    datasets: [
+      { type: "bar", label: "Carga da semana", data: totals, order: 2,
+        backgroundColor: totals.map((_, i) => (i === totals.length - 1 ? G.g3[0] : "#48484a")),
+        borderRadius: 4, maxBarThickness: 28, borderSkipped: "bottom" },
+      { type: "line", label: "Média das 4 semanas anteriores", data: refs, order: 1,
+        borderColor: "#98989f", borderWidth: 1.5, borderDash: [6, 5],
+        pointRadius: 0, pointHoverRadius: 3, spanGaps: false },
+    ],
+  };
+  const options = {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: { legend: { display: false }, tooltip: { ...TOOLTIP, callbacks: {
+      label: c => `${c.dataset.label}: ${c.parsed.y == null ? "—" : nf(c.parsed.y, 0)}`,
+    } } },
+    scales: { x: { ...AXIS_X, stacked: false }, y: { ...axisY(""), stacked: false, title: { display: true, text: "carga", color: TICK } } },
+  };
+  if (charts.loadWeeks) charts.loadWeeks.destroy();
+  charts.loadWeeks = new Chart($("load-weeks"), { data, options });
+}
+
+// RPE per 100 load points: rising means games feel heavier than they physically were.
+function renderLoadRpe(sessions) {
+  const pts = sessions.filter(s => s.rpe != null && loadOf(s) > 0).map(s => ({ s, v: s.rpe / (loadOf(s) / 100) }));
+  $("rpe-wrap").hidden = pts.length < 3;
+  if (pts.length < 3) { if (charts.loadRpe) { charts.loadRpe.destroy(); charts.loadRpe = null; } return; }
+  const avg = mean(pts.map(p => p.v));
+  const data = {
+    labels: pts.map(p => shortDate(p.s.start_date)),
+    datasets: [
+      { label: "RPE por 100 de carga", data: pts.map(p => p.v), borderColor: G.g3[0], borderWidth: 2,
+        pointRadius: 3, pointBackgroundColor: G.g3[0], pointBorderColor: "#1c1c1e", pointBorderWidth: 2, tension: 0.25 },
+      { label: "Sua média", data: pts.map(() => avg), borderColor: "#98989f", borderWidth: 1.5,
+        borderDash: [6, 5], pointRadius: 0, pointHoverRadius: 0 },
+    ],
+  };
+  const options = {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: { legend: { display: false }, tooltip: { ...TOOLTIP, callbacks: {
+      title: items => `${fmtDate(pts[items[0].dataIndex].s.start_date)} · RPE ${pts[items[0].dataIndex].s.rpe}, carga ${nf(loadOf(pts[items[0].dataIndex].s), 0)}`,
+      label: c => `${c.dataset.label}: ${nf(c.parsed.y, 2)}`,
+    } } },
+    scales: { x: { ...AXIS_X, stacked: false }, y: { ...axisY(""), stacked: false, beginAtZero: true, ticks: { color: TICK, font: { size: 11 } } } },
+  };
+  if (charts.loadRpe) charts.loadRpe.destroy();
+  charts.loadRpe = new Chart($("load-rpe"), { type: "line", data, options });
+}
+
 // (4) Distance per speed zone, stacked, last 15 sessions.
 const ZONES = [
-  { key: "walk_speed_distance", label: "Caminhada", color: "#7a6ab8" },
-  { key: "low_speed_distance", label: "Baixa", color: "#4e6cff" },
-  { key: "med_speed_distance", label: "Média", color: "#4fe3d6" },
-  { key: "high_speed_distance", label: "Alta", color: "#d6f36a" },
-  { key: "sprint_distance", label: "Sprint", color: "#ffb23f" },
+  { key: "walk_speed_distance", label: "Caminhada", color: "#48484a" },
+  { key: "low_speed_distance", label: "Baixa", color: "#7a3d22" },
+  { key: "med_speed_distance", label: "Média", color: "#b85226" },
+  { key: "high_speed_distance", label: "Alta", color: "#ff6b2c" },
+  { key: "sprint_distance", label: "Sprint", color: "#ffd60a" },
 ];
 
-const BAR_STYLE = { borderColor: "#1d0745", borderWidth: { top: 2 }, borderSkipped: false, borderRadius: 3, maxBarThickness: 24 };
-const AXIS_X = { stacked: true, ticks: { color: "#a594cf", maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 11 } },
-  grid: { display: false }, border: { color: "rgba(255,255,255,0.25)" } };
-const axisY = unit => ({ stacked: true, beginAtZero: true, ticks: { color: "#a594cf", font: { size: 11 }, precision: 0 },
-  grid: { color: "rgba(255, 255, 255, 0.1)" }, border: { display: false },
-  title: { display: !!unit, text: unit, color: "#a594cf" } });
+const BAR_STYLE = { borderColor: "#1c1c1e", borderWidth: { top: 2 }, borderSkipped: false, borderRadius: 3, maxBarThickness: 24 };
+const AXIS_X = { stacked: true, ticks: { color: TICK, maxRotation: 0, autoSkip: true, maxTicksLimit: 6, font: { size: 11 } },
+  grid: { display: false }, border: { color: "#48484a" } };
+const axisY = unit => ({ stacked: true, beginAtZero: true, ticks: { color: TICK, font: { size: 11 }, precision: 0 },
+  grid: { color: GRID }, border: { display: false },
+  title: { display: !!unit, text: unit, color: TICK } });
 
 function renderZones(rows) {
   const list = rows.filter(s => ZONES.some(z => s[z.key] != null)).slice(-15);
@@ -712,7 +1047,7 @@ function renderZones(rows) {
         },
       },
     },
-    scales: { x: AXIS_X, y: { ...axisY("km"), ticks: { color: "#a594cf", font: { size: 11 } } } },
+    scales: { x: AXIS_X, y: { ...axisY("km"), ticks: { color: TICK, font: { size: 11 } } } },
   };
   if (charts.zones) charts.zones.destroy();
   charts.zones = new Chart($("zones"), { type: "bar", data, options });
@@ -721,12 +1056,12 @@ function renderZones(rows) {
 // (5) One session split into 5-minute blocks.
 const BLOCK_METRICS = {
   distance: { field: "distance_5min", unit: "m", parts: [
-    { key: "low", label: "Baixa intensidade", color: "#4e6cff" },
-    { key: "normal", label: "Média intensidade", color: "#4fe3d6" },
-    { key: "high", label: "Alta intensidade", color: "#ffb23f" },
+    { key: "low", label: "Baixa intensidade", color: "#7a3d22" },
+    { key: "normal", label: "Média intensidade", color: "#b85226" },
+    { key: "high", label: "Alta intensidade", color: "#ff6b2c" },
   ] },
-  balls: { field: "balls_played_5min", unit: "", parts: [{ key: "balls_played", label: "Bolas jogadas", color: "#e637d8" }] },
-  sprints: { field: "sprints_count_5min", unit: "", parts: [{ key: "sprints_count", label: "Sprints", color: "#ffb23f" }] },
+  balls: { field: "balls_played_5min", unit: "", parts: [{ key: "balls_played", label: "Bolas jogadas", color: "#64d2ff" }] },
+  sprints: { field: "sprints_count_5min", unit: "", parts: [{ key: "sprints_count", label: "Sprints", color: "#ffd60a" }] },
 };
 
 function renderBlocks(rows) {
@@ -748,6 +1083,7 @@ function renderBlocks(rows) {
   });
   const totals = blocks.map(b => cfg.parts.reduce((a, p) => a + (Number(b[p.key]) || 0), 0));
   $("blocks-hint").textContent = blocks.length ? "" : "Sem dados por bloco de 5 minutos para esta sessão.";
+  setInsight("ins-blocks", insightBlocks(labels, totals, $("b-metric").value));
 
   const data = {
     labels,
@@ -886,6 +1222,7 @@ function renderCompare(rows) {
       : "Sem dados de referência para essa combinação.";
     $("c-bars").innerHTML = "";
     $("c-summary").innerHTML = "";
+    setInsight("ins-compare", "");
     if (charts.cmp) { charts.cmp.destroy(); charts.cmp = null; }
     return;
   }
@@ -900,6 +1237,7 @@ function renderCompare(rows) {
     them: ref.list.reduce((a, p) => a + refValue(p, m), 0) / refMinutes * 40,
   }));
   renderCompareRadar(values, ref.label);
+  setInsight("ins-compare", insightCompare(values));
 
   // (7) Percentile within the reference group: share of its players (>= 20 min,
   // per 40 min) below me. Not meaningful against a single player.
@@ -950,13 +1288,13 @@ function renderCompareRadar(values, refLabel) {
     labels: values.map(v => v.m.label.toUpperCase()),
     datasets: [
       { label: "Você", data: mine, order: 1, fill: true,
-        backgroundColor: gradient(G.g1, 0.55), borderColor: gradient(G.g1, 1), borderWidth: 2,
-        pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: "#ffffff",
-        pointBorderColor: "rgba(29, 7, 69, 0.9)", pointBorderWidth: 2 },
+        backgroundColor: alpha(G.g1[0], 0.22), borderColor: G.g1[0], borderWidth: 2,
+        pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: G.g1[0],
+        pointBorderColor: "#1c1c1e", pointBorderWidth: 2 },
       { label: "Referência", data: values.map(() => 100), order: 2, fill: true,
-        backgroundColor: gradient(G.g2, 0.45), borderColor: gradient(G.g2, 1), borderWidth: 2,
-        pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: "#ffffff",
-        pointBorderColor: "rgba(29, 7, 69, 0.9)", pointBorderWidth: 2 },
+        backgroundColor: alpha(G.avg[0], 0.1), borderColor: G.avg[0], borderWidth: 2,
+        pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: G.avg[0],
+        pointBorderColor: "#1c1c1e", pointBorderWidth: 2 },
     ],
   };
   const options = {
@@ -974,7 +1312,7 @@ function renderCompareRadar(values, refLabel) {
               : `Referência (${refLabel}): ${nf(v.them, v.m.dec)} a cada 40 min`;
           },
           labelColor: c => {
-            const color = c.datasetIndex === 0 ? G.g1[0] : G.g2[0];
+            const color = c.datasetIndex === 0 ? G.g1[0] : G.avg[0];
             return { borderColor: color, backgroundColor: color };
           },
         },
@@ -984,9 +1322,9 @@ function renderCompareRadar(values, refLabel) {
       r: {
         min: 0, max: top,
         ticks: { stepSize: 25, display: false },
-        grid: { color: "rgba(255, 255, 255, 0.45)", lineWidth: ctx => (ctx.tick && ctx.tick.value === 100 ? 3 : 1) },
-        angleLines: { color: "rgba(255, 255, 255, 0.45)" },
-        pointLabels: { color: "#ffffff", font: { size: 10, weight: "700" }, padding: 8 },
+        grid: { color: ctx => (ctx.tick && ctx.tick.value === 100 ? "#48484a" : GRID), lineWidth: ctx => (ctx.tick && ctx.tick.value === 100 ? 2 : 1) },
+        angleLines: { color: GRID },
+        pointLabels: { color: TICK, font: { size: 11, weight: "600" }, padding: 8 },
       },
     },
   };
