@@ -7,7 +7,8 @@
   --card-raised: #2c2c2e;
   --separator: #38383a;
   --ink: #ffffff;
-  --ink-secondary: #98989f;
+  --ink-soft: #c7c7cc;       /* level 3: tile titles, the card's sentence */
+  --ink-secondary: #98989f;  /* level 4: labels, units, axes */
   --ink-tertiary: #48484a;
   --series-avg: #98989f;
 
@@ -48,15 +49,15 @@ h1 { margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spa
 /* Card header: category name in the category color, like Health */
 h2 {
   margin: 0 0 var(--space-3); display: flex; align-items: center; gap: var(--space-2);
-  font-size: 15px; line-height: 20px; font-weight: 600; color: var(--cat, var(--ink));
+  font-size: 19px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; color: var(--ink);
 }
-h2 .ico { width: 18px; height: 18px; flex: none; }
+h2 .ico { width: 20px; height: 20px; flex: none; color: var(--ink-secondary); }
 h2 .ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The finding, first: one plain sentence under each card title (Health style) */
 .insight {
   margin: 0 0 var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--separator);
-  font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink); text-wrap: pretty;
+  font-size: 15px; line-height: 21px; font-weight: 500; color: var(--ink-soft); text-wrap: pretty;
 }
 
 .muted { color: var(--ink-secondary); margin: 4px 0 0; font-size: 13px; }
@@ -104,7 +105,8 @@ button { cursor: pointer; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
 @media (min-width: 900px) { .tiles { gap: var(--space-5); margin-bottom: var(--space-5); } }
 .tile { position: relative; padding: var(--space-4); display: flex; flex-direction: column; gap: 2px; min-height: 128px; }
-.tile .head { display: flex; align-items: center; gap: var(--space-2); color: var(--cat); font-size: 15px; font-weight: 600; margin-bottom: var(--space-3); }
+.tile .head { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-soft); font-size: 15px; font-weight: 600; margin-bottom: var(--space-3); }
+.tile .head > span { display: flex; color: var(--ink-secondary); }
 .tile .head svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tile .value { font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
 .tile .value .u { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-secondary); margin-left: 4px; }
@@ -154,9 +156,9 @@ table.data tbody tr:hover td { background: var(--card-raised); }
 .cmp-radar { margin-top: var(--space-2); }
 .cmp-radar-box { position: relative; height: 320px; }
 .cmp-row { display: grid; grid-template-columns: 150px 1fr; gap: 6px var(--space-4); align-items: center; }
-.cmp-label { font-weight: 600; font-size: 15px; }
+.cmp-label { font-weight: 700; font-size: 15px; }
 .cmp-label .delta { display: block; font-size: 13px; font-weight: 500; color: var(--ink-secondary); margin-top: 2px; }
-.cmp-label .pctl { display: block; font-size: 13px; font-weight: 600; color: var(--cat-goal); margin-top: 2px; }
+.cmp-label .pctl { display: block; font-size: 13px; font-weight: 600; color: var(--trend-up); margin-top: 2px; }
 .cmp-bars { display: grid; gap: 6px; }
 .cmp-bar { display: grid; grid-template-columns: 1fr 72px; align-items: center; gap: 10px; }
 .cmp-track { height: 10px; border-radius: var(--radius-pill); background: var(--card-raised); overflow: hidden; }
@@ -183,7 +185,7 @@ table.data tbody tr:hover td { background: var(--card-raised); }
   margin-bottom: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg);
   background: var(--card); --cat: var(--cat-goal);
 }
-.record-banner strong { color: var(--cat-goal); font-weight: 600; }
+.record-banner strong { color: var(--ink); font-weight: 700; }
 .record-banner .chip { padding: 4px 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; background: var(--card-raised); }
 
 /* ---------- Hero: player card + last session ---------- */
@@ -252,7 +254,7 @@ table.data tbody tr:hover td { background: var(--card-raised); }
 
 /* Last session */
 .ls-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; align-items: flex-start; margin-bottom: var(--space-3); }
-.ls-title { font-size: 17px; line-height: 22px; font-weight: 600; }
+.ls-title { font-size: 17px; line-height: 22px; font-weight: 700; }
 .ls-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .ls-meta span { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-pill); background: var(--card-raised); color: var(--ink-secondary); }
 .ls-score { text-align: right; }
@@ -260,7 +262,7 @@ table.data tbody tr:hover td { background: var(--card-raised); }
 .ls-score .lbl { font-size: 13px; color: var(--ink-secondary); }
 .ls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0; border-top: 1px solid var(--separator); }
 .ls-stat { padding: var(--space-3) var(--space-2) var(--space-3) 0; border-bottom: 1px solid var(--separator); }
-.ls-stat .lbl { font-size: 13px; font-weight: 600; color: var(--cat, var(--ink-secondary)); }
+.ls-stat .lbl { font-size: 13px; font-weight: 600; color: var(--ink-secondary); }
 .ls-stat .v { font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ls-stat .d { font-size: 12px; font-weight: 600; }
 .ls-stat .d.up { color: var(--trend-up); }
