@@ -56,10 +56,12 @@
     <div class="grid-hero">
       <section class="card fut-wrap" aria-label="Minha carta">
         <div class="fut-card" id="fut-card"></div>
+        <button type="button" class="share-btn under" data-share="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar carta</button>
       </section>
 
       <section class="card" id="last-card">
-        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Última sessão</h2>
+        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Última sessão
+          <button type="button" class="share-btn" data-share="session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button></h2>
       <p class="insight" id="ins-last" hidden></p>
         <div id="last-session"></div>
       </section>
@@ -68,7 +70,8 @@
 
     <div class="grid-2">
       <section class="card cat-distance">
-        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Perfil do jogador</h2>
+        <h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Perfil do jogador
+          <button type="button" class="share-btn" data-share="averages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button></h2>
       <p class="insight" id="ins-radar" hidden></p>
         <ul class="legend" id="radar-legend">
           <li><span class="dot g1"></span>Última sessão</li>
@@ -217,12 +220,32 @@
     </section>
   </div>
 
+  <dialog id="share-dlg" class="share-dlg" aria-labelledby="share-title">
+    <div class="share-head">
+      <h2 id="share-title">Compartilhar nos stories</h2>
+      <button type="button" class="share-x" id="share-close" aria-label="Fechar">×</button>
+    </div>
+    <div class="seg share-mode" id="share-mode" role="group" aria-label="O que compartilhar">
+      <button type="button" data-v="session">Sessão</button>
+      <button type="button" data-v="card">Carta</button>
+      <button type="button" data-v="averages">Médias e radar</button>
+    </div>
+    <label id="share-session-field">Sessão <select id="share-session"></select></label>
+    <div class="share-frame"><img id="share-preview" alt="Prévia da imagem para os stories"></div>
+    <div class="share-actions">
+      <button type="button" class="primary" id="share-go">Compartilhar</button>
+      <button type="button" id="share-dl">Baixar imagem</button>
+    </div>
+    <p class="hint">No celular, toque em Compartilhar e escolha Instagram › Stories. No computador, baixe a imagem e envie para o celular.</p>
+  </dialog>
+
   <footer class="foot">
     <strong>Stats powered by <a href="https://footbar.com" rel="noopener">Footbar</a></strong>
   </footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="app.js"></script>
+<script src="share.js"></script>
 <script>
   // Segmented period control drives the (hidden) select the dashboard listens to.
   (function () {
