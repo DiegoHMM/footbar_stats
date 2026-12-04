@@ -52,6 +52,48 @@ const METRIC_CAT = {
 const GRID = "rgba(235, 235, 245, 0.12)";
 const TICK = "#98989f";
 
+// Motion is off with "reduce motion" in the system. Card reveal and tilt live in motion.js.
+const MOTION = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Chart.js animation for each kind of chart: points and bars come in one after another.
+function chartAnim(kind) {
+  if (!MOTION) return false;
+  const stagger = (ctx, total) => {
+    if (ctx.type !== "data" || ctx.mode !== "default") return 0;
+    const n = ctx.chart.data.labels.length || 1;
+    return ctx.dataIndex * Math.min(40, total / n) + (kind === "bar" ? ctx.datasetIndex * 80 : 0);
+  };
+  if (kind === "radar") return { duration: 800, easing: "easeOutQuart" };
+  return { duration: kind === "bar" ? 600 : 700, easing: "easeOutQuart", delay: ctx => stagger(ctx, 700) };
+}
+
+// Counts the first number in each element up from 0, keeping the pt-BR format and the rest of the text.
+function countUp(selector, root = document) {
+  if (!MOTION) return;
+  root.querySelectorAll(selector).forEach(el => {
+    const node = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && /\d/.test(n.nodeValue));
+    if (!node) return;
+    const m = node.nodeValue.match(/^(\D*?)(\d[\d.]*(?:,(\d+))?)([\s\S]*)$/);
+    if (!m) return;
+    const [, pre, num, decs = "", post] = m;
+    const target = Number(num.replace(/\./g, "").replace(",", "."));
+    if (!Number.isFinite(target) || target === 0) return;
+    const dec = decs.length;
+    const fmt = v => v.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const start = performance.now(), dur = 900;
+    const step = now => {
+      if (!node.isConnected) return;  // re-rendered meanwhile
+      const t = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      node.nodeValue = pre + fmt(target * e) + post;
+      if (t < 1) requestAnimationFrame(step);
+      else node.nodeValue = pre + num + post;  // exact original text at the end
+    };
+    node.nodeValue = pre + fmt(0) + post;
+    requestAnimationFrame(step);
+  });
+}
+
 const $ = id => document.getElementById(id);
 const nf = (v, dec) => v == null || Number.isNaN(v) ? "—"
   : v.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -127,6 +169,17 @@ async function load() {
   for (const m of METRICS) $("f-metric").add(new Option(m.label + (m.unit ? ` (${m.unit})` : ""), m.key));
   for (const id of ["f-type", "f-period", "f-deprecated", "f-metric"]) $(id).addEventListener("change", render);
   for (const id of ["b-session", "b-metric"]) $(id).addEventListener("change", () => renderBlocks(filtered()));
+  // Settings screen (gear): saved in this browser
+  $("f-deprecated").checked = store.get("old-algorithm") === "on";
+  $("f-deprecated").addEventListener("change", () => store.set("old-algorithm", $("f-deprecated").checked ? "on" : "off"));
+  $("settings-open").addEventListener("click", () => $("settings-dlg").showModal());
+  $("settings-close").addEventListener("click", () => $("settings-dlg").close());
+  $("settings-dlg").addEventListener("click", e => { if (e.target === $("settings-dlg")) $("settings-dlg").close(); });
+  $("f-rank").checked = store.get("rank-style") !== "off";
+  $("f-rank").addEventListener("change", () => {
+    store.set("rank-style", $("f-rank").checked ? "on" : "off");
+    renderCard(filtered());
+  });
   await initCompare();
   $("f-player").addEventListener("change", () => {
     const slug = $("f-player").value;
@@ -187,7 +240,7 @@ function render() {
   const empty = ALL.length === 0;
   $("empty").hidden = !empty;
   $("content").hidden = empty;
-  if (empty) return;
+  if (empty) { dispatchEvent(new Event("dashboard:rendered")); return; }
   renderRecordBanner(rows);
   renderLastSession(rows);
   renderCard(rows);
@@ -201,6 +254,8 @@ function render() {
   renderSessions(rows);
   renderCompare(rows);
   renderInsights(rows);
+  countUp(".tile .value, .ls-stat .v, .fut-ovr, .fut-attr b");
+  dispatchEvent(new Event("dashboard:rendered"));
 }
 
 // ---------- Insights: one plain sentence per card with the finding ----------
@@ -435,6 +490,68 @@ function renderLastSession(rows) {
 
 const CARD_WINDOW = 5;
 let LAST_CARD = null;
+// Inner frame: the card outline inset by ~7px (CSS px of the 260 x 370 card), also drawn by share.js.
+const CARD_FRAME = "41.5,8 218.5,8 253,32.7 253,312.5 130,362 7,312.5 7,32.7";
+
+// Card style follows the attributes: Bronze / Prata / Ouro by the overall rating, a
+// specialist edition when one attribute reaches 90, and Lenda (holographic) from 85 overall.
+const SPECIAL_MIN = 90, LEGEND_MIN = 85;
+const TIERS = [{ min: 75, id: "ouro" }, { min: 65, id: "prata" }, { min: 0, id: "bronze" }];
+const NEXT_TIER = { bronze: "Prata a partir de 65 de nota geral", prata: "Ouro a partir de 75 de nota geral",
+  ouro: `Lenda a partir de ${LEGEND_MIN} de nota geral` };
+// Vivid specialist cards: saturated background, white text, a texture (fx) and a light behind the photo.
+const vivid = (name, bg, aura, accent, light, fx) => ({ name, border: [aura[0], "#ffffff", aura[1], "#ffffff", aura[2]], bg, aura,
+  ink: "#ffffff", accent, glow: light, light, fx, foil: true, frame: "rgba(255,255,255,0.38)",
+  muted: "rgba(255,255,255,0.74)", sep: "rgba(255,255,255,0.22)", chip: "rgba(255,255,255,0.12)",
+  dim: "rgba(255,255,255,0.38)", shadow: "0 2px 12px rgba(0,0,0,0.6)" });
+// Metal cards: light metallic background with dark text; the aura gives the specular sheen.
+const metal = (name, border, bg, aura, ink, light, fx, glow, foil) => ({ name, border, bg, aura, ink, accent: ink, glow, light, fx, foil,
+  frame: alpha(ink, 0.3), muted: alpha(ink, 0.72), sep: alpha(ink, 0.24), chip: "rgba(255,255,255,0.32)", dim: alpha(ink, 0.36),
+  shadow: "0 1px 0 rgba(255,255,255,0.4)" });
+const CARD_STYLES = {
+  classic: { name: "Clássica", border: ["#ff6b2c"], bg: ["#2c2c2e", "#111112"], ink: "#ffffff", accent: "#ff6b2c", glow: "#ff6b2c",
+    muted: "#98989f", sep: "#38383a", chip: "#2c2c2e", dim: "#48484a", shadow: "0 2px 10px rgba(0,0,0,0.9)" },
+  bronze: metal("Bronze", ["#f3c49b", "#8c5a2b", "#f0c095", "#6e4320"], ["#e8b285", "#b5733f", "#7a4622"],
+    ["rgba(255,236,214,0.85)", "rgba(110,52,18,0.55)", "rgba(255,190,140,0.6)"], "#2a160a", "#ffe0c2", "stripes", "#e8a872", false),
+  prata: metal("Prata", ["#ffffff", "#8e8e93", "#ffffff", "#636366"], ["#f4f4f7", "#c7c7cf", "#8e8e98"],
+    ["rgba(255,255,255,0.95)", "rgba(90,90,110,0.45)", "rgba(220,230,255,0.7)"], "#1c1c1e", "#ffffff", "stripes", "#d1d1d6", true),
+  ouro: metal("Ouro", ["#fff3c4", "#c9a227", "#fff1b8", "#a67c00"], ["#fff0b3", "#e8c25a", "#b38a1f"],
+    ["rgba(255,252,230,0.95)", "rgba(140,96,10,0.5)", "rgba(255,214,120,0.7)"], "#2b2006", "#fffbe6", "rays", "#f5d76e", true),
+  lenda: { ...vivid("Lenda", ["#160b2e", "#0a0618"], ["#00e5c7", "#ff3bd4", "#ff9a3c"], "#ffe066", "#ffffff", "shards"),
+    border: ["#ff6b2c", "#ffd60a", "#30d158", "#64d2ff", "#bf5af2", "#ff375f", "#ff6b2c"], glow: "#bf5af2", holo: true },
+  PAS: vivid("Maestro", ["#081a3d", "#040b1f"], ["#1e90ff", "#00e5ff", "#7b5cff"], "#a8e4ff", "#7fd3ff", "rays"),
+  FIN: vivid("Artilheiro", ["#2a0610", "#120207"], ["#ff2d55", "#ff8a00", "#ff4fd8"], "#ffd1da", "#ff9fb2", "shards"),
+  PAR: vivid("Onipresente", ["#1b0638", "#0b0218"], ["#b84dff", "#ff4fd8", "#4d7cff"], "#f6c8ff", "#f0a6ff", "dots"),
+  RIT: vivid("Motor", ["#04261a", "#02110b"], ["#2bff88", "#00d1c1", "#c6ff3d"], "#d2ffe6", "#9bffcc", "stripes"),
+  VEL: vivid("Foguete", ["#2a0e02", "#120501"], ["#ff8a00", "#ffd60a", "#ff3b30"], "#fff2c2", "#ffe08a", "rays"),
+};
+CARD_STYLES.GOL = CARD_STYLES.FIN;
+
+// The style for a rating + attributes, with the reason shown under the card.
+function cardStyleFor(ovr, attrs) {
+  if (typeof ovr !== "number") return { ...CARD_STYLES.classic, id: "classic", why: "" };
+  if (ovr >= LEGEND_MIN) return { ...CARD_STYLES.lenda, id: "lenda", why: `Nota geral ${LEGEND_MIN} ou mais` };
+  const top = attrs.filter(a => a.rating >= SPECIAL_MIN).sort((a, b) => b.rating - a.rating)[0];
+  if (top) return { ...CARD_STYLES[top.code], id: top.code, why: `${top.code} ${top.rating}: atributo ${SPECIAL_MIN} ou mais` };
+  const id = TIERS.find(t => ovr >= t.min).id;
+  return { ...CARD_STYLES[id], id, why: NEXT_TIER[id] };
+}
+
+const borderCss = cs => (cs.border.length === 1 ? cs.border[0] : `linear-gradient(135deg, ${cs.border.join(", ")})`);
+
+function applyCardStyle(el, cs) {
+  const stops = cs.bg.map((c, i) => `${c} ${Math.round((i / (cs.bg.length - 1)) * 100)}%`).join(", ");
+  const vars = { "--card-border": borderCss(cs), "--card-bg": `linear-gradient(${cs.id === "classic" ? 180 : 160}deg, ${stops})`,
+    "--card-ink": cs.ink, "--card-accent": cs.accent, "--card-muted": cs.muted, "--card-sep": cs.sep,
+    "--card-chip": cs.chip, "--card-dim": cs.dim, "--card-shadow": cs.shadow, "--card-light": cs.light || "transparent",
+    "--card-frame": cs.frame || "transparent" };
+  (cs.aura || ["transparent", "transparent", "transparent"]).forEach((c, i) => vars[`--aura${i + 1}`] = c);
+  for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
+  el.classList.toggle("holo", !!cs.holo);
+  el.classList.toggle("foil", !!cs.foil);
+  el.dataset.style = cs.id;
+  el.dataset.fx = cs.fx || "none";
+}
 const FOOT_LABEL = { r: "Destro", right: "Destro", l: "Canhoto", left: "Canhoto", b: "Ambidestro", both: "Ambidestro" };
 // Footbar does not document the strength codes: map the likely ones, show others as they come.
 const STRENGTH_LABEL = { tec: "Técnico", phy: "Físico", fis: "Físico", tac: "Tático", men: "Mental",
@@ -483,9 +600,15 @@ function renderCard(rows) {
   const traits = [FOOT_LABEL[String(PLAYER_PROFILE.fav_foot || "").toLowerCase()],
     strengthLabel(PLAYER_PROFILE.strength)].filter(Boolean);
   const initials = name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  LAST_CARD = { ovr, attrs, pos, name, initials, traits, sessions: recent.length, minutes };  // reused by share.js
+  // "Ativar estilo de rank" off: the original orange card.
+  const style = $("f-rank").checked ? cardStyleFor(ovr, attrs) : { ...CARD_STYLES.classic, id: "classic", why: "" };
+  LAST_CARD = { ovr, attrs, pos, name, initials, traits, sessions: recent.length, minutes, style };  // reused by share.js
+  applyCardStyle($("fut-card"), style);
+  $("fut-style").innerHTML = style.why ? `<b>Carta ${style.name}</b> · ${style.why}` : "";
 
   $("fut-card").innerHTML = `<div class="fut-inner">
+    <div class="fut-fx" aria-hidden="true"><i class="fx-aura"></i><i class="fx-beams"></i><i class="fx-grain"></i>
+      <svg class="fx-frame" viewBox="0 0 260 370" preserveAspectRatio="none"><polygon points="${CARD_FRAME}"/></svg></div>
     <div class="fut-top">
       <div class="fut-side"><div class="fut-ovr">${ovr}</div><div class="fut-pos">${POS_LABEL[pos] || pos}</div>
         <div class="fut-flag">${PLAYER_PROFILE.flag ? `<img src="${PLAYER_PROFILE.flag}" alt="Bandeira">` : FLAG_BR}</div></div>
@@ -496,7 +619,7 @@ function renderCard(rows) {
     <div class="fut-name">${name}</div>
     ${traits.length ? `<div class="fut-traits">${traits.map(t => `<span>${t}</span>`).join("")}</div>` : ""}
     <div class="fut-sub">Últimas ${recent.length} sess${recent.length === 1 ? "ão" : "ões"} · ${nf(minutes, 0)} min</div>
-    <div class="fut-attrs">${attrs.map(a => `<div class="fut-attr${a.rating == null ? " na" : ""}" title="${a.title}">
+    <div class="fut-attrs">${attrs.map(a => `<div class="fut-attr${a.rating == null ? " na" : ""}${a.rating >= SPECIAL_MIN ? " star" : ""}" title="${a.title}">
       <b>${a.rating ?? "—"}</b><span>${a.code}</span></div>`).join("")}</div>
   </div>`;
   if (PLAYER_PHOTO) {
@@ -708,7 +831,7 @@ function renderRadar(rows) {
     })),
   };
   const options = {
-    responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
+    responsive: true, maintainAspectRatio: false, animation: chartAnim("radar"),
     plugins: {
       legend: { display: false },
       tooltip: {
@@ -813,7 +936,7 @@ function renderEvolution(rows) {
     },
   };
   const options = {
-    responsive: true, maintainAspectRatio: false, animation: false,
+    responsive: true, maintainAspectRatio: false, animation: chartAnim("line"),
     interaction: { mode: "index", intersect: false },
     plugins: {
       legend: { display: false },
@@ -994,7 +1117,7 @@ function renderLoadWeeks(sumIn, now, firstTime) {
     ],
   };
   const options = {
-    responsive: true, maintainAspectRatio: false, animation: false,
+    responsive: true, maintainAspectRatio: false, animation: chartAnim("bar"),
     interaction: { mode: "index", intersect: false },
     plugins: { legend: { display: false }, tooltip: { ...TOOLTIP, callbacks: {
       label: c => `${c.dataset.label}: ${c.parsed.y == null ? "—" : nf(c.parsed.y, 0)}`,
@@ -1021,7 +1144,7 @@ function renderLoadRpe(sessions) {
     ],
   };
   const options = {
-    responsive: true, maintainAspectRatio: false, animation: false,
+    responsive: true, maintainAspectRatio: false, animation: chartAnim("line"),
     interaction: { mode: "index", intersect: false },
     plugins: { legend: { display: false }, tooltip: { ...TOOLTIP, callbacks: {
       title: items => `${fmtDate(pts[items[0].dataIndex].s.start_date)} · RPE ${pts[items[0].dataIndex].s.rpe}, carga ${nf(loadOf(pts[items[0].dataIndex].s), 0)}`,
@@ -1058,7 +1181,7 @@ function renderZones(rows) {
     datasets: ZONES.map(z => ({ label: z.label, data: list.map(s => (Number(s[z.key]) || 0) / 1000), backgroundColor: z.color, ...BAR_STYLE })),
   };
   const options = {
-    responsive: true, maintainAspectRatio: false, animation: false,
+    responsive: true, maintainAspectRatio: false, animation: chartAnim("bar"),
     interaction: { mode: "index", intersect: false },
     plugins: {
       legend: { display: false },
@@ -1117,7 +1240,7 @@ function renderBlocks(rows) {
     datasets: cfg.parts.map(p => ({ label: p.label, data: blocks.map(b => Number(b[p.key]) || 0), backgroundColor: p.color, ...BAR_STYLE })),
   };
   const options = {
-    responsive: true, maintainAspectRatio: false, animation: false,
+    responsive: true, maintainAspectRatio: false, animation: chartAnim("bar"),
     interaction: { mode: "index", intersect: false },
     plugins: {
       legend: { display: false },
@@ -1325,7 +1448,7 @@ function renderCompareRadar(values, refLabel) {
     ],
   };
   const options = {
-    responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+    responsive: true, maintainAspectRatio: false, animation: chartAnim("radar"),
     plugins: {
       legend: { display: false },
       tooltip: {

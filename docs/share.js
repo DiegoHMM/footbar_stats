@@ -80,7 +80,7 @@
 
   const card = () => LAST_CARD || { ovr: "—", attrs: [], pos: "", name: PLAYER_NAME || "Você", initials: "", traits: [], sessions: 0, minutes: 0 };
 
-  function background(ctx) {
+  function background(ctx, tint = "#ff6b2c") {
     ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, W, H);
     const glow = (cx, cy, r, color) => {
@@ -88,7 +88,7 @@
       g.addColorStop(0, color); g.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     };
-    glow(W * 0.9, 80, 900, "rgba(255,107,44,0.30)");
+    glow(W * 0.9, 80, 900, alpha(tint, 0.3));
     glow(0, H - 200, 800, "rgba(100,210,255,0.10)");
   }
 
@@ -234,41 +234,179 @@
     return off;
   }
 
+  // Draws `paint` on its own layer, keeps it only where `mask` is opaque, then lays it over the card.
+  function layer(ctx, x, y, w, h, paint, mask) {
+    const off = document.createElement("canvas");
+    off.width = Math.ceil(w); off.height = Math.ceil(h);
+    const o = off.getContext("2d");
+    paint(o, w, h);
+    if (mask) { o.globalCompositeOperation = "destination-in"; mask(o, w, h); }
+    ctx.drawImage(off, x, y);
+  }
+
+  // Same light + texture as .fut-fx in style.css.
+  function drawFx(ctx, st, x0, y0, cw, ch, k) {
+    const lx = 0.62 * cw, ly = 0.24 * ch, reach = Math.hypot(Math.max(lx, cw - lx), ch - ly);
+    if (st.light) layer(ctx, x0, y0, cw, ch, (o, w, h) => {
+      const g = o.createRadialGradient(lx, ly, 0, lx, ly, 0.46 * reach);
+      g.addColorStop(0, st.light); g.addColorStop(1, "rgba(0,0,0,0)");
+      o.globalAlpha = 0.6; o.fillStyle = g; o.fillRect(0, 0, w, h);
+    });
+    const white = a => `rgba(255,255,255,${a})`;
+
+    // Aurora: three soft blooms (like .fx-aura)
+    if (st.aura) layer(ctx, x0, y0, cw, ch, (o, w, h) => {
+      o.globalAlpha = 0.9;
+      [[0.92, 0.14, 0.75, 0.45], [0.04, 0.58, 0.65, 0.55], [0.70, 1.04, 0.90, 0.40]].forEach(([px, py, rx, ry], i) => {
+        o.save();
+        o.translate(px * w, py * h); o.scale(rx * w, ry * h);
+        const g = o.createRadialGradient(0, 0, 0, 0, 0, 1);
+        g.addColorStop(0, st.aura[i]); g.addColorStop(0.7, "rgba(0,0,0,0)");
+        o.fillStyle = g; o.fillRect(-3, -3, 6, 6);
+        o.restore();
+      });
+    });
+    // Light beams + hairlines (like .fx-beams), screened over the card
+    ctx.save(); ctx.globalCompositeOperation = "screen";
+    layer(ctx, x0, y0, cw, ch, (o, w, h) => {
+      const a = 115 * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a);
+      const len = Math.abs(w * dx) + Math.abs(h * dy), cx = w / 2, cy = h / 2;
+      const band = (from, peak, to, alphaPeak) => {
+        const g = o.createLinearGradient(cx - dx * len / 2, cy - dy * len / 2, cx + dx * len / 2, cy + dy * len / 2);
+        g.addColorStop(from, "rgba(255,255,255,0)"); g.addColorStop(peak, white(alphaPeak)); g.addColorStop(to, "rgba(255,255,255,0)");
+        o.fillStyle = g; o.fillRect(0, 0, w, h);
+      };
+      band(0.30, 0.33, 0.37, 0.16);
+      band(0.52, 0.54, 0.60, 0.09);
+      o.save(); o.translate(cx, cy); o.rotate(25 * Math.PI / 180);
+      o.fillStyle = white(0.07);
+      const span = Math.hypot(w, h);
+      for (let x = -span + 26 * k; x < span; x += 70 * k) o.fillRect(x, -span, Math.max(1, k), 2 * span);
+      o.restore();
+    });
+    ctx.restore();
+    // Print grain (like .fx-grain)
+    ctx.save(); ctx.globalAlpha = 0.22; ctx.globalCompositeOperation = "overlay";
+    ctx.fillStyle = ctx.createPattern(grainTile(), "repeat"); ctx.fillRect(x0, y0, cw, ch);
+    ctx.restore();
+    // Inner frame (like .fx-frame)
+    if (st.frame) {
+      ctx.beginPath();
+      CARD_FRAME.split(" ").map(p => p.split(",").map(Number)).forEach(([fx, fy], i) => ctx[i ? "lineTo" : "moveTo"](x0 + fx * k, y0 + fy * k));
+      ctx.closePath(); ctx.strokeStyle = st.frame; ctx.lineWidth = 1.2 * k * 0.8; ctx.stroke();
+    }
+    ctx.save(); ctx.globalAlpha = 0.6;  // textures sit at 60%, like .fut-fx::after
+    const fade = (o, w, h, x1, y1, x2, y2, stop) => {
+      const g = o.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0, "#000"); g.addColorStop(stop, "rgba(0,0,0,0)");
+      o.fillStyle = g; o.fillRect(0, 0, w, h);
+    };
+    if (st.fx === "rays") layer(ctx, x0, y0, cw, ch, (o) => {
+      o.fillStyle = white(0.16);
+      for (let a = 0; a < 360; a += 15) {
+        const r1 = (a - 90) * Math.PI / 180, r2 = (a + 5 - 90) * Math.PI / 180;
+        o.beginPath(); o.moveTo(lx, ly);
+        o.lineTo(lx + Math.cos(r1) * reach * 2, ly + Math.sin(r1) * reach * 2);
+        o.lineTo(lx + Math.cos(r2) * reach * 2, ly + Math.sin(r2) * reach * 2);
+        o.closePath(); o.fill();
+      }
+    }, (o, w, h) => {
+      const g = o.createRadialGradient(lx, ly, 0, lx, ly, 0.75 * reach);
+      g.addColorStop(0, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
+      o.fillStyle = g; o.fillRect(0, 0, w, h);
+    });
+    if (st.fx === "stripes") layer(ctx, x0, y0, cw, ch, (o, w, h) => {
+      o.save(); o.translate(w / 2, h / 2); o.rotate(25 * Math.PI / 180);
+      o.fillStyle = white(0.14);
+      const span = Math.hypot(w, h);
+      for (let x = -span; x < span; x += 13 * k) o.fillRect(x, -span, 2 * k, 2 * span);
+      o.restore();
+    }, (o, w, h) => fade(o, w, h, 0, 0, 0, h, 0.7));
+    if (st.fx === "dots") layer(ctx, x0, y0, cw, ch, (o, w, h) => {
+      o.fillStyle = white(0.28);
+      for (let y = 4.5 * k; y < h; y += 9 * k) for (let x = 4.5 * k; x < w; x += 9 * k) {
+        o.beginPath(); o.arc(x, y, 1.3 * k, 0, Math.PI * 2); o.fill();
+      }
+    }, (o, w, h) => fade(o, w, h, 0, 0, w * 0.6, h, 0.65));
+    if (st.fx === "shards") layer(ctx, x0, y0, cw, ch, (o, w, h) => {
+      const poly = (pts, fill) => { o.beginPath(); pts.forEach(([px, py], i) => o[i ? "lineTo" : "moveTo"](px * w, py * h)); o.closePath(); o.fillStyle = fill; o.fill(); };
+      poly([[0.30, 0], [0.62, 0], [0.18, 1], [-0.14, 1]], white(0.16));
+      poly([[0.62, 1], [0.95, 1], [1.2, 0.35], [1.2, 0.05]], "rgba(0,0,0,0.18)");
+      poly([[0, 0], [0.55, 0], [0, 0.22]], white(0.14));
+      poly([[1, 0.62], [1, 1], [0.7, 1]], white(0.1));
+      if (st.holo) {
+        o.globalCompositeOperation = "color-dodge";
+        const g = o.createLinearGradient(0, 0, w, h);
+        ["rgba(255,60,170,0.35)", "rgba(60,200,255,0.35)", "rgba(80,255,170,0.35)", "rgba(255,220,60,0.35)"]
+          .forEach((c, i, all) => g.addColorStop(i / (all.length - 1), c));
+        o.fillStyle = g; o.fillRect(0, 0, w, h);
+      }
+    });
+    ctx.restore();
+  }
+
+  let GRAIN = null;  // white noise tile, made once
+  function grainTile() {
+    if (GRAIN) return GRAIN;
+    GRAIN = document.createElement("canvas");
+    GRAIN.width = GRAIN.height = 140;
+    const o = GRAIN.getContext("2d"), img = o.createImageData(140, 140);
+    for (let i = 0; i < img.data.length; i += 4) {
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
+      img.data[i + 3] = Math.random() * 155;
+    }
+    o.putImageData(img, 0, 0);
+    return GRAIN;
+  }
+
   function drawCard(ctx, photo, flag) {
     const cd = card();
+    const st = cd.style || CARD_STYLES.classic;
     const cw = 760, ch = cw * 370 / 260, x0 = (W - cw) / 2, y0 = 300;
     const k = cw / 260, P = v => v * k;               // CSS px -> story px
     const at = (x, y) => [x0 + P(x), y0 + P(y)];
 
-    text(ctx, "MINHA CARTA", W / 2, 236, { size: 30, color: C.orange, spacing: 5, align: "center" });
+    text(ctx, cd.style && cd.style.id !== "classic" ? `CARTA ${st.name.toUpperCase()}` : "MINHA CARTA", W / 2, 236,
+      { size: 30, color: st.glow, spacing: 5, align: "center" });
 
     // Border + inner gradient, like .fut-card / .fut-inner
     ctx.save();
-    ctx.shadowColor = "rgba(255,107,44,0.35)"; ctx.shadowBlur = 80;
-    cardPath(ctx, x0, y0, cw, ch); ctx.fillStyle = C.orange; ctx.fill();
+    ctx.shadowColor = alpha(st.glow, 0.35); ctx.shadowBlur = 80;
+    const bg = ctx.createLinearGradient(x0, y0, x0 + cw, y0 + ch);  // 135deg, like borderCss()
+    st.border.forEach((c, i, all) => bg.addColorStop(all.length > 1 ? i / (all.length - 1) : 0, c));
+    cardPath(ctx, x0, y0, cw, ch); ctx.fillStyle = bg; ctx.fill();
     ctx.restore();
     const b = P(2);
     cardPath(ctx, x0 + b, y0 + b, cw - 2 * b, ch - 2 * b);
-    const g = ctx.createLinearGradient(0, y0, 0, y0 + ch);
-    g.addColorStop(0, "#2c2c2e"); g.addColorStop(1, "#111112");
+    // 160deg, like applyCardStyle(): from the top, slightly left, to the bottom
+    const dx = Math.sin(20 * Math.PI / 180) * ch / 2;
+    const g = ctx.createLinearGradient(x0 + cw / 2 - dx, y0, x0 + cw / 2 + dx, y0 + ch);
+    st.bg.forEach((c, i, all) => g.addColorStop(i / (all.length - 1), c));
     ctx.fillStyle = g; ctx.fill();
     ctx.save(); ctx.clip();
+    if (cd.style && cd.style.id !== "classic") drawFx(ctx, st, x0, y0, cw, ch, k);
 
     // Photo (or initials)
     if (photo) {
       const [px, py] = at(71, 18);
+      ctx.save();
+      if (st.light && photo.cut) { ctx.shadowColor = st.light; ctx.shadowBlur = P(8); }  // rim light
       ctx.drawImage(fadedPhoto(photo, P(172), P(152)), px, py);
+      ctx.restore();
     } else {
       const [ax, ay] = at(130, 92);
-      ctx.beginPath(); ctx.arc(ax, ay, P(43), 0, Math.PI * 2); ctx.fillStyle = C.raised; ctx.fill();
-      text(ctx, cd.initials, ax, ay + P(11), { size: P(30), align: "center" });
+      ctx.beginPath(); ctx.arc(ax, ay, P(43), 0, Math.PI * 2); ctx.fillStyle = st.chip; ctx.fill();
+      text(ctx, cd.initials, ax, ay + P(11), { size: P(30), align: "center", color: st.ink });
     }
 
     // Rating, position, flag (top left)
     const sideX = x0 + P(22) + P(20);
-    text(ctx, String(cd.ovr), sideX, y0 + P(58), { size: P(41.6), color: C.orange, align: "center" });
-    text(ctx, POS_LABEL[cd.pos] || cd.pos || "", sideX, y0 + P(77), { size: P(13), color: C.gray, align: "center" });
-    ctx.fillStyle = C.sep; ctx.fillRect(sideX - P(20), y0 + P(88), P(40), Math.max(2, P(1)));
+    ctx.save();
+    if (st.light) { ctx.shadowColor = st.light; ctx.shadowBlur = P(18); }
+    text(ctx, String(cd.ovr), sideX, y0 + P(58), { size: P(41.6), color: st.accent, align: "center" });
+    ctx.restore();
+    text(ctx, POS_LABEL[cd.pos] || cd.pos || "", sideX, y0 + P(77), { size: P(13), color: st.muted, align: "center" });
+    ctx.fillStyle = st.sep; ctx.fillRect(sideX - P(20), y0 + P(88), P(40), Math.max(2, P(1)));
     if (flag) {
       ctx.save();
       ctx.beginPath(); ctx.roundRect(sideX - P(18), y0 + P(98), P(36), P(25), P(3)); ctx.clip();
@@ -278,29 +416,34 @@
 
     // Name, traits, sessions
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = P(10); ctx.shadowOffsetY = P(2);
-    text(ctx, cd.name, x0 + P(130), y0 + P(164), { size: P(20), align: "center", max: P(220) });
+    const darkInk = st.ink !== "#ffffff";
+    ctx.shadowColor = darkInk ? "rgba(255,255,255,0.4)" : "rgba(0,0,0,0.6)";
+    ctx.shadowBlur = darkInk ? 0 : P(10); ctx.shadowOffsetY = darkInk ? P(1) : P(2);
+    const ranked = cd.style && cd.style.id !== "classic";
+    text(ctx, ranked ? cd.name.toUpperCase() : cd.name, x0 + P(130), y0 + P(164),
+      { size: P(ranked ? 19 : 20), align: "center", max: P(220), color: st.ink, spacing: ranked ? P(0.5) : 0 });
     ctx.restore();
     if (cd.traits.length) {
       ctx.font = font(P(11), 600);
       const widths = cd.traits.map(t => ctx.measureText(t).width + P(16));
       let tx = x0 + P(130) - (widths.reduce((a, w) => a + w, 0) + P(6) * (widths.length - 1)) / 2;
       cd.traits.forEach((t, i) => {
-        pill(ctx, t, tx + widths[i] / 2, y0 + P(183), { size: P(11), bg: C.raised, color: C.gray, align: "center", weight: 600 });
+        pill(ctx, t, tx + widths[i] / 2, y0 + P(183), { size: P(11), bg: st.chip, color: st.muted, align: "center", weight: 600 });
         tx += widths[i] + P(6);
       });
     }
     const subY = cd.traits.length ? 204 : 186;
     text(ctx, `Últimas ${cd.sessions} sess${cd.sessions === 1 ? "ão" : "ões"} · ${nf(cd.minutes, 0)} min`,
-      x0 + P(130), y0 + P(subY), { size: P(11), weight: 500, color: C.gray, align: "center" });
+      x0 + P(130), y0 + P(subY), { size: P(11), weight: 500, color: st.muted, align: "center" });
 
     // Attributes: 2 columns x 3 rows
     const lineY = subY + 12;
-    ctx.fillStyle = C.sep; ctx.fillRect(x0 + P(20), y0 + P(lineY), cw - P(40), Math.max(2, P(1)));
+    ctx.fillStyle = st.sep; ctx.fillRect(x0 + P(20), y0 + P(lineY), cw - P(40), Math.max(2, P(1)));
+    if (ranked) ctx.fillRect(x0 + P(130), y0 + P(lineY + 12), Math.max(2, P(1)), P(74));  // column divider
     cd.attrs.forEach((a, i) => {
       const colX = x0 + P(i % 2 ? 160 : 76), rowY = y0 + P(lineY + 30 + Math.floor(i / 2) * 26);
-      text(ctx, a.rating ?? "—", colX, rowY, { size: P(18), color: a.rating == null ? C.dim : C.ink, align: "right" });
-      text(ctx, a.code, colX + P(8), rowY, { size: P(12), weight: 600, color: C.gray });
+      text(ctx, a.rating ?? "—", colX, rowY, { size: P(18), color: a.rating == null ? st.dim : a.rating >= SPECIAL_MIN ? st.accent : st.ink, align: "right" });
+      text(ctx, a.code, colX + P(8), rowY, { size: P(12), weight: 600, color: a.rating >= SPECIAL_MIN ? st.accent : st.muted });
     });
     ctx.restore();
 
@@ -309,7 +452,8 @@
     const ly = y0 + ch + 76;
     text(ctx, codes.slice(0, 3).join("   ·   "), W / 2, ly, { size: 28, weight: 500, color: C.gray, align: "center" });
     text(ctx, codes.slice(3).join("   ·   "), W / 2, ly + 46, { size: 28, weight: 500, color: C.gray, align: "center" });
-    footer(ctx, ly + 140);
+    if (st.why) text(ctx, st.why, W / 2, ly + 112, { size: 28, weight: 600, color: st.glow, align: "center" });
+    footer(ctx, ly + (st.why ? 190 : 140));
   }
 
   // ---------- Template 3: averages + radar ----------
@@ -396,7 +540,7 @@
     const ctx = canvas.getContext("2d");
     if (document.fonts) await Promise.all([font(40, 700), font(40, 600), font(40, 500)].map(f => document.fonts.load(f)));
     const [photo, flag] = await Promise.all([loadPhoto(), mode === "card" ? loadFlag() : null]);
-    background(ctx);
+    background(ctx, mode === "card" && LAST_CARD && LAST_CARD.style ? LAST_CARD.style.glow : undefined);
     let name;
     if (mode === "card") { drawCard(ctx, photo, flag); name = "footbar-carta.png"; }
     else if (mode === "averages") { drawAverages(ctx, photo); name = "footbar-medias.png"; }
