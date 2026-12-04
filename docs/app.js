@@ -434,6 +434,7 @@ function renderLastSession(rows) {
 // elite reference (approximate values from futsal studies).
 
 const CARD_WINDOW = 5;
+let LAST_CARD = null;
 const FOOT_LABEL = { r: "Destro", right: "Destro", l: "Canhoto", left: "Canhoto", b: "Ambidestro", both: "Ambidestro" };
 // Footbar does not document the strength codes: map the likely ones, show others as they come.
 const STRENGTH_LABEL = { tec: "Técnico", phy: "Físico", fis: "Físico", tac: "Tático", men: "Mental",
@@ -482,6 +483,7 @@ function renderCard(rows) {
   const traits = [FOOT_LABEL[String(PLAYER_PROFILE.fav_foot || "").toLowerCase()],
     strengthLabel(PLAYER_PROFILE.strength)].filter(Boolean);
   const initials = name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  LAST_CARD = { ovr, attrs, pos, name, initials, traits, sessions: recent.length, minutes };  // reused by share.js
 
   $("fut-card").innerHTML = `<div class="fut-inner">
     <div class="fut-top">
@@ -661,18 +663,25 @@ function renderTiles(rows) {
     </div>`).join("");
 }
 
-function renderRadar(rows) {
+// Per radar metric: record, overall average, last-5 average and last session (also used by share.js).
+function radarStats(rows) {
   const withData = RADAR_KEYS.map(metric).filter(m => rows.some(s => (val(s, m) || 0) > 0));
   const ms = withData.length >= 3 ? withData : RADAR_KEYS.map(metric);
   const last5 = rows.slice(-5);
   const last = rows.slice(-1);
-  const stats = ms.map(m => {
+  return ms.map(m => {
     const all = rows.map(s => val(s, m)).filter(v => v != null);
     const best = all.length ? Math.max(...all) : null;
     const avgOf = list => mean(list.map(s => val(s, m)).filter(v => v != null));
     return { m, best, avg: avgOf(rows), avg5: avgOf(last5), last: avgOf(last) };
   });
-  const pct = (v, best) => (v == null || !best ? 0 : Math.min(100, (v / best) * 100));
+}
+const radarPct = (v, best) => (v == null || !best ? 0 : Math.min(100, (v / best) * 100));
+
+function renderRadar(rows) {
+  const stats = radarStats(rows);
+  const ms = stats.map(st => st.m);
+  const pct = radarPct;
 
   const series = [
     // Chart.js draws lower `order` on top: average at the back, last session in front.

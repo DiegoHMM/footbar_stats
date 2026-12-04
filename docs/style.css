@@ -311,3 +311,29 @@ table.data tbody tr:hover td { background: var(--card-raised); }
   table.cards td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 500; color: var(--ink-secondary); }
   table.data tbody tr:hover td { background: none; }
 }
+
+/* ---------- Share to Instagram stories ---------- */
+.share-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: var(--radius-pill);
+}
+.share-btn.under { margin: var(--space-4) 0 0; }
+.share-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.share-dlg {
+  width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  padding: var(--space-5); border: 0; border-radius: var(--radius-lg); background: var(--card); color: var(--ink);
+}
+.share-dlg::backdrop { background: rgba(0, 0, 0, 0.7); }
+.share-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.share-head h2 { margin: 0; }
+.share-mode { display: flex; margin-bottom: var(--space-3); }
+.share-mode button { flex: 1; padding: 6px 8px; }
+.share-x { font-size: 22px; line-height: 1; padding: 4px 12px; border-radius: var(--radius-pill); }
+.share-frame { margin: var(--space-4) auto; width: min(100%, calc((100dvh - 380px) * 9 / 16)); aspect-ratio: 9 / 16;
+  border-radius: var(--radius-md); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--separator); }
+.share-frame img { display: block; width: 100%; height: 100%; }
+.share-frame img:not([src]) { visibility: hidden; }
+.share-actions { display: flex; gap: var(--space-2); }
+.share-actions button { flex: 1; }
+.share-actions button:disabled { opacity: 0.5; cursor: progress; }
+.share-actions .primary { background: var(--cat-distance); color: var(--on-cat); font-weight: 700; }
