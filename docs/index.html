@@ -16,7 +16,12 @@
       <h1 id="title">Minhas estatísticas</h1>
       <p class="muted" id="updated"></p>
     </div>
-    <div class="brand">Footbar Meteor</div>
+    <div class="top-right">
+      <div class="brand">Footbar Meteor</div>
+      <button type="button" class="gear" id="settings-open" aria-label="Configurações" title="Configurações">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
   </header>
 
   <p id="demo-banner" class="banner" hidden>Dados de demonstração: valores fictícios.</p>
@@ -42,7 +47,6 @@
         <option value="30">Últimos 30 dias</option>
       </select>
     </label>
-    <label class="check"><input type="checkbox" id="f-deprecated"> Incluir sessões com algoritmo antigo</label>
   </section>
 
   <div id="empty" class="empty" hidden>
@@ -56,6 +60,7 @@
     <div class="grid-hero">
       <section class="card fut-wrap" aria-label="Minha carta">
         <div class="fut-card" id="fut-card"></div>
+        <p class="fut-style" id="fut-style"></p>
         <button type="button" class="share-btn under" data-share="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar carta</button>
       </section>
 
@@ -220,6 +225,24 @@
     </section>
   </div>
 
+  <dialog id="settings-dlg" class="sheet settings-dlg" aria-labelledby="settings-title">
+    <div class="share-head">
+      <h2 id="settings-title">Configurações</h2>
+      <button type="button" class="share-x" id="settings-close" aria-label="Fechar">×</button>
+    </div>
+    <label class="setting">
+      <span class="setting-text"><b>Ativar estilo de rank</b>
+        <small>A carta muda de visual conforme a nota geral e os atributos: Bronze, Prata, Ouro, especialistas e Lenda. Desligado, fica a carta laranja original.</small></span>
+      <input type="checkbox" class="switch" id="f-rank" checked>
+    </label>
+    <label class="setting">
+      <span class="setting-text"><b>Incluir sessões com algoritmo antigo</b>
+        <small>Sessões medidas com a versão anterior do algoritmo da Footbar entram nas médias, recordes e gráficos.</small></span>
+      <input type="checkbox" class="switch" id="f-deprecated">
+    </label>
+    <p class="hint">As configurações ficam salvas neste navegador.</p>
+  </dialog>
+
   <dialog id="share-dlg" class="share-dlg" aria-labelledby="share-title">
     <div class="share-head">
       <h2 id="share-title">Compartilhar nos stories</h2>
@@ -244,6 +267,7 @@
   </footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="motion.js"></script>
 <script src="app.js"></script>
 <script src="share.js"></script>
 <script>
