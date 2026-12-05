@@ -80,6 +80,19 @@ O script lê o client ID e o secret do `.env` (ou pergunta) e abre a tela de con
 
 Em **Actions → Sync Footbar → Run workflow**. Cada execução baixa no máximo 60 sessões (`MAX_DETAILS_PER_RUN`). Se você tiver mais que isso, o restante vem nas próximas execuções.
 
+## Sincronizar pelo site
+
+Além da execução diária, você pode pedir a sincronização pelo próprio site, sem abrir o GitHub:
+
+1. Crie um token em <https://github.com/settings/personal-access-tokens/new> (fine-grained).
+2. Em **Repository access**, escolha **Only select repositories** e selecione este repositório.
+3. Em **Permissions → Repository permissions**, dê **Actions: Read and write**. Nenhuma outra permissão é necessária.
+4. No site, abra a engrenagem (**Configurações**), cole o token em **Sincronização com a Footbar** e toque em **Salvar**.
+
+Depois disso aparece o botão **Sincronizar agora** (e um atalho ao lado da engrenagem). Ele dispara o workflow **Sync Footbar**, mostra o andamento e recarrega a página quando os dados novos estão publicados, em 1 a 3 minutos.
+
+O token fica só no `localStorage` do seu navegador e só é enviado para `api.github.com`. Quem visita o site sem token não vê o botão. Com essa permissão o token só consegue disparar e ver workflows deste repositório, mas qualquer pessoa com acesso ao seu navegador poderia usá-lo: dê a ele uma validade curta e use **Remover token deste navegador** em aparelhos compartilhados. Cada sincronização gasta da cota semanal da Footbar (veja abaixo).
+
 ## Adicionar um jogador
 
 O jogador autoriza o **seu** app da Footbar; ele não precisa de conta de desenvolvedor. Os dados dele ficam **públicos** no site, então combine isso antes.
