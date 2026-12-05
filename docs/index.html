@@ -18,6 +18,9 @@
     </div>
     <div class="top-right">
       <div class="brand">Footbar Meteor</div>
+      <button type="button" class="gear sync-btn" id="sync-quick" aria-label="Sincronizar agora" title="Sincronizar agora" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.8-4M4 4v4h4M4 13a8 8 0 0 0 14.8 4M20 20v-4h-4"/></svg>
+      </button>
       <button type="button" class="gear" id="settings-open" aria-label="Configurações" title="Configurações">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
@@ -241,6 +244,30 @@
       <input type="checkbox" class="switch" id="f-deprecated">
     </label>
     <p class="hint">As configurações ficam salvas neste navegador.</p>
+
+    <section class="sync-box" aria-labelledby="sync-title">
+      <h3 id="sync-title">Sincronização com a Footbar</h3>
+      <div id="sync-setup">
+        <p class="setting-text"><small>Para buscar as sessões novas agora, sem esperar o horário diário (06:00), cole um token do GitHub.
+          Ele fica salvo só neste navegador e é usado só para chamar o GitHub.</small></p>
+        <ol class="sync-steps">
+          <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+          <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e selecione <b id="sync-repo-name">footbar_stats</b>.</li>
+          <li>Em <b>Permissions → Repository permissions → Actions</b>, escolha <b>Read and write</b>. Nada mais.</li>
+          <li>Gere o token e cole aqui:</li>
+        </ol>
+        <div class="sync-row">
+          <input type="password" id="sync-token" placeholder="github_pat_…" autocomplete="off" spellcheck="false" aria-label="Token do GitHub">
+          <button type="button" id="sync-save">Salvar</button>
+        </div>
+      </div>
+      <div id="sync-ready" hidden>
+        <button type="button" class="primary" id="sync-run">Sincronizar agora</button>
+        <p class="sync-status" id="sync-status" role="status" aria-live="polite"></p>
+        <button type="button" class="link" id="sync-forget">Remover token deste navegador</button>
+      </div>
+      <p class="hint">Cada sincronização usa 1 a 2 das 100 requisições semanais da API da Footbar (mais 1 por sessão nova), divididas entre todos os jogadores.</p>
+    </section>
   </dialog>
 
   <dialog id="share-dlg" class="share-dlg" aria-labelledby="share-title">
@@ -270,6 +297,7 @@
 <script src="motion.js"></script>
 <script src="app.js"></script>
 <script src="share.js"></script>
+<script src="sync.js"></script>
 <script>
   // Segmented period control drives the (hidden) select the dashboard listens to.
   (function () {

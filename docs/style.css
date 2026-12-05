@@ -358,6 +358,7 @@ table.data tbody tr:hover td { background: var(--card-raised); }
 @media (max-width: 560px) {
   .top { flex-direction: column; gap: 4px; }
   .top { position: relative; padding-right: 48px; }
+  .top:has(#sync-quick:not([hidden])) { padding-right: 96px; }
   .top-right { position: absolute; top: 0; right: 0; }
   .top-right .brand { display: none; }
   .brand { margin-top: 0; }
@@ -497,3 +498,29 @@ input.switch::after {
 input.switch:checked { background: var(--cat-goal); }
 input.switch:checked::after { transform: translateX(20px); }
 input.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Manual sync (Configurações) ---------- */
+.sync-box { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--separator); }
+.sync-box h3 { margin: 0 0 var(--space-3); font-size: 15px; font-weight: 600; }
+.sync-box p { margin: 0 0 var(--space-2); font-size: 13px; line-height: 18px; color: var(--ink-secondary); }
+.sync-box a { color: var(--focus); }
+.sync-steps { margin: 0 0 var(--space-3); padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--ink-secondary); }
+.sync-steps li + li { margin-top: 4px; }
+.sync-steps b { color: var(--ink); font-weight: 600; }
+.sync-row { display: flex; gap: var(--space-2); }
+.sync-row input {
+  flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--card-raised); border: 1px solid var(--separator); border-radius: var(--radius-md); padding: 8px 12px;
+}
+.sync-row input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+#sync-ready .primary { width: 100%; padding: 12px; background: var(--cat-goal); color: #000; font-weight: 700; }
+#sync-ready .primary:disabled { opacity: 0.6; cursor: progress; }
+.sync-status { margin-top: var(--space-3) !important; min-height: 18px; }
+.sync-status.ok { color: var(--cat-goal); }
+.sync-status.error { color: #ff453a; }
+button.link { background: none; padding: 4px 0; font-size: 13px; color: var(--ink-secondary); text-decoration: underline; }
+button.link:hover { color: var(--ink); }
+.sync-btn:disabled { cursor: progress; }
+.sync-btn.spinning svg { animation: sync-spin 1s linear infinite; }
+@keyframes sync-spin { to { transform: rotate(360deg); } }
+.sync-btn[hidden] { display: none; }
