@@ -1,0 +1,256 @@
+{
+  "acceleration_count": 57,
+  "activity": 0.4455027383156375,
+  "assists_delivered": 0,
+  "avg_shot_speed": 14.25456156049456,
+  "avg_speed": 1.3131206726495026,
+  "balls_played": 65,
+  "balls_played_5min": [
+    {
+      "balls_played": 7,
+      "index": "2026-12-11T00:11:06.682000Z"
+    },
+    {
+      "balls_played": 11,
+      "index": "2026-12-11T00:16:06.682000Z"
+    },
+    {
+      "balls_played": 7,
+      "index": "2026-12-11T00:21:06.682000Z"
+    },
+    {
+      "balls_played": 2,
+      "index": "2026-12-11T00:26:06.682000Z"
+    },
+    {
+      "balls_played": 5,
+      "index": "2026-12-11T00:31:06.682000Z"
+    },
+    {
+      "balls_played": 5,
+      "index": "2026-12-11T00:36:06.682000Z"
+    },
+    {
+      "balls_played": 6,
+      "index": "2026-12-11T00:41:06.682000Z"
+    },
+    {
+      "balls_played": 5,
+      "index": "2026-12-11T00:46:06.682000Z"
+    },
+    {
+      "balls_played": 4,
+      "index": "2026-12-11T00:51:06.682000Z"
+    },
+    {
+      "balls_played": 4,
+      "index": "2026-12-11T00:56:06.682000Z"
+    },
+    {
+      "balls_played": 0,
+      "index": "2026-12-11T01:01:06.682000Z"
+    },
+    {
+      "balls_played": 6,
+      "index": "2026-12-11T01:06:06.682000Z"
+    },
+    {
+      "balls_played": 3,
+      "index": "2026-12-11T01:11:06.682000Z"
+    }
+  ],
+  "deceleration_count": 79,
+  "deprecated_stats": false,
+  "distance": 4984.606073377512,
+  "distance_5min": [
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:11:06.682000Z",
+      "low": 224.387,
+      "normal": 0.0
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:16:06.682000Z",
+      "low": 247.271,
+      "normal": 0.0
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:21:06.682000Z",
+      "low": 424.654,
+      "normal": 50.878
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:26:06.682000Z",
+      "low": 439.08,
+      "normal": 102.646
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:31:06.682000Z",
+      "low": 483.478,
+      "normal": 92.125
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:36:06.682000Z",
+      "low": 432.714,
+      "normal": 61.876
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:41:06.682000Z",
+      "low": 464.996,
+      "normal": 55.954
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:46:06.682000Z",
+      "low": 390.591,
+      "normal": 87.896
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:51:06.682000Z",
+      "low": 425.788,
+      "normal": 63.525
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T00:56:06.682000Z",
+      "low": 370.409,
+      "normal": 48.003
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T01:01:06.682000Z",
+      "low": 68.458,
+      "normal": 0.0
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T01:06:06.682000Z",
+      "low": 292.678,
+      "normal": 11.587
+    },
+    {
+      "high": 0.0,
+      "index": "2026-12-11T01:11:06.682000Z",
+      "low": 145.012,
+      "normal": 0.602
+    }
+  ],
+  "distance_5min_summary": {
+    "high": 0.0,
+    "low": 0.8846264340144703,
+    "normal": 0.11537356598552985
+  },
+  "duration": 3796,
+  "footbar_load": 191.7419871596004,
+  "goals_scored": 0,
+  "high_speed_distance": 84.00267860126495,
+  "hsr_plus": 84.00267860126495,
+  "id": 2125030,
+  "low_speed_distance": 3177.498427390098,
+  "match_type": "tr",
+  "match_type_count": null,
+  "max_pace": 0.530157,
+  "med_speed_distance": 491.08824315905576,
+  "opponent_score": null,
+  "own_score": null,
+  "pace": 0.7616804505932432,
+  "pace_per_km": [
+    {
+      "duration": 932.161,
+      "km": 1
+    },
+    {
+      "duration": 530.157,
+      "km": 2
+    },
+    {
+      "duration": 584.75,
+      "km": 3
+    },
+    {
+      "duration": 612.212,
+      "km": 4
+    },
+    {
+      "duration": 1137.396,
+      "km": 5
+    }
+  ],
+  "pass_count": 58,
+  "playing_time": 3495.3550000000005,
+  "position": "st",
+  "rpe": 5,
+  "shot_count": 7,
+  "shot_speed": 21.47323226928711,
+  "sprint_count": 0,
+  "sprint_distance": 0.0,
+  "sprint_duration": 0.0,
+  "sprint_speed": 5.967312335968018,
+  "sprints_count_5min": [
+    {
+      "index": "2026-12-11T00:11:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:16:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:21:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:26:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:31:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:36:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:41:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:46:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:51:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T00:56:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T01:01:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T01:06:06.682000Z",
+      "sprints_count": 0
+    },
+    {
+      "index": "2026-12-11T01:11:06.682000Z",
+      "sprints_count": 0
+    }
+  ],
+  "start_date": "2026-12-11T00:11:06.682000Z",
+  "stop_date": "2026-12-11T01:14:26.178000Z",
+  "time_running": 1691.1283946461601,
+  "time_with_ball": 155.109,
+  "title": "Naked",
+  "walk_speed_distance": 1232.0167242270932
+}
