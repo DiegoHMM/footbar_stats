@@ -3,5 +3,11 @@
     "slug": "diego",
     "name": "Diego",
     "secret": "FOOTBAR_REFRESH_TOKEN"
+  },
+  {
+    "slug": "viniciusbrenner",
+    "name": "Vinicius Brenner",
+    "secret": "FOOTBAR_REFRESH_TOKEN_VINICIUSBRENNER",
+    "user_id": 196208
   }
 ]
