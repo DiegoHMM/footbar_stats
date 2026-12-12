@@ -534,7 +534,7 @@
 
   // ---------- Rendering, dialog, sharing ----------
 
-  async function draw() {
+  async function draw(mode, sessionId) {
     const canvas = document.createElement("canvas");
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
@@ -545,7 +545,7 @@
     if (mode === "card") { drawCard(ctx, photo, flag); name = "footbar-carta.png"; }
     else if (mode === "averages") { drawAverages(ctx, photo); name = "footbar-medias.png"; }
     else {
-      const s = rows.find(x => String(x.id) === $("share-session").value) || rows[rows.length - 1];
+      const s = rows.find(x => String(x.id) === sessionId) || rows[rows.length - 1];
       drawSession(ctx, s, photo);
       name = `footbar-${s.start_date.slice(0, 10)}.png`;
     }
@@ -556,7 +556,7 @@
     const id = ++renderId;
     blob = null;
     $("share-go").disabled = $("share-dl").disabled = true;
-    const { canvas, name } = await draw();
+    const { canvas, name } = await draw(mode, $("share-session").value);
     const b = await new Promise(res => canvas.toBlob(res, "image/png"));
     if (id !== renderId) return;  // a newer choice was made meanwhile
     blob = b;
@@ -608,7 +608,41 @@
     setMode(m);
   }
 
-  document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click", () => open(b.dataset.share)));
+  // ---------- One tap on phones ----------
+  // Phones skip the preview: the three images are drawn in the background whenever the data
+  // changes, so a tap hands the ready file to the share sheet (Instagram → Stories) at once.
+  // Without a ready image, or if sharing fails, the preview dialog opens as before.
+  const PROBE = new File([""], "x.png", { type: "image/png" });
+  const PHONE = window.matchMedia("(pointer: coarse)").matches && !!navigator.canShare && navigator.canShare({ files: [PROBE] });
+  let quick = {}, quickId = 0, quickTimer = 0;
+
+  async function prerender() {
+    const id = ++quickId;
+    quick = {};
+    rows = filtered();
+    if (!rows.length) return;
+    for (const m of ["session", "card", "averages"]) {
+      const { canvas, name } = await draw(m);
+      const b = await new Promise(res => canvas.toBlob(res, "image/png"));
+      if (id !== quickId) return;  // the data changed meanwhile: a newer pass is running
+      if (b) quick[m] = new File([b], name, { type: "image/png" });
+    }
+  }
+  const schedule = () => { clearTimeout(quickTimer); quick = {}; quickTimer = setTimeout(prerender, 400); };
+
+  function onShare(m) {
+    const file = PHONE && quick[m];
+    if (!file) return open(m);
+    navigator.share({ files: [file] }).catch(e => { if (e.name !== "AbortError") open(m); });
+  }
+
+  if (PHONE) {
+    addEventListener("dashboard:rendered", schedule);
+    $("f-rank").addEventListener("change", schedule);  // the card's look changes without a full render
+    schedule();  // in case the dashboard rendered before this script ran
+  }
+
+  document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click", () => onShare(b.dataset.share)));
   $("share-mode").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.v); });
   $("share-session").addEventListener("change", refresh);
   $("share-go").addEventListener("click", share);

@@ -14,6 +14,7 @@
   <div id="manual" hidden>
     <p id="instr">Cole este código no terminal do <code>authorize.py</code> (ele vale só 60 segundos):</p>
     <p><code id="code" class="code-box"></code> <button id="copy" type="button">Copiar</button></p>
+    <p hidden>Expirou? <a id="again">Gerar outro código</a></p>
   </div>
 </main>
 <script>
@@ -22,14 +23,25 @@
   const qs = new URLSearchParams(location.search);
   const code = qs.get("code"), state = qs.get("state") || "", error = qs.get("error");
   const msg = document.getElementById("msg");
+  // Invites (convite.html) need the PKCE verifier saved by this same browser.
+  let invite = null;
+  if (state.startsWith("invite-")) {
+    try { invite = JSON.parse(localStorage.getItem("footbar-invite")); } catch {}
+    if (invite?.state !== state) invite = null;
+    else localStorage.removeItem("footbar-invite");
+  }
   if (error) {
     msg.textContent = "A Footbar retornou um erro: " + error;
   } else if (!code) {
     msg.textContent = "Nenhum código de autorização nesta URL.";
+  } else if (state.startsWith("invite-") && !invite) {
+    history.replaceState(null, "", location.pathname);
+    msg.textContent = "Não consegui confirmar este convite. Abra o link do convite de novo e faça tudo no mesmo navegador.";
   } else {
-    document.getElementById("code").textContent = code;
+    const shown = invite ? code + "." + invite.verifier : code;
+    document.getElementById("code").textContent = shown;
     document.getElementById("manual").hidden = false;
-    document.getElementById("copy").onclick = () => navigator.clipboard.writeText(code);
+    document.getElementById("copy").onclick = () => navigator.clipboard.writeText(shown);
     // Remove the code from the address bar/history.
     history.replaceState(null, "", location.pathname);
     if (state.startsWith("local-")) {
@@ -39,6 +51,11 @@
       msg.textContent = "Autorização concedida!";
       document.getElementById("instr").textContent =
         "Envie AGORA este código para quem te mandou o link (ele vale só 60 segundos):";
+      if (invite) {
+        const again = document.getElementById("again");
+        again.href = "convite.html?" + new URLSearchParams({ c: invite.clientId });
+        again.parentElement.hidden = false;
+      }
     }
   }
 </script>

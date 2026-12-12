@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Convite · Footbar Stats</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap narrow">
+  <div id="invite" hidden>
+    <h1>Entrar no Footbar Stats</h1>
+    <p>Autorize a leitura das suas sessões do Footbar Meteor para ter sua carta e suas estatísticas no site.</p>
+    <p><b>Os dados ficam públicos:</b> estatísticas, título, data e horário das sessões, foto, bandeira, apelido, posição, pé preferido e ponto forte. Nome completo, nascimento, peso, altura e localização não são publicados.</p>
+    <p>Depois do <b>Authorize</b> aparece um código que vale <b>só 60 segundos</b>. Combine com quem te convidou antes de continuar.</p>
+    <p><button type="button" class="primary" id="go">Continuar na Footbar</button></p>
+  </div>
+  <div id="maker" hidden>
+    <h1>Criar link de convite</h1>
+    <p>Cole o client ID do seu app da Footbar (não é o client secret). Ele aparece na página do app em <a href="https://developers.footbar.com/apps/" target="_blank" rel="noopener">developers.footbar.com/apps</a>.</p>
+    <label>Client ID <input type="text" id="cid" autocomplete="off" spellcheck="false"></label>
+    <div id="out" hidden>
+      <p>Mande este link para o jogador. Ele serve para todos os convites:</p>
+      <p><code id="link" class="code-box"></code> <button id="copy" type="button">Copiar</button></p>
+    </div>
+  </div>
+</main>
+<script>
+  // The PKCE verifier is created here and kept in this browser until
+  // callback.html joins it with the code. The client ID is public by design.
+  const $ = id => document.getElementById(id);
+  const clientId = new URLSearchParams(location.search).get("c");
+  const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const random = n => b64url(crypto.getRandomValues(new Uint8Array(n)));
+
+  $(clientId ? "invite" : "maker").hidden = false;
+
+  $("go").onclick = async () => {
+    const verifier = random(48), state = "invite-" + random(16);
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+    localStorage.setItem("footbar-invite", JSON.stringify({ verifier, state, clientId }));
+    location.href = "https://api.footbar.com/oauth/authorize/?" + new URLSearchParams({
+      response_type: "code",
+      client_id: clientId,
+      redirect_uri: new URL("callback.html", location.href).href,
+      code_challenge: b64url(new Uint8Array(hash)),
+      code_challenge_method: "S256",
+      scope: "read",
+      state,
+    });
+  };
+
+  $("cid").oninput = () => {
+    const id = $("cid").value.trim();
+    $("out").hidden = !id;
+    $("link").textContent = location.origin + location.pathname + "?" + new URLSearchParams({ c: id });
+  };
+  $("copy").onclick = () => navigator.clipboard.writeText($("link").textContent);
+</script>
+</body>
+</html>

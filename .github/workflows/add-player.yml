@@ -1,0 +1,53 @@
+name: Adicionar jogador
+
+on:
+  workflow_dispatch:
+    inputs:
+      jogador:
+        description: "Identificador curto, vira parte da URL (ex.: joao)"
+        required: true
+      nome:
+        description: "Nome exibido no site (ex.: João)"
+        required: true
+      codigo:
+        description: "Código que o jogador te mandou (vale só 60 segundos)"
+        required: true
+      reautorizar:
+        description: "Reautorizar um jogador que já existe"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write # start the sync at the end
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # Uses the runner's own Python: setup-python would spend part of the 60 s.
+      # Never pass the inputs through env: it is printed in the public logs.
+      - name: Register player
+        env:
+          FOOTBAR_CLIENT_ID: ${{ secrets.FOOTBAR_CLIENT_ID }}
+          FOOTBAR_CLIENT_SECRET: ${{ secrets.FOOTBAR_CLIENT_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: python3 scripts/add_player.py
+
+      - name: Commit players.json
+        run: |
+          if git diff --quiet -- players.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update players" -- players.json
+          git pull --rebase origin main # a sync may have pushed meanwhile
+          git push origin HEAD:main
+
+      - name: Start sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sync.yml --ref main
