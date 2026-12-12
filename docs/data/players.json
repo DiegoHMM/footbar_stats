@@ -10,5 +10,17 @@
     "strength": "sta",
     "sessions": 6,
     "updated_at": "2026-12-12T13:52:43+00:00"
+  },
+  {
+    "slug": "viniciusbrenner",
+    "name": "Vinicius Brenner",
+    "photo": null,
+    "flag": null,
+    "nickname": "Brenner",
+    "fav_foot": null,
+    "fav_position": "rwb",
+    "strength": "un",
+    "sessions": 2,
+    "updated_at": "2026-12-12T15:32:11+00:00"
   }
 ]
