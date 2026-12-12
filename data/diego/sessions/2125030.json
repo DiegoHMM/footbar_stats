@@ -1,6 +1,7 @@
 {
   "acceleration_count": 57,
   "activity": 0.4455027383156375,
+  "algorithm_version": "2026.11",
   "assists_delivered": 0,
   "avg_shot_speed": 14.25456156049456,
   "avg_speed": 1.3131206726495026,
@@ -189,6 +190,12 @@
   "rpe": 5,
   "shot_count": 7,
   "shot_speed": 21.47323226928711,
+  "speed_thresholds": {
+    "high": 4.78,
+    "med": 3.78,
+    "source": "default",
+    "sprint": 6.33
+  },
   "sprint_count": 0,
   "sprint_distance": 0.0,
   "sprint_duration": 0.0,
