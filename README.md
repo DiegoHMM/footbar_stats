@@ -13,10 +13,11 @@ Stats powered by Footbar.
 ```
 players.json                       jogadores (identificador, nome e secret do refresh token)
 scripts/authorize.py               autorização OAuth (uma vez por jogador, localmente)
+scripts/add_player.py              cadastro de jogador pelo Actions
 scripts/sync.py                    sync incremental de todos os jogadores (roda no Actions)
 data/<jogador>/sessions/<id>.json  detalhe de cada sessão, sem dados pessoais
-docs/                     dashboard (index.html, app.js, callback.html)
-.github/workflows/        sync.yml (agendado) e pages.yml (deploy)
+docs/                     dashboard (index.html, app.js, convite.html, callback.html)
+.github/workflows/        sync.yml (agendado), add-player.yml e pages.yml (deploy)
 ```
 
 ## Privacidade
@@ -96,6 +97,18 @@ O token fica só no `localStorage` do seu navegador e só é enviado para `api.g
 ## Adicionar um jogador
 
 O jogador autoriza o **seu** app da Footbar; ele não precisa de conta de desenvolvedor. Os dados dele ficam **públicos** no site, então combine isso antes.
+
+### Pelo GitHub (recomendado)
+
+Não precisa do client secret nem de terminal: o workflow usa os secrets já cadastrados.
+
+1. Abra <https://diegohmm.github.io/footbar_stats/convite.html>, cole o client ID do app da Footbar e copie o link de convite. O mesmo link serve para todos os jogadores.
+2. Mande o link. Antes de o jogador clicar em **Authorize**, abra **Actions → Adicionar jogador → Run workflow** e preencha o identificador (vira parte da URL) e o nome.
+3. O jogador autoriza com a conta Footbar **dele** e te envia o código inteiro, que **vale só 60 segundos**. Cole em **Código** e rode na hora. Se expirar, ele gera outro na mesma página.
+
+O workflow salva o refresh token no secret do jogador, atualiza o `players.json` e inicia o **Sync Footbar**. Para renovar o acesso de quem já existe, repita os passos com **Reautorizar** marcado.
+
+### Pelo terminal
 
 1. Rode, escolhendo um identificador curto (vira parte da URL) e o nome exibido:
    ```powershell
