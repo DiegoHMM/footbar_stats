@@ -6,6 +6,9 @@ const MS_TO_KMH = 3.6;
 const METRICS = [
   { key: "distance", label: "Distância", short: "Distância", unit: "km", conv: v => v / 1000, dec: 2 },
   { key: "playing_time", label: "Tempo de jogo", unit: "min", conv: v => v / 60, dec: 0 },
+  // Distance per minute of play: playing_time leaves out the stopped time of the session.
+  { key: "intensity", label: "Intensidade", short: "Intensidade", unit: "m/min", dec: 0,
+    get: s => (Number(s.playing_time) > 0 && s.distance != null ? Number(s.distance) / (Number(s.playing_time) / 60) : null) },
   { key: "sprint_speed", label: "Velocidade máx. de sprint", short: "Sprint máx.", unit: "km/h", conv: v => v * MS_TO_KMH, dec: 1 },
   { key: "sprint_count", label: "Sprints", short: "Sprints", unit: "", dec: 0 },
   { key: "sprint_distance", label: "Distância em sprint", unit: "m", dec: 0 },
@@ -20,7 +23,7 @@ const METRICS = [
   { key: "goals_scored", label: "Gols", unit: "", dec: 0 },
   { key: "assists_delivered", label: "Assistências", unit: "", dec: 0 },
 ];
-const RADAR_KEYS = ["distance", "sprint_speed", "sprint_count", "acceleration_count", "pass_count", "shot_count", "shot_speed", "time_with_ball"];
+const RADAR_KEYS = ["distance", "sprint_speed", "intensity", "acceleration_count", "pass_count", "shot_count", "shot_speed", "time_with_ball"];
 
 const MATCH_TYPES = { "11": "Campo (11)", ss: "Society", tr: "Treino", training: "Treino", ru: "Corrida", running: "Corrida" };
 const POSITIONS = {
@@ -45,7 +48,7 @@ const G = {
 };
 const CAT = { distance: "#ff6b2c", speed: "#ffd60a", ball: "#64d2ff", load: "#ff375f", goal: "#30d158" };
 const METRIC_CAT = {
-  distance: "distance", playing_time: "distance", sprint_speed: "speed", sprint_count: "speed", sprint_distance: "speed",
+  distance: "distance", playing_time: "distance", intensity: "distance", sprint_speed: "speed", sprint_count: "speed", sprint_distance: "speed",
   acceleration_count: "speed", shot_speed: "ball", avg_shot_speed: "ball", pass_count: "ball", shot_count: "ball",
   balls_played: "ball", time_with_ball: "ball", footbar_load: "load", goals_scored: "goal", assists_delivered: "goal",
 };
@@ -102,7 +105,7 @@ const shortDate = iso => new Date(iso).toLocaleDateString("pt-BR", { day: "2-dig
 const typeLabel = t => MATCH_TYPES[t] || t || "—";
 const metric = key => METRICS.find(m => m.key === key);
 const val = (s, m) => {
-  const raw = s[m.key];
+  const raw = m.get ? m.get(s) : s[m.key];
   if (raw == null || raw === "") return null;
   const n = Number(raw);
   return Number.isFinite(n) ? (m.conv ? m.conv(n) : n) : null;
@@ -262,7 +265,7 @@ function render() {
 
 // How each metric reads inside a sentence: [phrase with article, plural?]
 const PHRASE = {
-  distance: ["a distância percorrida", false], playing_time: ["o tempo de jogo", false],
+  distance: ["a distância percorrida", false], intensity: ["a intensidade", false], playing_time: ["o tempo de jogo", false],
   pass_count: ["os passes", true], shot_count: ["os chutes", true], balls_played: ["as bolas jogadas", true],
   sprint_speed: ["o sprint máximo", false], sprint_count: ["os sprints", true], sprint_distance: ["a distância em sprint", false],
   shot_speed: ["o chute mais forte", false], avg_shot_speed: ["a velocidade média do chute", false],
