@@ -492,7 +492,7 @@
       return [cx + Math.cos(ang) * R * pct / 100, cy + Math.sin(ang) * R * pct / 100];
     };
     const poly = pcts => { ctx.beginPath(); pcts.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](...pt(i, p))); ctx.closePath(); };
-    for (const ring of [0, 50, 100].map(radarR)) {  // worst, typical and best session
+    for (const ring of [25, 50, 75, 100]) {
       poly(Array(n).fill(ring));
       ctx.strokeStyle = ring === 100 ? C.dim : "rgba(235,235,245,0.12)"; ctx.lineWidth = ring === 100 ? 3 : 1.5; ctx.stroke();
     }
@@ -501,7 +501,7 @@
       ctx.strokeStyle = "rgba(235,235,245,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
     }
     for (const s of [...series].reverse()) {  // average at the back, last session in front
-      const pcts = stats.map(st => radarR(radarPct(st[s.field], st)));
+      const pcts = stats.map(st => radarPct(st[s.field], st.best));
       poly(pcts);
       ctx.fillStyle = alpha(s.color, s.a); ctx.fill();
       ctx.strokeStyle = s.color; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.stroke();
@@ -513,18 +513,18 @@
       text(ctx, (st.m.short || st.m.label).toUpperCase(), align === "left" ? px - 18 : align === "right" ? px + 18 : px, py + 9,
         { size: 24, weight: 700, color: C.gray, align });
     });
-    text(ctx, "Dentro: sua pior sessão · borda: a melhor · por 40 min de jogo", W / 2, ry + rh - 30, { size: 24, weight: 500, color: C.gray, align: "center" });
+    text(ctx, "Cada eixo vai de 0 ao seu recorde na métrica", W / 2, ry + rh - 30, { size: 24, weight: 500, color: C.gray, align: "center" });
 
     // Averages table
     const ty = ry + rh + 32, rowH = 54, th = 84 + stats.length * rowH + 16;
     box(ctx, X, ty, CW, th, 44, C.card);
-    const cols = [X + CW - 420, X + CW - 240, X + CW - 44];  // right edges: Média, Últ. 5, Melhor
-    ["Média", "Últ. 5", "Melhor"].forEach((h, i) => text(ctx, h, cols[i], ty + 62, { size: 24, weight: 600, color: C.gray, align: "right" }));
+    const cols = [X + CW - 420, X + CW - 240, X + CW - 44];  // right edges: Média, Últ. 5, Recorde
+    ["Média", "Últ. 5", "Recorde"].forEach((h, i) => text(ctx, h, cols[i], ty + 62, { size: 24, weight: 600, color: C.gray, align: "right" }));
     stats.forEach((st, i) => {
       const y = ty + 84 + i * rowH;
       ctx.fillStyle = C.sep; ctx.fillRect(X + 40, y, CW - 80, 2);
       const fmt = v => withUnit(nf(v, st.m.dec), st.m.unit);
-      text(ctx, (st.m.short || st.m.label) + (st.m.per40 ? " /40 min" : ""), X + 44, y + 38, { size: 28, weight: 600, max: cols[0] - X - 230 });
+      text(ctx, st.m.short || st.m.label, X + 44, y + 38, { size: 28, weight: 600, max: cols[0] - X - 230 });
       text(ctx, fmt(st.avg), cols[0], y + 38, { size: 28, weight: 600, color: C.soft, align: "right" });
       text(ctx, fmt(st.avg5), cols[1], y + 38, { size: 28, weight: 600, color: C.soft, align: "right" });
       text(ctx, fmt(st.best), cols[2], y + 38, { size: 28, weight: 700, color: st.best > 0 ? C.green : C.soft, align: "right" });
