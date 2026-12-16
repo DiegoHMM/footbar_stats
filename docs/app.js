@@ -20,18 +20,7 @@ const METRICS = [
   { key: "goals_scored", label: "Gols", unit: "", dec: 0 },
   { key: "assists_delivered", label: "Assistências", unit: "", dec: 0 },
 ];
-// Radar axes. Volume metrics (per40) are counted per 40 minutes of play, since sessions
-// range from under 30 to over 120 minutes; speeds do not depend on the length.
-const RADAR_AXES = [
-  { key: "distance", per40: true },
-  { key: "sprint_speed" },
-  { key: "high_speed_distance", per40: true, label: "Distância em alta velocidade", short: "Alta veloc.", unit: "m", dec: 0 },
-  { key: "acceleration_count", per40: true },
-  { key: "pass_count", per40: true },
-  { key: "shot_count", per40: true },
-  { key: "shot_speed" },
-  { key: "time_with_ball", per40: true },
-];
+const RADAR_KEYS = ["distance", "sprint_speed", "sprint_count", "acceleration_count", "pass_count", "shot_count", "shot_speed", "time_with_ball"];
 
 const MATCH_TYPES = { "11": "Campo (11)", ss: "Society", tr: "Treino", training: "Treino", ru: "Corrida", running: "Corrida" };
 const POSITIONS = {
@@ -329,8 +318,11 @@ function insightLast(rows) {
 // How many radar axes the last session beat the average on, and the strongest one.
 function insightRadar(rows) {
   if (rows.length < 2) return "";
-  const ds = radarStats(rows).map(st => (st.last == null || !st.avg ? null : { m: st.m, d: (st.last / st.avg - 1) * 100 }))
-    .filter(Boolean);
+  const s = rows[rows.length - 1];
+  const ds = RADAR_KEYS.map(metric).map(m => {
+    const v = val(s, m), avg = mean(rows.map(x => val(x, m)).filter(x => x != null));
+    return v == null || !avg ? null : { m, d: (v / avg - 1) * 100 };
+  }).filter(Boolean);
   if (ds.length < 3) return "";
   const above = ds.filter(x => x.d > 0).length;
   const best = ds.reduce((a, b) => (b.d > a.d ? b : a));
@@ -794,52 +786,25 @@ function renderTiles(rows) {
     </div>`).join("");
 }
 
-const radarMetric = ax => {
-  const m = { ...metric(ax.key), ...ax };
-  return ax.per40 ? { ...m, label: `${m.label} a cada 40 min` } : m;
-};
-// A session's value on a radar axis (per 40 min of play for volume metrics).
-function radarVal(s, m) {
-  const v = val(s, m);
-  if (v == null || !m.per40) return v;
-  const minutes = Number(s.playing_time) / 60;
-  return minutes > 0 ? (v / minutes) * 40 : null;
-}
-
-// Per radar axis: the sorted values of the sessions, best, overall average, last-5 average
-// and last session (also used by share.js).
+// Per radar metric: record, overall average, last-5 average and last session (also used by share.js).
 function radarStats(rows) {
-  const axes = RADAR_AXES.map(radarMetric);
-  const withData = axes.filter(m => rows.some(s => (radarVal(s, m) || 0) > 0));
-  const ms = withData.length >= 3 ? withData : axes;
+  const withData = RADAR_KEYS.map(metric).filter(m => rows.some(s => (val(s, m) || 0) > 0));
+  const ms = withData.length >= 3 ? withData : RADAR_KEYS.map(metric);
   const last5 = rows.slice(-5);
-  const lastRow = rows[rows.length - 1];
+  const last = rows.slice(-1);
   return ms.map(m => {
-    const values = rows.map(s => radarVal(s, m)).filter(v => v != null).sort((a, b) => a - b);
-    const avgOf = list => mean(list.map(s => radarVal(s, m)).filter(v => v != null));
-    return { m, values, best: values.length ? values[values.length - 1] : null,
-      avg: avgOf(rows), avg5: avgOf(last5), last: lastRow ? radarVal(lastRow, m) : null };
+    const all = rows.map(s => val(s, m)).filter(v => v != null);
+    const best = all.length ? Math.max(...all) : null;
+    const avgOf = list => mean(list.map(s => val(s, m)).filter(v => v != null));
+    return { m, best, avg: avgOf(rows), avg5: avgOf(last5), last: avgOf(last) };
   });
 }
-// Where a value sits among the player's own sessions: 0 = the worst, 100 = the best,
-// interpolated between neighbours so averages land between sessions.
-function radarPct(v, st) {
-  const xs = st.values, n = xs.length;
-  if (v == null || !n) return null;
-  if (n === 1 || xs[0] === xs[n - 1]) return 50;
-  if (v <= xs[0]) return 0;
-  if (v >= xs[n - 1]) return 100;
-  let i = 0;
-  while (xs[i + 1] <= v) i++;
-  return ((i + (v - xs[i]) / (xs[i + 1] - xs[i])) / (n - 1)) * 100;
-}
-// Radius (0..100) for a position: the worst session sits on an inner ring, not on the centre.
-const RADAR_CORE = 15;
-const radarR = p => (p == null ? 0 : RADAR_CORE + ((100 - RADAR_CORE) * p) / 100);
+const radarPct = (v, best) => (v == null || !best ? 0 : Math.min(100, (v / best) * 100));
 
 function renderRadar(rows) {
   const stats = radarStats(rows);
   const ms = stats.map(st => st.m);
+  const pct = radarPct;
 
   const series = [
     // Chart.js draws lower `order` on top: average at the back, last session in front.
@@ -851,7 +816,7 @@ function renderRadar(rows) {
     labels: ms.map(m => (m.short || m.label).toUpperCase()),
     datasets: series.map(sr => ({
       label: sr.label,
-      data: stats.map(st => radarR(radarPct(st[sr.field], st))),
+      data: stats.map(st => pct(st[sr.field], st.best)),
       raw: stats.map(st => st[sr.field]),
       order: sr.order,
       backgroundColor: gradient(sr.g, sr.a),
@@ -876,14 +841,11 @@ function renderRadar(rows) {
           label: c => {
             const st = stats[c.dataIndex];
             const raw = c.dataset.raw[c.dataIndex];
-            const txt = `${c.dataset.label}: ${withUnit(nf(raw, st.m.dec), st.m.unit)}`;
-            if (c.dataset.label !== "Última sessão" || raw == null || st.values.length < 2) return txt;
-            return `${txt} (acima de ${st.values.filter(v => v < raw).length} de ${st.values.length - 1} outras sessões)`;
+            return `${c.dataset.label}: ${withUnit(nf(raw, st.m.dec), st.m.unit)} (${nf(c.parsed.r, 0)}%)`;
           },
           footer: items => {
             const st = stats[items[0].dataIndex];
-            const fmt = v => withUnit(nf(v, st.m.dec), st.m.unit);
-            return st.values.length > 1 ? `Pior: ${fmt(st.values[0])} · Melhor: ${fmt(st.best)}` : "";
+            return `Recorde: ${withUnit(nf(st.best, st.m.dec), st.m.unit)}`;
           },
           labelColor: c => ({ borderColor: series[c.datasetIndex].g[0], backgroundColor: series[c.datasetIndex].g[0] }),
         },
@@ -892,9 +854,7 @@ function renderRadar(rows) {
     scales: {
       r: {
         min: 0, max: 100,
-        ticks: { display: false },
-        // Rings: worst session, typical session (middle), best session.
-        afterBuildTicks: axis => { axis.ticks = [0, 50, 100].map(p => ({ value: radarR(p) })); },
+        ticks: { display: false, stepSize: 25 },
         grid: { color: ctx => (ctx.tick && ctx.tick.value === 100 ? "#48484a" : GRID), lineWidth: ctx => (ctx.tick && ctx.tick.value === 100 ? 2 : 1) },
         angleLines: { color: GRID, lineWidth: 1 },
         pointLabels: { color: TICK, font: { size: 11, weight: "600" }, padding: 10 },
