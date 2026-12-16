@@ -7,9 +7,9 @@
     "nickname": "dieguim",
     "fav_foot": "l",
     "fav_position": "rw",
-    "strength": "sta",
-    "sessions": 6,
-    "updated_at": "2026-12-12T13:52:43+00:00"
+    "strength": "tec",
+    "sessions": 7,
+    "updated_at": "2026-12-16T01:18:19+00:00"
   },
   {
     "slug": "viniciusbrenner",
@@ -17,10 +17,10 @@
     "photo": null,
     "flag": null,
     "nickname": "Brenner",
-    "fav_foot": null,
-    "fav_position": "rwb",
+    "fav_foot": "r",
+    "fav_position": "st",
     "strength": "un",
-    "sessions": 2,
-    "updated_at": "2026-12-12T15:32:11+00:00"
+    "sessions": 3,
+    "updated_at": "2026-12-16T01:18:19+00:00"
   }
 ]
